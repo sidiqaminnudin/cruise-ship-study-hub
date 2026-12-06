@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F7FA">
+<title>Cruise Ship Study Hub</title>
+<style>
+/* =========================================================
+   Cruise Ship Study Hub — visual design prototype
+   1. Design tokens (light + dark)
+   ========================================================= */
+:root{
+  --bg:#F4F7FA; --surface:#FFFFFF; --surface-2:#EEF3F7; --track:#E1E9F0;
+  --primary:#0B3C5D; --on-primary:#FFFFFF; --primary-tint:#E6EEF4;
+  --accent:#1D8A99; --accent-text:#146B77; --accent-tint:#E3F2F4;
+  --text:#17212B; --muted:#5B6B7A; --border:#D9E2EA;
+  --success:#2E7D4F; --success-text:#256B42; --success-tint:#E7F3EC;
+  --error:#C0392B; --error-text:#A93226; --error-tint:#FBEAE8;
+  --warning:#B7791F; --warning-text:#8A5A12; --warning-tint:#FBF1E1;
+  --ill-deck:#FFFFFF; --ill-window:#9CC9D1; --ill-wave-1:#BFE0E5; --ill-sun:#F3DDB0; --ill-cloud:#FFFFFF;
+  --shadow:0 1px 2px rgba(11,60,93,.06),0 2px 8px rgba(11,60,93,.04);
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:40px; --s6:48px;
+  --radius:12px; --radius-sm:8px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --nav-h:64px;
+}
+[data-theme="dark"]{
+  --bg:#0E1621; --surface:#172331; --surface-2:#1E2D3E; --track:#2A3C50;
+  --primary:#7FC4E8; --on-primary:#0E1621; --primary-tint:#1B3347;
+  --accent:#4FB8C4; --accent-text:#4FB8C4; --accent-tint:#163A40;
+  --text:#E8EEF4; --muted:#9DB0C2; --border:#2A3C50;
+  --success:#5CC48A; --success-text:#5CC48A; --success-tint:#173426;
+  --error:#F07A6E; --error-text:#F07A6E; --error-tint:#3A1F1E;
+  --warning:#E3B35A; --warning-text:#E3B35A; --warning-tint:#3A2E17;
+  --ill-deck:#E8EEF4; --ill-window:#4FB8C4; --ill-wave-1:#1F4A55; --ill-sun:#3A4A5E; --ill-cloud:#2A3C50;
+  --shadow:none;
+}
+
+/* 2. Base ------------------------------------------------- */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0}
+h1{font-size:24px;line-height:32px;font-weight:700;letter-spacing:-.01em}
+h1:focus{outline:none}
+h2{font-size:18px;line-height:24px;font-weight:650}
+h3{font-size:16px;line-height:24px;font-weight:600}
+a{color:var(--accent-text)}
+button,input{font:inherit;color:inherit}
+button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.t-small{font-size:14px;line-height:20px}
+.t-muted{color:var(--muted)}
+.t-caption{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.t-center{text-align:center}
+.icon{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon-sm{width:20px;height:20px}
+.icon-xs{width:16px;height:16px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.stack{display:flex;flex-direction:column;gap:var(--s2)}
+.stack-sm{gap:var(--s1)}
+.stack-lg{gap:var(--s3)}
+.row{display:flex;align-items:center;gap:var(--s2)}
+.row-sm{gap:var(--s1)}
+.wrap{flex-wrap:wrap}
+.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+
+/* 3. App shell -------------------------------------------- */
+.app{min-height:100vh;min-height:100dvh}
+.main{padding:var(--s2) var(--s2) calc(var(--nav-h) + var(--s3) + env(safe-area-inset-bottom))}
+.content{max-width:960px;margin:0 auto}
+.screen{display:none;animation:fade .18s ease-out}
+.screen.is-active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
+/* Onboarding hides the navigation */
+.app.is-onboarding .sidebar,.app.is-onboarding .bottom-nav{display:none}
+.app.is-onboarding .main{padding-bottom:var(--s3)}
+
+/* Top bar (screen header) */
+.topbar{display:flex;align-items:center;gap:var(--s1);min-height:56px;margin-bottom:var(--s2)}
+.topbar h1{flex:1;min-width:0}
+.brand{display:flex;align-items:center;gap:var(--s1);flex:1;min-width:0}
+.brand-mark{width:40px;height:40px;border-radius:var(--radius);display:grid;place-items:center;background:var(--primary);color:var(--on-primary);flex:none}
+.brand-mark .icon{width:26px;height:26px}
+.brand-name{font-weight:700;font-size:16px;line-height:20px;color:var(--primary)}
+.brand-name small{display:block;font-weight:500;font-size:12px;color:var(--muted)}
+
+/* Bottom navigation (mobile) */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);
+  background:var(--surface);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+.nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--nav-h);
+  border:0;background:none;cursor:pointer;color:var(--muted);font-size:12px;font-weight:600;line-height:16px;padding:var(--s1) 2px;position:relative}
+.nav-item[aria-current="page"]{color:var(--primary)}
+.nav-item[aria-current="page"]::before{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;border-radius:0 0 3px 3px;background:var(--primary)}
+.nav-item[aria-current="page"] .nav-pill{background:var(--primary-tint)}
+.nav-pill{display:grid;place-items:center;width:48px;height:28px;border-radius:14px}
+
+/* Sidebar (desktop) */
+.sidebar{display:none}
+@media (min-width:900px){
+  .app{display:grid;grid-template-columns:248px 1fr}
+  .app.is-onboarding{display:block}
+  .bottom-nav{display:none}
+  .sidebar{display:flex;flex-direction:column;gap:var(--s3);position:sticky;top:0;height:100vh;padding:var(--s3) var(--s2);
+    background:var(--surface);border-right:1px solid var(--border)}
+  .side-nav{display:flex;flex-direction:column;gap:4px}
+  .side-nav .nav-item,.side-link{flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;padding:0 var(--s2);
+    border-radius:var(--radius);font-size:16px;font-weight:600;color:var(--muted)}
+  .side-nav .nav-item:hover,.side-link:hover{background:var(--surface-2);color:var(--text)}
+  .side-nav .nav-item[aria-current="page"],.side-link[aria-current="page"]{background:var(--primary-tint);color:var(--primary)}
+  .side-nav .nav-item[aria-current="page"]::before,.side-link::before{display:none}
+  .side-nav .nav-pill{width:auto;height:auto;background:none !important}
+  .side-foot{margin-top:auto}
+  .main{padding:var(--s4) var(--s5) var(--s5)}
+  .only-mobile{display:none !important}
+}
+@media (max-width:899px){.only-desktop{display:none !important}}
+
+/* 4. Components ------------------------------------------- */
+/* Card */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:var(--s2);box-shadow:var(--shadow)}
+.card-lg{padding:var(--s3)}
+.card-tint{background:var(--primary-tint);border-color:transparent;box-shadow:none}
+.card-link{display:flex;align-items:center;gap:var(--s2);width:100%;text-align:left;cursor:pointer;font-size:16px}
+.card-link:hover{border-color:var(--accent)}
+.section{margin-top:var(--s3)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s2);min-height:44px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s2)}
+.grid-3{display:grid;grid-template-columns:1fr;gap:var(--s2)}
+@media (min-width:600px){.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.icon-tile{width:48px;height:48px;border-radius:var(--radius);display:grid;place-items:center;flex:none;background:var(--accent-tint);color:var(--accent-text)}
+.icon-tile.is-primary{background:var(--primary-tint);color:var(--primary)}
+.icon-tile.is-warning{background:var(--warning-tint);color:var(--warning-text)}
+.icon-tile.is-success{background:var(--success-tint);color:var(--success-text)}
+.icon-tile.is-error{background:var(--error-tint);color:var(--error-text)}
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);min-height:48px;padding:0 18px;
+  border-radius:var(--radius);border:1.5px solid transparent;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;white-space:nowrap;
+  transition:background-color .15s,border-color .15s}
+.btn-sm{min-height:44px;padding:0 14px;font-size:14px}
+.btn-block{width:100%}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{filter:brightness(1.12)}
+.btn-secondary{background:var(--surface);color:var(--primary);border-color:var(--primary)}
+.btn-secondary:hover{background:var(--primary-tint)}
+.btn-ghost{background:transparent;color:var(--primary)}
+.btn-ghost:hover{background:var(--primary-tint)}
+.btn-danger{background:var(--surface);color:var(--error-text);border-color:var(--error)}
+.btn-danger:hover{background:var(--error-tint)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:var(--radius);border:0;background:transparent;color:var(--primary);cursor:pointer;flex:none}
+.icon-btn:hover{background:var(--primary-tint)}
+.icon-btn.is-outline{border:1px solid var(--border);background:var(--surface)}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:4px;min-height:24px;padding:2px 8px;border-radius:999px;font-size:12px;line-height:16px;font-weight:700;white-space:nowrap}
+.badge .icon{width:14px;height:14px;stroke-width:2.2}
+.badge-additional{background:var(--accent-tint);color:var(--accent-text)}
+.badge-check{background:var(--warning-tint);color:var(--warning-text)}
+.badge-neutral{background:var(--surface-2);color:var(--muted)}
+.badge-success{background:var(--success-tint);color:var(--success-text)}
+.badge-error{background:var(--error-tint);color:var(--error-text)}
+.badge-primary{background:var(--primary-tint);color:var(--primary)}
+
+/* Progress */
+.progress{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.progress>span{display:block;height:100%;border-radius:inherit;background:var(--accent)}
+.progress.is-primary>span{background:var(--primary)}
+.ring{--p:60;width:72px;height:72px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--track) 0)}
+.ring::after{content:attr(data-label);width:58px;height:58px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-weight:700;font-size:16px;color:var(--text)}
+.ring.ring-lg{width:136px;height:136px}
+.ring.ring-lg::after{width:112px;height:112px;font-size:28px}
+
+/* Search */
+.search{position:relative}
+.search>.icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search input{width:100%;min-height:48px;padding:0 var(--s2) 0 48px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--surface);font-size:16px}
+.search input::placeholder{color:var(--muted);opacity:1}
+.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
+.search input::-webkit-search-cancel-button{display:none}
+
+/* Tabs */
+.tabs{display:flex;gap:4px;padding:4px;border-radius:var(--radius);background:var(--surface-2);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;min-height:44px;padding:0 var(--s2);border:0;border-radius:var(--radius-sm);background:transparent;color:var(--muted);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--primary);box-shadow:0 0 0 1px var(--border)}
+
+/* Accordion */
+.accordion{display:flex;flex-direction:column;gap:var(--s1)}
+.acc-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.acc-btn{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:var(--s1) var(--s2);border:0;background:none;text-align:left;cursor:pointer;font-size:16px}
+.acc-btn:hover{background:var(--surface-2)}
+.acc-btn .chev{transition:transform .2s;color:var(--muted)}
+.acc-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.acc-num{font-size:14px;font-weight:700;color:var(--accent-text);min-width:32px}
+.acc-title{flex:1;min-width:0;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.acc-panel{padding:0 var(--s2) var(--s2) 60px}
+.acc-panel ul,.acc-panel ol{padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.acc-panel>*+*{margin-top:12px}
+.acc-label{font-weight:700;color:var(--text)}
+.acc-item.is-done .acc-num{color:var(--success-text)}
+.acc-done-dot{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--success-tint);color:var(--success-text);flex:none}
+.acc-done-dot .icon{width:12px;height:12px;stroke-width:2.6}
+.acc-foot{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;margin-top:12px;border-top:1px solid var(--border)}
+.acc-act{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.acc-act:hover{border-color:var(--accent);color:var(--primary);background:var(--surface-2)}
+.acc-act.is-saved{border-color:var(--accent);background:var(--accent-tint);color:var(--accent-text)}
+.acc-act.is-done{border-color:var(--success);background:var(--success-tint);color:var(--success-text)}
+.qa-list{display:flex;flex-direction:column;gap:10px}
+.qa-item{padding:10px 12px;border-radius:var(--radius-sm);background:var(--surface-2);border-left:3px solid var(--accent)}
+.qa-item p+p{margin-top:4px}
+.role-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--s2)}
+.role-pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.role-pill:hover{border-color:var(--accent);color:var(--text)}
+.role-pill[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-tint);color:var(--primary)}
+.search-group+.search-group{margin-top:var(--s3)}
+.note{display:flex;gap:var(--s1);align-items:flex-start;padding:12px;border-radius:var(--radius-sm);font-size:14px;line-height:20px}
+.note .icon{width:20px;height:20px}
+.note-check{background:var(--warning-tint)}
+.note-check .icon{color:var(--warning-text)}
+.note-extra{background:var(--accent-tint)}
+.note-extra .icon{color:var(--accent-text)}
+@media (max-width:420px){.acc-panel{padding-left:var(--s2)}}
+/* Quiz options */
+.options{display:flex;flex-direction:column;gap:12px;list-style:none;padding:0}
+.option{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px var(--s2);border-radius:var(--radius);
+  border:1.5px solid var(--border);background:var(--surface);text-align:left;cursor:pointer;font-size:16px;transition:border-color .15s,background-color .15s}
+.option:hover:not([disabled]){border-color:var(--accent)}
+.opt-key{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700;font-size:14px;background:var(--surface-2);color:var(--muted)}
+.opt-key .icon{width:18px;height:18px;stroke-width:2.4}
+.opt-text{flex:1;min-width:0}
+.opt-status{display:none;align-items:center;gap:4px;font-size:14px;font-weight:700;white-space:nowrap}
+.option.is-selected{border-color:var(--primary);background:var(--primary-tint)}
+.option.is-selected .opt-key{background:var(--primary);color:var(--on-primary)}
+.option.is-correct{border-color:var(--success);background:var(--success-tint)}
+.option.is-correct .opt-key{background:var(--success);color:var(--surface)}
+.option.is-correct .opt-status{display:inline-flex;color:var(--success-text)}
+.option.is-wrong{border-color:var(--error);background:var(--error-tint)}
+.option.is-wrong .opt-key{background:var(--error);color:var(--surface)}
+.option.is-wrong .opt-status{display:inline-flex;color:var(--error-text)}
+.option[disabled]{cursor:default}
+.feedback{display:flex;gap:12px;align-items:flex-start;padding:var(--s2);border-radius:var(--radius);border-left:4px solid}
+.feedback.is-correct{background:var(--success-tint);border-color:var(--success)}
+.feedback.is-correct .fb-title{color:var(--success-text)}
+.feedback.is-wrong{background:var(--error-tint);border-color:var(--error)}
+.feedback.is-wrong .fb-title{color:var(--error-text)}
+.fb-title{font-weight:700}
+.state-demo{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:700px){.state-demo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Empty state */
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s1);padding:var(--s4) var(--s2)}
+.empty .illus{width:128px;height:96px;margin-bottom:var(--s1)}
+
+/* List rows + switch */
+.list{display:flex;flex-direction:column}
+.list-row{display:flex;align-items:center;gap:var(--s2);min-height:56px;padding:12px 0;border-bottom:1px solid var(--border)}
+.list-row:last-child{border-bottom:0}
+.list-row:first-child{padding-top:0}
+.switch{position:relative;width:52px;height:32px;flex:none;border-radius:16px;border:0;background:var(--track);cursor:pointer;transition:background-color .15s}
+.switch::before{content:"";position:absolute;inset:-6px 0}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}
+.switch[aria-checked="true"]{background:var(--accent)}
+.switch[aria-checked="true"]::after{transform:translateX(20px)}
+.segmented{display:flex;gap:4px;padding:4px;border-radius:var(--radius);background:var(--surface-2)}
+.segmented .tab{flex:1}
+
+/* 5. Screen specific -------------------------------------- */
+/* Onboarding */
+.onb{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s3);padding-top:var(--s1)}
+.onb-hero{position:relative;border-radius:var(--radius);background:var(--primary-tint);overflow:hidden;padding:var(--s3) var(--s2) 0;text-align:center}
+.onb-hero h1{color:var(--primary);font-size:24px}
+.onb-hero p{color:var(--muted);margin-top:4px}
+.onb-hero svg.scene{display:block;width:100%;height:auto;margin-top:var(--s2)}
+.role-list{display:flex;flex-direction:column;gap:12px;list-style:none;padding:0}
+.role{display:flex;align-items:center;gap:var(--s2);width:100%;min-height:80px;padding:var(--s2);border-radius:var(--radius);border:1.5px solid var(--border);
+  background:var(--surface);text-align:left;cursor:pointer;font-size:16px;box-shadow:var(--shadow)}
+.role:hover{border-color:var(--accent)}
+.role .radio{width:24px;height:24px;border-radius:50%;border:2px solid var(--border);flex:none;display:grid;place-items:center;color:var(--on-primary)}
+.role .radio .icon{width:16px;height:16px;stroke-width:3;opacity:0}
+.role[aria-checked="true"]{border-color:var(--primary);background:var(--primary-tint)}
+.role[aria-checked="true"] .radio{background:var(--primary);border-color:var(--primary)}
+.role[aria-checked="true"] .radio .icon{opacity:1}
+.role-name{font-weight:700;color:var(--text)}
+.role-sub{font-size:14px;line-height:20px;color:var(--muted)}
+.dots{display:flex;justify-content:center;gap:var(--s1)}
+.dots span{width:8px;height:8px;border-radius:4px;background:var(--track)}
+.dots span.on{width:24px;background:var(--primary)}
+
+/* Home hero */
+.hero{display:flex;align-items:center;gap:var(--s2);background:var(--primary);color:var(--on-primary);border-radius:var(--radius);padding:var(--s3) var(--s2);position:relative;overflow:hidden}
+.hero h2{font-size:18px}
+.hero p{opacity:.9}
+.hero .ring{background:conic-gradient(var(--accent) calc(var(--p)*1%),rgba(255,255,255,.22) 0)}
+[data-theme="dark"] .hero .ring{background:conic-gradient(var(--on-primary) calc(var(--p)*1%),rgba(14,22,33,.22) 0)}
+.hero .ring::after{background:var(--primary);color:var(--on-primary)}
+.hero .waves{position:absolute;right:0;bottom:0;width:180px;height:auto;opacity:.18;pointer-events:none}
+.hero .btn{background:var(--on-primary);color:var(--primary);margin-top:var(--s2)}
+.stat{display:flex;flex-direction:column;gap:4px}
+.stat-num{font-size:24px;line-height:32px;font-weight:700;color:var(--primary)}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:100%;text-align:left;cursor:pointer;font-size:16px}
+.tile:hover{border-color:var(--accent)}
+@media (min-width:600px){.grid-2.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:900px){.home-cols{display:grid;grid-template-columns:3fr 2fr;gap:var(--s3);align-items:start}.home-cols>.section{margin-top:var(--s3)}}
+.state-demo .option{cursor:default}
+.iv-cols>.section{margin-top:var(--s3)}
+@media (min-width:900px){.iv-cols>.section{margin-top:0 !important}}
+/* Flashcard */
+.fc-wrap{perspective:1200px;max-width:560px;margin:0 auto;width:100%}
+.flashcard{position:relative;width:100%;min-height:320px;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;transition:transform .45s ease;display:block;text-align:center}
+.flashcard.is-flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s2);padding:var(--s3);
+  border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.fc-back{transform:rotateY(180deg);background:var(--primary);color:var(--on-primary);border-color:transparent}
+.fc-term{font-size:24px;line-height:32px;font-weight:700;color:var(--primary)}
+.fc-hint{display:inline-flex;align-items:center;gap:var(--s1);font-size:14px;color:var(--muted);font-weight:600}
+.fc-back .fc-ans{font-size:18px;line-height:28px;font-weight:500}
+.fc-back .t-caption{color:inherit;opacity:.85}
+.fc-top{position:absolute;top:var(--s2);left:var(--s2);right:var(--s2);display:flex;justify-content:space-between;align-items:center}
+.fc-wheel{width:56px;height:56px;color:var(--accent-text)}
+.fc-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin:var(--s2) auto 0}
+.fc-actions .btn,.result-hero .btn{padding:0 12px}
+.fc-nav{display:flex;align-items:center;justify-content:space-between;max-width:560px;margin:var(--s2) auto 0}
+
+/* Quiz */
+.quiz-head{display:flex;align-items:center;gap:var(--s2);margin-bottom:var(--s2)}
+.quiz-head .progress{flex:1}
+.q-card{max-width:720px}
+.q-text{font-size:18px;line-height:28px;font-weight:600}
+
+/* Interview */
+.timer{display:flex;flex-direction:column;align-items:center;gap:var(--s1);padding:var(--s3) var(--s2)}
+.timer-ring{position:relative;width:168px;height:168px}
+.timer-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer-ring .trk{stroke:var(--track)}
+.timer-ring .val{stroke:var(--accent);transition:stroke-dashoffset 1s linear}
+.timer-ring.is-low .val{stroke:var(--warning)}
+.timer-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.timer-num strong{font-size:36px;line-height:44px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)}
+.timer-state{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:600;color:var(--muted)}
+.rec-dot{width:10px;height:10px;border-radius:50%;background:var(--error)}
+.prompt-q{font-size:18px;line-height:28px;font-weight:600}
+.phrase{padding:12px var(--s2);border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-size:15px}
+@media (min-width:900px){.iv-cols{display:grid;grid-template-columns:5fr 4fr;gap:var(--s3);align-items:start}}
+
+/* Exam result */
+.result-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s2)}
+.result-hero .ring{--p:80}
+.status-pass{display:inline-flex;align-items:center;gap:var(--s1);padding:var(--s1) var(--s2);border-radius:999px;background:var(--success-tint);color:var(--success-text);font-weight:700}
+.bar-row{display:grid;grid-template-columns:1fr auto;gap:4px var(--s2);align-items:center}
+.bar-row .progress{grid-column:1 / -1}
+.review-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border)}
+.review-item:last-child{border-bottom:0}
+.review-item .icon-tile{width:32px;height:32px;border-radius:50%}
+.review-item .icon-tile .icon{width:18px;height:18px;stroke-width:2.4}
+.result-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+.result-cols .section{margin-top:0}
+@media (min-width:900px){.result-cols{grid-template-columns:2fr 3fr;align-items:start}}
+
+/* Settings */
+.settings-wrap{max-width:640px}
+.profile{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s2)}
+.profile .grow{min-width:140px}
+.avatar{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--accent-tint);color:var(--accent-text);font-weight:700;font-size:18px;flex:none}
+
+/* Auth */
+.auth-label{font-weight:600;font-size:14px}
+.auth-input{width:100%;min-height:48px;padding:0 14px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--surface);font-size:16px;color:var(--text)}
+.auth-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
+.auth-error{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:var(--radius-sm);background:var(--error-tint);color:var(--error-text);font-size:14px;font-weight:600}
+
+/* Prototype helper */
+.proto-label{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.divider{height:1px;background:var(--border);margin:var(--s2) 0;border:0}
+</style>
+</head>
+<body>
+<!-- =========================================================
+     Icon sprite — one style: 24×24, 1.8 stroke, round caps
+     ========================================================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7.5 4.5 4 4.5v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2v-14c-3.5 0-6 .5-8 2Z"/><path d="M12 6.5v14"/></symbol>
+    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 7V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><path d="M12 17.5V21"/><path d="M8.5 21h7"/></symbol>
+    <symbol id="i-exam" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 12.5 2 2 4-4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></symbol>
+    <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.3 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0Z"/><path d="M12 9.5v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/><path d="m7.5 5.5 9 5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M10 3.5 11.6 8 16 9.5l-4.4 1.6L10 15.5 8.4 11 4 9.5 8.4 8 10 3.5Z"/><path d="M17.5 14v6M14.5 17h6"/></symbol>
+    <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M9 3.5 3.5 6.5 5.5 11 7 10.3V20.5h10V10.3l1.5.7 2-4.5L15 3.5a3 3 0 0 1-6 0Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5-12-7.5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 3.5V8H8"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21a6.5 6.5 0 0 0 6.5-6.5c0-4-3-6.5-4-10-2 1.5-3 3.5-3 6-1-.5-2-1.5-2.3-3C7.5 9.3 5.5 11.5 5.5 14.5A6.5 6.5 0 0 0 12 21Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9Z"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7V5h12v2"/><path d="M10 5v14"/><path d="M8 19h4"/><path d="M14 13v-1h6v1"/><path d="M17 12v7"/></symbol>
+    <symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-4-6 4v-17Z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 10.5v-1a1.5 1.5 0 0 1 3 0V11"/><path d="M15 11a1.5 1.5 0 0 1 3 0v3.5a6.5 6.5 0 0 1-6.5 6.5h-.8a6 6 0 0 1-4.6-2.2L4 16.3a1.5 1.5 0 0 1 2.3-1.9L9 17v-6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3"/><path d="M20 16H6l3 3"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <!-- Nautical motifs (same stroke style) -->
+    <symbol id="i-ship" viewBox="0 0 24 24"><path d="M3 15h18l-2.5 4.5h-13L3 15Z"/><path d="M5 15v-4h14v4"/><path d="M8 11V8h8v3"/><path d="M11 8V5.5h2V8"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01"/></symbol>
+    <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22M4.9 4.9l2.5 2.5M16.6 16.6l2.5 2.5M4.9 19.1l2.5-2.5M16.6 7.4l2.5-2.5"/></symbol>
+    <symbol id="i-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v14"/><path d="M8 11h8"/><path d="M4.5 13.5a7.5 7.5 0 0 0 15 0"/></symbol>
+    <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 9c1.7 0 1.7-1.5 3.3-1.5S7 9 8.7 9s1.7-1.5 3.3-1.5S13.7 9 15.3 9 17 7.5 18.7 7.5 20.3 9 22 9"/><path d="M2 15c1.7 0 1.7-1.5 3.3-1.5S7 15 8.7 15s1.7-1.5 3.3-1.5S13.7 15 15.3 15 17 13.5 18.7 13.5 20.3 15 22 15"/></symbol>
+  </defs>
+</svg>
+<div class="app is-onboarding" id="app">
+
+  <!-- ===== Sidebar (≥900px) ===== -->
+  <aside class="sidebar" aria-label="Main navigation">
+    <div class="brand">
+      <span class="brand-mark"><svg class="icon"><use href="#i-ship"/></svg></span>
+      <span class="brand-name">Cruise Ship<br>Study Hub</span>
+    </div>
+    <nav class="side-nav">
+      <button class="nav-item" data-go="home" data-nav="home"><span class="nav-pill"><svg class="icon"><use href="#i-home"/></svg></span>Home</button>
+      <button class="nav-item" data-go="materi" data-nav="materi"><span class="nav-pill"><svg class="icon"><use href="#i-book"/></svg></span>Study</button>
+      <button class="nav-item" data-go="flashcard" data-nav="latihan"><span class="nav-pill"><svg class="icon"><use href="#i-cards"/></svg></span>Practice</button>
+      <button class="nav-item" data-go="interview" data-nav="interview"><span class="nav-pill"><svg class="icon"><use href="#i-mic"/></svg></span>Interview</button>
+      <button class="nav-item" data-go="ujian" data-nav="ujian"><span class="nav-pill"><svg class="icon"><use href="#i-exam"/></svg></span>Exam</button>
+    </nav>
+    <div class="side-foot stack stack-sm">
+      <div class="card card-tint stack stack-sm">
+        <span class="t-caption">Your role</span>
+        <strong class="js-role-name">Galley Steward</strong>
+        <div class="progress" aria-hidden="true"><span class="js-side-bar" style="width:62%"></span></div>
+        <span class="t-small t-muted"><span class="js-side-pct">62%</span> topics completed</span>
+      </div>
+      <button class="nav-item side-link" data-go="pengaturan" data-nav="pengaturan"><svg class="icon"><use href="#i-settings"/></svg>Settings</button>
+    </div>
+  </aside>
+
+  <!-- ===== Main content ===== -->
+  <main class="main" id="main">
+    <div class="content">
+
+<!-- ================= SCREEN: AUTH ================= -->
+<section class="screen is-active" id="screen-auth" data-screen="auth" aria-labelledby="t-auth">
+  <div class="onb">
+    <div class="onb-hero">
+      <span class="brand-mark" style="margin:0 auto var(--s2)"><svg class="icon"><use href="#i-anchor"/></svg></span>
+      <h1 id="t-auth" tabindex="-1">Cruise Ship Study Hub</h1>
+      <p>Log in to save your progress on this device</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Account mode">
+      <button class="tab" role="tab" id="auth-tab-login" aria-selected="true">Log in</button>
+      <button class="tab" role="tab" id="auth-tab-signup" aria-selected="false">Sign up</button>
+    </div>
+
+    <form class="card stack" id="auth-form" novalidate>
+      <div class="stack stack-sm" id="auth-name-wrap" hidden>
+        <label class="auth-label" for="auth-name">Full name</label>
+        <input class="auth-input" id="auth-name" type="text" autocomplete="name" placeholder="e.g. Andi Nugraha">
+      </div>
+      <div class="stack stack-sm">
+        <label class="auth-label" for="auth-user">Username</label>
+        <input class="auth-input" id="auth-user" type="text" autocomplete="username" placeholder="Your username" spellcheck="false">
+      </div>
+      <div class="stack stack-sm">
+        <label class="auth-label" for="auth-pass">Password</label>
+        <input class="auth-input" id="auth-pass" type="password" autocomplete="current-password" placeholder="At least 4 characters">
+      </div>
+      <div class="stack stack-sm" id="auth-pass2-wrap" hidden>
+        <label class="auth-label" for="auth-pass2">Confirm password</label>
+        <input class="auth-input" id="auth-pass2" type="password" autocomplete="new-password" placeholder="Repeat your password">
+      </div>
+      <p class="auth-error" id="auth-error" role="alert" hidden></p>
+      <button class="btn btn-primary btn-block" type="submit" id="auth-submit">Log in</button>
+      <p class="t-small t-muted t-center">Each account keeps its own progress, saved locally on this device.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= SCREEN: ONBOARDING ================= -->
+<section class="screen" id="screen-onboarding" data-screen="onboarding" aria-labelledby="t-onb">
+  <div class="onb">
+    <div class="onb-hero">
+      <span class="brand-mark" style="margin:0 auto var(--s2)"><svg class="icon"><use href="#i-wheel"/></svg></span>
+      <h1 id="t-onb" tabindex="-1">Cruise Ship Study Hub</h1>
+      <p>Get job-ready for cruise ship hospitality</p>
+      <!-- Ship scene: flat inline SVG -->
+      <svg class="scene" viewBox="0 0 360 150" role="img" aria-label="Illustration of a cruise ship at sea">
+        <circle cx="290" cy="40" r="20" fill="var(--ill-sun)"/>
+        <g fill="var(--ill-cloud)"><rect x="40" y="30" width="56" height="14" rx="7"/><rect x="54" y="22" width="28" height="14" rx="7"/><rect x="220" y="58" width="44" height="12" rx="6"/></g>
+        <!-- hull -->
+        <path d="M78 98h212l-20 24H96Z" fill="var(--primary)"/>
+        <!-- decks -->
+        <rect x="96" y="78" width="176" height="20" rx="3" fill="var(--ill-deck)" stroke="var(--primary)" stroke-width="2"/>
+        <rect x="116" y="60" width="132" height="18" rx="3" fill="var(--ill-deck)" stroke="var(--primary)" stroke-width="2"/>
+        <rect x="140" y="46" width="76" height="14" rx="3" fill="var(--ill-deck)" stroke="var(--primary)" stroke-width="2"/>
+        <!-- funnel -->
+        <path d="M200 30h18l-3 16h-14Z" fill="var(--accent)"/>
+        <rect x="199" y="28" width="20" height="5" rx="2" fill="var(--primary)"/>
+        <!-- windows -->
+        <g fill="var(--ill-window)">
+          <rect x="108" y="85" width="10" height="6" rx="2"/><rect x="126" y="85" width="10" height="6" rx="2"/><rect x="144" y="85" width="10" height="6" rx="2"/><rect x="162" y="85" width="10" height="6" rx="2"/><rect x="180" y="85" width="10" height="6" rx="2"/><rect x="198" y="85" width="10" height="6" rx="2"/><rect x="216" y="85" width="10" height="6" rx="2"/><rect x="234" y="85" width="10" height="6" rx="2"/><rect x="252" y="85" width="10" height="6" rx="2"/>
+          <rect x="128" y="66" width="10" height="6" rx="2"/><rect x="146" y="66" width="10" height="6" rx="2"/><rect x="164" y="66" width="10" height="6" rx="2"/><rect x="182" y="66" width="10" height="6" rx="2"/><rect x="200" y="66" width="10" height="6" rx="2"/><rect x="218" y="66" width="10" height="6" rx="2"/>
+        </g>
+        <g fill="var(--ill-deck)"><circle cx="120" cy="108" r="3"/><circle cx="134" cy="108" r="3"/><circle cx="148" cy="108" r="3"/></g>
+        <!-- waves -->
+        <path d="M0 118c20 0 20-8 40-8s20 8 40 8 20-8 40-8 20 8 40 8 20-8 40-8 20 8 40 8 20-8 40-8 20 8 40 8 20-8 40-8V150H0Z" fill="var(--ill-wave-1)"/>
+        <path d="M0 132c20 0 20-7 40-7s20 7 40 7 20-7 40-7 20 7 40 7 20-7 40-7 20 7 40 7 20-7 40-7 20 7 40 7 20-7 40-7V150H0Z" fill="var(--accent)"/>
+      </svg>
+    </div>
+
+    <div class="stack stack-sm">
+      <h2>Choose your role</h2>
+      <p class="t-small t-muted">General topics are required for all roles. You can switch your role later in Settings.</p>
+    </div>
+
+    <div class="role-list" role="radiogroup" aria-label="Role">
+      <button class="role" role="radio" aria-checked="false" data-role="Storekeeper">
+        <span class="icon-tile is-primary"><svg class="icon"><use href="#i-box"/></svg></span>
+        <span class="grow"><span class="role-name">Storekeeper</span><br><span class="role-sub">Provision &amp; Inventory</span></span>
+        <span class="radio"><svg class="icon"><use href="#i-check"/></svg></span>
+      </button>
+      <button class="role" role="radio" aria-checked="true" data-role="Galley Steward">
+        <span class="icon-tile"><svg class="icon"><use href="#i-sparkle"/></svg></span>
+        <span class="grow"><span class="role-name">Galley Steward</span><br><span class="role-sub">Galley Cleaning &amp; Sanitation</span></span>
+        <span class="radio"><svg class="icon"><use href="#i-check"/></svg></span>
+      </button>
+      <button class="role" role="radio" aria-checked="false" data-role="Laundry">
+        <span class="icon-tile is-warning"><svg class="icon"><use href="#i-shirt"/></svg></span>
+        <span class="grow"><span class="role-name">Laundry</span><br><span class="role-sub">Linen &amp; Laundry Care</span></span>
+        <span class="radio"><svg class="icon"><use href="#i-check"/></svg></span>
+      </button>
+    </div>
+
+    <div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+    <button class="btn btn-primary btn-block js-onb-start" type="button">Start Studying <svg class="icon icon-sm"><use href="#i-arrow-right"/></svg></button>
+  </div>
+</section>
+
+<!-- ================= SCREEN: HOME ================= -->
+<section class="screen" id="screen-home" data-screen="home" aria-labelledby="t-home">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark only-mobile"><svg class="icon"><use href="#i-ship"/></svg></span>
+      <div class="grow">
+        <p class="t-small t-muted js-greeting">Welcome back</p>
+        <h1 id="t-home" tabindex="-1">Ready to study today?</h1>
+      </div>
+    </div>
+    <button class="icon-btn is-outline" data-go="pengaturan" aria-label="Settings"><svg class="icon"><use href="#i-settings"/></svg></button>
+  </header>
+
+  <div class="hero">
+    <div class="grow" style="position:relative;z-index:1">
+      <span class="badge" style="background:rgba(255,255,255,.16);color:inherit"><svg class="icon"><use href="#i-sparkle"/></svg><span class="js-role-name">Galley Steward</span></span>
+      <h2 style="margin-top:var(--s1)">Continue studying</h2>
+      <p class="t-small js-hero-next">3.6 Chemicals Used</p>
+      <button class="btn btn-sm js-continue-btn">Continue <svg class="icon icon-sm"><use href="#i-arrow-right"/></svg></button>
+    </div>
+    <div class="ring js-hero-ring" style="--p:62;position:relative;z-index:1" data-label="62%" role="img" aria-label="62 percent progress"></div>
+    <svg class="waves" viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.2"><use href="#i-waves"/></svg>
+  </div>
+
+  <div class="grid-2 section" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+    <div class="card stat"><span class="stat-num js-stat-done">0</span><span class="t-small t-muted">Topics completed</span></div>
+    <div class="card stat"><span class="stat-num js-stat-quiz">—</span><span class="t-small t-muted">Best exam score</span></div>
+    <div class="card stat"><span class="row row-sm"><span class="stat-num js-stat-streak">0</span><svg class="icon icon-sm" style="color:var(--warning-text)" aria-hidden="true"><use href="#i-flame"/></svg></span><span class="t-small t-muted">Day streak</span></div>
+  </div>
+
+  <div class="home-cols">
+    <section class="section" aria-labelledby="t-latihan">
+      <div class="section-head"><h2 id="t-latihan">Quick practice</h2></div>
+      <div class="grid-2 tiles">
+        <button class="card tile" data-go="materi"><span class="icon-tile is-primary"><svg class="icon"><use href="#i-book"/></svg></span><span><strong>Study</strong><br><span class="t-small t-muted js-total-topics">63 topics</span></span></button>
+        <button class="card tile" data-go="flashcard"><span class="icon-tile"><svg class="icon"><use href="#i-cards"/></svg></span><span><strong>Flashcards</strong><br><span class="t-small t-muted js-fc-tile">5 cards · 0 known</span></span></button>
+        <button class="card tile" data-go="kuis"><span class="icon-tile is-success"><svg class="icon"><use href="#i-target"/></svg></span><span><strong>Quiz</strong><br><span class="t-small t-muted js-quiz-tile">11 questions</span></span></button>
+        <button class="card tile" data-go="interview"><span class="icon-tile is-warning"><svg class="icon"><use href="#i-mic"/></svg></span><span><strong>Interview</strong><br><span class="t-small t-muted js-iv-tile">2-min simulation</span></span></button>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="t-progress">
+      <div class="section-head"><h2 id="t-progress">Study progress</h2><button class="btn btn-ghost btn-sm" data-go="materi">View all</button></div>
+      <div class="card stack">
+        <div class="bar-row"><span class="t-small"><strong>General</strong> <span class="badge badge-primary">Required</span></span><span class="t-small t-muted js-gen-count">14/18</span><div class="progress is-primary"><span class="js-gen-bar" style="width:78%"></span></div></div>
+        <div class="bar-row"><span class="t-small"><strong class="js-role-name">Galley Steward</strong></span><span class="t-small t-muted js-role-count">5/11</span><div class="progress"><span class="js-role-bar" style="width:45%"></span></div></div>
+        <div class="bar-row"><span class="t-small"><strong>Final exam</strong></span><span class="t-small t-muted js-exam-stat">Not taken</span><div class="progress"><span class="js-exam-bar" style="width:0%"></span></div></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="section" aria-labelledby="t-tip">
+    <div class="card row" style="align-items:flex-start">
+      <span class="icon-tile"><svg class="icon"><use href="#i-anchor"/></svg></span>
+      <div class="grow stack stack-sm">
+        <div class="row row-sm wrap"><h2 id="t-tip">Tip of the day</h2><span class="badge badge-additional"><svg class="icon"><use href="#i-plus"/></svg>Additional</span></div>
+        <p>Clean first, then sanitize. Cleaning removes dirt. Sanitizing reduces germs.</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= SCREEN: STUDY ================= -->
+<section class="screen" id="screen-materi" data-screen="materi" aria-labelledby="t-materi">
+  <header class="topbar">
+    <h1 id="t-materi" tabindex="-1">Study</h1>
+    <button class="icon-btn is-outline" data-go="pengaturan" aria-label="Settings"><svg class="icon"><use href="#i-settings"/></svg></button>
+  </header>
+
+  <div class="stack">
+    <label class="search">
+      <span class="sr-only">Search study topics</span>
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" id="materi-search" placeholder="Search topics, e.g. PPE, FIFO…" autocomplete="off">
+    </label>
+
+    <div class="tabs" role="tablist" aria-label="Study categories">
+      <button class="tab" role="tab" aria-selected="true" data-tab="general">General</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="role"><span class="js-role-name">Galley Steward</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="saved">Saved <span class="js-saved-count"></span></button>
+    </div>
+
+    <div class="row row-sm wrap t-small t-muted">
+      <span class="row row-sm"><span class="badge badge-additional"><svg class="icon"><use href="#i-plus"/></svg>Additional</span>extra study note</span>
+      <span class="row row-sm"><span class="badge badge-check"><svg class="icon"><use href="#i-alert"/></svg>Check company standard</span>verify ship rules</span>
+    </div>
+  </div>
+
+  <!-- Search results (across all 4 parts when query is active) -->
+  <div class="section js-search-results" hidden>
+    <div class="row between wrap" style="margin-bottom:var(--s2);gap:8px">
+      <h2 class="js-search-heading">Search results</h2>
+      <button class="btn btn-ghost btn-sm js-clear-search" type="button">Clear search</button>
+    </div>
+    <div class="js-search-list"></div>
+    <div class="card empty js-empty" hidden>
+      <svg class="illus" viewBox="0 0 128 96" aria-hidden="true">
+        <path d="M0 74c10.7 0 10.7-6 21.3-6s10.7 6 21.3 6 10.7-6 21.4-6 10.7 6 21.3 6 10.7-6 21.3-6 10.7 6 21.4 6V96H0Z" fill="var(--accent-tint)"/>
+        <circle cx="58" cy="38" r="22" fill="none" stroke="var(--accent)" stroke-width="4"/><path d="m74 54 14 14" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M50 38h16" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <h2>No topics found</h2>
+      <p class="t-muted">Try another keyword, such as “PPE”, “FIFO”, “chlorine”, or “mangler”.</p>
+      <button class="btn btn-secondary btn-sm js-clear-search" type="button">Clear search</button>
+    </div>
+  </div>
+
+  <!-- Tab: General (Part 1 · 18 topics) -->
+  <div class="section" role="tabpanel" data-panel="general">
+    <div class="row between wrap" style="margin-bottom:var(--s2);gap:8px">
+      <h2>Part 1 · General <span class="badge badge-primary" style="vertical-align:middle">Required</span></h2>
+      <div class="row row-sm">
+        <span class="t-small t-muted js-part-meta" data-part-meta="general">14/18 done</span>
+        <button class="btn btn-ghost btn-sm js-expand-all" type="button" data-target="general">Expand all</button>
+      </div>
+    </div>
+    <div class="accordion js-part-list" id="materi-general" data-part="general"></div>
+  </div>
+  <!-- Tab: Role (Part 2 Storekeeper · Part 3 Galley Steward · Part 4 Laundry) -->
+  <div class="section" role="tabpanel" data-panel="role" hidden>
+    <div class="role-pills" role="group" aria-label="Select role section">
+      <button class="role-pill" type="button" data-pick-role="Galley Steward" aria-pressed="true">Galley Steward <span class="t-small t-muted">(11)</span></button>
+      <button class="role-pill" type="button" data-pick-role="Storekeeper" aria-pressed="false">Storekeeper <span class="t-small t-muted">(20)</span></button>
+      <button class="role-pill" type="button" data-pick-role="Laundry" aria-pressed="false">Laundry <span class="t-small t-muted">(14)</span></button>
+    </div>
+    <div data-role-panel="Galley Steward">
+      <div class="row between wrap" style="margin-bottom:var(--s2);gap:8px">
+        <h2>Part 3 · Galley Steward</h2>
+        <div class="row row-sm">
+          <span class="t-small t-muted js-part-meta" data-part-meta="Galley Steward">5/11 done</span>
+          <button class="btn btn-ghost btn-sm js-expand-all" type="button" data-target="Galley Steward">Expand all</button>
+        </div>
+      </div>
+      <div class="accordion js-part-list" id="materi-galley" data-part="Galley Steward"></div>
+    </div>
+    <div data-role-panel="Storekeeper" hidden>
+      <div class="row between wrap" style="margin-bottom:var(--s2);gap:8px">
+        <h2>Part 2 · Storekeeper</h2>
+        <div class="row row-sm">
+          <span class="t-small t-muted js-part-meta" data-part-meta="Storekeeper">7/20 done</span>
+          <button class="btn btn-ghost btn-sm js-expand-all" type="button" data-target="Storekeeper">Expand all</button>
+        </div>
+      </div>
+      <div class="accordion js-part-list" id="materi-storekeeper" data-part="Storekeeper"></div>
+    </div>
+    <div data-role-panel="Laundry" hidden>
+      <div class="row between wrap" style="margin-bottom:var(--s2);gap:8px">
+        <h2>Part 4 · Laundry</h2>
+        <div class="row row-sm">
+          <span class="t-small t-muted js-part-meta" data-part-meta="Laundry">3/14 done</span>
+          <button class="btn btn-ghost btn-sm js-expand-all" type="button" data-target="Laundry">Expand all</button>
+        </div>
+      </div>
+      <div class="accordion js-part-list" id="materi-laundry" data-part="Laundry"></div>
+    </div>
+  </div>
+
+  <!-- Tab: Saved -->
+  <div class="section" role="tabpanel" data-panel="saved" hidden>
+    <div class="accordion js-saved-list" id="materi-saved"></div>
+    <div class="card empty js-saved-empty">
+      <svg class="illus" viewBox="0 0 128 96" aria-hidden="true">
+        <path d="M0 74c10.7 0 10.7-6 21.3-6s10.7 6 21.3 6 10.7-6 21.4-6 10.7 6 21.3 6 10.7-6 21.3-6 10.7 6 21.4 6V96H0Z" fill="var(--accent-tint)"/>
+        <circle cx="64" cy="12" r="6" fill="none" stroke="var(--primary)" stroke-width="3.5"/>
+        <path d="M64 18v44M52 30h24M40 46a24 24 0 0 0 48 0" fill="none" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+      <h2>No saved topics yet</h2>
+      <p class="t-muted">Open any topic and tap Save to bookmark it for quick review.</p>
+      <button class="btn btn-secondary btn-sm" type="button" data-tab-jump="general"><svg class="icon icon-sm"><use href="#i-book"/></svg>Browse topics</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCREEN: FLASHCARDS (Practice) ================= -->
+<section class="screen" id="screen-flashcard" data-screen="flashcard" data-nav-group="latihan" aria-labelledby="t-fc">
+  <header class="topbar">
+    <h1 id="t-fc" tabindex="-1">Practice</h1>
+    <button class="icon-btn is-outline" data-go="pengaturan" aria-label="Settings"><svg class="icon"><use href="#i-settings"/></svg></button>
+  </header>
+  <div class="segmented" role="tablist" aria-label="Practice mode" style="margin-bottom:var(--s3)">
+    <button class="tab" role="tab" aria-selected="true">Flashcards</button>
+    <button class="tab" role="tab" aria-selected="false" data-go="kuis">Quiz</button>
+  </div>
+
+  <div class="quiz-head" style="max-width:560px;margin-left:auto;margin-right:auto">
+    <span class="t-small t-muted" style="white-space:nowrap">Card <strong class="js-fc-pos" style="color:var(--text)">1</strong> of <span class="js-fc-total">5</span></span>
+    <div class="progress"><span class="js-fc-bar" style="width:20%"></span></div>
+    <span class="badge badge-primary">General</span>
+  </div>
+
+  <div class="fc-wrap">
+    <button class="flashcard" id="flashcard" aria-label="Flashcard. Tap to reveal answer">
+      <span class="fc-face fc-front">
+        <span class="fc-top"><span class="t-caption">Term</span><span class="js-fc-badge"></span></span>
+    <span class="js-fc-known" style="position:absolute;bottom:14px;left:0;right:0;text-align:center" hidden></span>
+        <svg class="icon fc-wheel" aria-hidden="true"><use href="#i-wheel"/></svg>
+        <span class="fc-term js-fc-term">FIFO</span>
+        <span class="fc-hint"><svg class="icon icon-sm"><use href="#i-tap"/></svg>Tap to reveal answer</span>
+      </span>
+      <span class="fc-face fc-back">
+        <span class="fc-top"><span class="t-caption">Answer</span></span>
+        <span class="fc-ans js-fc-ans">First In, First Out. The item that came first goes out first.</span>
+        <span class="fc-hint" style="color:inherit;opacity:.85"><svg class="icon icon-sm"><use href="#i-rotate"/></svg>Tap to flip back</span>
+      </span>
+    </button>
+  </div>
+
+  <div class="fc-actions">
+    <button class="btn btn-danger js-fc-again"><svg class="icon icon-sm"><use href="#i-rotate"/></svg>Review again</button>
+    <button class="btn btn-primary js-fc-got"><svg class="icon icon-sm"><use href="#i-check"/></svg>Got it</button>
+  </div>
+  <div class="fc-nav">
+    <button class="btn btn-ghost btn-sm js-fc-prev"><svg class="icon icon-sm"><use href="#i-chev-left"/></svg>Previous</button>
+    <button class="btn btn-ghost btn-sm js-fc-skip">Next<svg class="icon icon-sm"><use href="#i-chev-right"/></svg></button>
+  </div>
+</section>
+
+<!-- ================= SCREEN: QUIZ (Practice) ================= -->
+<section class="screen" id="screen-kuis" data-screen="kuis" data-nav-group="latihan" aria-labelledby="t-kuis">
+  <header class="topbar">
+    <button class="icon-btn" data-go="flashcard" aria-label="Back"><svg class="icon"><use href="#i-chev-left"/></svg></button>
+    <h1 id="t-kuis" tabindex="-1">Quiz</h1>
+    <span class="badge badge-neutral"><svg class="icon"><use href="#i-target"/></svg>Practice quiz</span>
+  </header>
+  <div class="segmented" role="tablist" aria-label="Practice mode" style="margin-bottom:var(--s3)">
+    <button class="tab" role="tab" aria-selected="false" data-go="flashcard">Flashcards</button>
+    <button class="tab" role="tab" aria-selected="true">Quiz</button>
+  </div>
+
+  <div class="q-card" style="margin:0 auto">
+    <div class="quiz-head">
+      <span class="t-small t-muted" style="white-space:nowrap">Question <strong class="js-q-pos" style="color:var(--text)">1</strong> of <span class="js-q-total">4</span></span>
+      <div class="progress"><span class="js-q-bar" style="width:25%"></span></div>
+    </div>
+
+    <div class="card card-lg stack">
+      <span class="row row-sm wrap"><span class="badge badge-primary js-q-topic">1.9 Three-Bucket System</span></span>
+      <p class="q-text js-q-text">Which bucket is used to SANITIZE in the three-bucket system?</p>
+      <ul class="options js-options" role="list"></ul>
+      <div class="feedback js-feedback" role="status" aria-live="polite" hidden></div>
+      <div class="row between wrap">
+        <button class="btn btn-ghost btn-sm js-q-skip">Skip</button>
+        <button class="btn btn-primary js-q-check" disabled>Check answer</button>
+      </div>
+    </div>
+
+    <!-- State reference for designers -->
+    <details class="section card">
+      <summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600">Preview all quiz option states</summary>
+      <div class="state-demo" style="margin-top:var(--s2)">
+        <div class="option" aria-disabled="true"><span class="opt-key">A</span><span class="opt-text">Default</span></div>
+        <div class="option is-selected" aria-disabled="true"><span class="opt-key">B</span><span class="opt-text">Selected</span></div>
+        <div class="option is-correct" aria-disabled="true"><span class="opt-key"><svg class="icon"><use href="#i-check"/></svg></span><span class="opt-text">Correct</span><span class="opt-status">Correct</span></div>
+        <div class="option is-wrong" aria-disabled="true"><span class="opt-key"><svg class="icon"><use href="#i-x"/></svg></span><span class="opt-text">Wrong</span><span class="opt-status">Wrong</span></div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= SCREEN: INTERVIEW ================= -->
+<section class="screen" id="screen-interview" data-screen="interview" aria-labelledby="t-iv">
+  <header class="topbar">
+    <h1 id="t-iv" tabindex="-1">Interview</h1>
+    <button class="icon-btn is-outline" data-go="pengaturan" aria-label="Settings"><svg class="icon"><use href="#i-settings"/></svg></button>
+  </header>
+
+  <div class="iv-cols">
+    <div class="stack">
+      <div class="card card-lg stack">
+        <div class="row between wrap">
+          <span class="badge badge-primary js-iv-pos">Question 2 of 5</span>
+          <span class="badge badge-neutral js-iv-cat">Scenario · Guest Complaint</span>
+        </div>
+        <p class="prompt-q js-iv-q">A guest says the table is dirty and he is angry. What do you do?</p>
+
+        <div class="timer">
+          <div class="timer-ring" id="timer-ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="trk" cx="60" cy="60" r="52" fill="none" stroke-width="8"/>
+              <circle class="val" id="timer-val" cx="60" cy="60" r="52" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="0"/>
+            </svg>
+            <div class="timer-num">
+              <strong id="timer-text" role="timer" aria-live="off">02:00</strong>
+              <span class="t-small t-muted">time left</span>
+            </div>
+          </div>
+          <span class="timer-state" id="timer-state"><svg class="icon icon-xs"><use href="#i-clock"/></svg>Ready to start</span>
+        </div>
+
+        <div class="row" style="justify-content:center;gap:12px">
+          <button class="btn btn-secondary" id="timer-reset" aria-label="Reset timer"><svg class="icon icon-sm"><use href="#i-rotate"/></svg>Reset</button>
+          <button class="btn btn-primary" id="timer-toggle" style="min-width:160px"><svg class="icon icon-sm"><use href="#i-play"/></svg><span>Start answering</span></button>
+        </div>
+      </div>
+
+      <div class="row between">
+        <button class="btn btn-ghost btn-sm js-iv-prev"><svg class="icon icon-sm"><use href="#i-chev-left"/></svg>Previous</button>
+        <button class="btn btn-ghost btn-sm js-iv-next">Next<svg class="icon icon-sm"><use href="#i-chev-right"/></svg></button>
+      </div>
+    </div>
+
+    <div class="stack section">
+      <div class="card stack">
+        <h2>Answer steps</h2>
+        <ol class="t-small js-iv-steps" style="padding-left:20px;display:flex;flex-direction:column;gap:4px;margin:0">
+          <li>Listen. Do not interrupt.</li>
+          <li>Apologize.</li>
+          <li>Act quickly.</li>
+          <li>Apologize again and check the guest is satisfied.</li>
+          <li>If not satisfied, call your supervisor.</li>
+        </ol>
+      </div>
+      <div class="card stack">
+        <div class="row row-sm wrap"><h2>Useful phrases</h2><span class="badge badge-additional"><svg class="icon"><use href="#i-plus"/></svg>Additional</span></div>
+        <div class="stack stack-sm js-iv-phrases">
+          <p class="phrase">“I am sorry for the inconvenience.”</p>
+          <p class="phrase">“I will take care of it right away.”</p>
+          <p class="phrase">“Let me check with my supervisor.”</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCREEN: EXAM (result) ================= -->
+<section class="screen" id="screen-ujian" data-screen="ujian" aria-labelledby="t-ujian">
+  <header class="topbar">
+    <h1 id="t-ujian" tabindex="-1">Exam Results</h1>
+    <button class="icon-btn is-outline" data-go="pengaturan" aria-label="Settings"><svg class="icon"><use href="#i-settings"/></svg></button>
+  </header>
+
+  <!-- Empty state: exam not taken yet -->
+  <div class="card empty js-exam-empty">
+    <svg class="illus" viewBox="0 0 128 96" aria-hidden="true">
+      <path d="M0 74c10.7 0 10.7-6 21.3-6s10.7 6 21.3 6 10.7-6 21.4-6 10.7 6 21.3 6 10.7-6 21.3-6 10.7 6 21.4 6V96H0Z" fill="var(--accent-tint)"/>
+      <rect x="44" y="16" width="40" height="52" rx="5" fill="none" stroke="var(--primary)" stroke-width="4"/>
+      <path d="m54 40 6 6 14-14" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M52 58h24" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <h2>No exam results yet</h2>
+    <p class="t-muted">Finish the quiz to see your exam score and answer review here.</p>
+    <button class="btn btn-primary js-exam-start" type="button"><svg class="icon icon-sm"><use href="#i-play"/></svg>Start exam</button>
+  </div>
+
+  <div class="result-cols js-exam-results" hidden>
+    <div class="card card-lg result-hero section">
+      <span class="t-caption">Final exam · <span class="js-role-name">Galley Steward</span></span>
+      <div class="ring ring-lg js-exam-ring" style="--p:0" data-label="0%" role="img" aria-label="Score 0 percent"></div>
+      <span class="status-pass js-exam-status"><svg class="icon icon-sm"><use href="#i-check-circle"/></svg>Passed</span>
+      <p class="t-muted js-exam-summary">0 of 0 correct · Passing score 70%</p>
+      <div class="row wrap" style="justify-content:center;gap:12px;width:100%">
+        <button class="btn btn-secondary grow js-exam-start" type="button"><svg class="icon icon-sm"><use href="#i-rotate"/></svg>Retake exam</button>
+        <button class="btn btn-primary grow" data-go="home">Back to Home</button>
+      </div>
+    </div>
+
+    <div class="stack">
+      <section class="card stack section" aria-labelledby="t-per">
+        <h2 id="t-per">Score by section</h2>
+        <div class="bar-row"><span class="t-small"><strong>General</strong></span><span class="t-small js-exam-gen-score">0/0</span><div class="progress js-exam-gen-bar-wrap"><span class="js-exam-gen-bar" style="width:0%"></span></div></div>
+        <div class="bar-row"><span class="t-small"><strong class="js-role-name">Galley Steward</strong></span><span class="t-small js-exam-role-score">0/0</span><div class="progress js-exam-role-bar-wrap"><span class="js-exam-role-bar" style="width:0%"></span></div></div>
+      </section>
+
+      <section class="card section" aria-labelledby="t-review">
+        <div class="section-head" style="margin-bottom:var(--s1)"><h2 id="t-review">Review answers</h2><span class="t-small t-muted js-exam-wrong">0 incorrect</span></div>
+        <div class="js-exam-review"></div>
+      </section>
+
+      <section class="card section" aria-labelledby="t-hist">
+        <h2 id="t-hist" style="margin-bottom:var(--s1)">Attempt history</h2>
+        <div class="stack stack-sm js-exam-history" id="exam-history"></div>
+        <p class="t-small t-muted js-exam-nohist">No previous attempts.</p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCREEN: SETTINGS ================= -->
+<section class="screen" id="screen-pengaturan" data-screen="pengaturan" aria-labelledby="t-set">
+  <header class="topbar">
+    <button class="icon-btn" data-go="home" aria-label="Back to Home"><svg class="icon"><use href="#i-chev-left"/></svg></button>
+    <h1 id="t-set" tabindex="-1">Settings</h1>
+  </header>
+
+  <div class="settings-wrap stack stack-lg">
+    <div class="card profile">
+      <span class="avatar js-avatar" aria-hidden="true">?</span>
+      <div class="grow">
+        <strong class="js-profile-name">Guest</strong>
+        <p class="t-small t-muted">Role: <span class="js-role-name">Galley Steward</span></p>
+      </div>
+      <button class="btn btn-secondary btn-sm" data-go="onboarding"><svg class="icon icon-sm"><use href="#i-swap"/></svg>Change role</button>
+    </div>
+
+    <section aria-labelledby="t-tampilan">
+      <h2 id="t-tampilan" style="margin-bottom:var(--s1)">Appearance</h2>
+      <div class="card list">
+        <div class="list-row">
+          <span class="icon-tile is-primary" style="width:40px;height:40px"><svg class="icon icon-sm"><use href="#i-moon"/></svg></span>
+          <div class="grow"><span id="lbl-dark">Dark mode</span><p class="t-small t-muted">Easier on the eyes for night shifts</p></div>
+          <button class="switch" role="switch" aria-checked="false" aria-labelledby="lbl-dark" id="dark-toggle"></button>
+        </div>
+        <div class="list-row" style="flex-wrap:wrap;row-gap:12px">
+          <span class="icon-tile is-primary" style="width:40px;height:40px"><svg class="icon icon-sm"><use href="#i-text"/></svg></span>
+          <div class="grow" style="min-width:120px"><span>Text size</span></div>
+          <div class="segmented" role="radiogroup" aria-label="Text size" style="flex:1 1 180px;max-width:240px">
+            <button class="tab" role="radio" aria-checked="false" aria-selected="false" data-size="14px">A-</button>
+            <button class="tab" role="radio" aria-checked="true" aria-selected="true" data-size="16px">A</button>
+            <button class="tab" role="radio" aria-checked="false" aria-selected="false" data-size="18px">A+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-belajar">
+      <h2 id="t-belajar" style="margin-bottom:var(--s1)">Study</h2>
+      <div class="card list">
+        <div class="list-row">
+          <span class="icon-tile" style="width:40px;height:40px"><svg class="icon icon-sm"><use href="#i-bell-off"/></svg></span>
+          <div class="grow"><span id="lbl-remind">Daily reminder</span><p class="t-small t-muted">Every day, 19:00</p></div>
+          <button class="switch" role="switch" aria-checked="true" aria-labelledby="lbl-remind" id="remind-toggle"></button>
+        </div>
+        <div class="list-row">
+          <span class="icon-tile" style="width:40px;height:40px"><svg class="icon icon-sm"><use href="#i-plus"/></svg></span>
+          <div class="grow"><span id="lbl-extra">Show Additional material</span><p class="t-small t-muted">Extra study notes beyond original handout</p></div>
+          <button class="switch" role="switch" aria-checked="true" aria-labelledby="lbl-extra" id="extra-toggle"></button>
+        </div>
+        <div class="list-row" id="row-iv-duration">
+          <span class="icon-tile" style="width:40px;height:40px"><svg class="icon icon-sm"><use href="#i-clock"/></svg></span>
+          <div class="grow"><span>Interview duration</span></div>
+          <div class="segmented" role="radiogroup" aria-label="Interview duration" style="flex:0 1 auto">
+            <button class="tab" role="radio" aria-checked="false" aria-selected="false" data-ivdur="60">1 min</button>
+            <button class="tab" role="radio" aria-checked="true" aria-selected="true" data-ivdur="120">2 min</button>
+            <button class="tab" role="radio" aria-checked="false" aria-selected="false" data-ivdur="180">3 min</button>
+          </div>
+        </div>
+        <div class="list-row">
+          <span class="icon-tile" style="width:40px;height:40px"><svg class="icon icon-sm"><use href="#i-globe"/></svg></span>
+          <div class="grow"><span>Menu language</span></div>
+          <span class="t-small t-muted">English</span><svg class="icon icon-sm t-muted" aria-hidden="true"><use href="#i-chev-right"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-data">
+      <h2 id="t-data" style="margin-bottom:var(--s1)">Data</h2>
+      <div class="card stack">
+        <p class="t-small t-muted">Progress is stored on this device, per account.</p>
+        <button class="btn btn-danger btn-block" id="reset-progress-btn"><svg class="icon icon-sm"><use href="#i-trash"/></svg>Reset study progress</button>
+        <button class="btn btn-secondary btn-block" id="logout-btn"><svg class="icon icon-sm"><use href="#i-swap"/></svg>Log out</button>
+      </div>
+    </section>
+
+    <p class="t-small t-muted t-center">Cruise Ship Study Hub · Prototype v0.1</p>
+  </div>
+</section>
+    </div>
+  </main>
+
+  <!-- ===== Bottom navigation (<900px) ===== -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-item" data-go="home" data-nav="home"><span class="nav-pill"><svg class="icon"><use href="#i-home"/></svg></span>Home</button>
+    <button class="nav-item" data-go="materi" data-nav="materi"><span class="nav-pill"><svg class="icon"><use href="#i-book"/></svg></span>Study</button>
+    <button class="nav-item" data-go="flashcard" data-nav="latihan"><span class="nav-pill"><svg class="icon"><use href="#i-cards"/></svg></span>Practice</button>
+    <button class="nav-item" data-go="interview" data-nav="interview"><span class="nav-pill"><svg class="icon"><use href="#i-mic"/></svg></span>Interview</button>
+    <button class="nav-item" data-go="ujian" data-nav="ujian"><span class="nav-pill"><svg class="icon"><use href="#i-exam"/></svg></span>Exam</button>
+  </nav>
+</div>
+<script>
+/* =========================================================
+   Auth & storage — multi-account, data saved in localStorage
+   ========================================================= */
+const Auth = (() => {
+  const DB_KEY = 'cruisestudy_db_v1';   // { users: { username: {name, pass, profile} } }
+  const SES_KEY = 'cruisestudy_session'; // current username
+  const DEFAULT_PROFILE = { role:'Galley Steward', theme:'light', font:'16px', extra:true, ivDur:120 };
+
+  function readDB() {
+    try { return JSON.parse(localStorage.getItem(DB_KEY)) || { users:{} }; }
+    catch { return { users:{} }; }
+  }
+  function writeDB(db) {
+    try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch {}
+  }
+  const users = () => Object.keys(readDB().users);
+
+  function currentUser() {
+    const name = localStorage.getItem(SES_KEY);
+    if (!name) return null;
+    const db = readDB();
+    return db.users[name] ? { username:name, name:db.users[name].name, profile:db.users[name].profile } : null;
+  }
+
+  function signUp(name, username, pass) {
+    const db = readDB();
+    if (db.users[username]) return { ok:false, error:'That username is already taken. Try another one.' };
+    db.users[username] = { name:name.trim(), pass, profile:{ ...DEFAULT_PROFILE } };
+    writeDB(db);
+    localStorage.setItem(SES_KEY, username);
+    return { ok:true, user:{ username, name:name.trim(), profile:db.users[username].profile } };
+  }
+
+  function logIn(username, pass) {
+    const db = readDB();
+    const u = db.users[username];
+    if (!u) return { ok:false, error:'No account found with that username. Sign up first.' };
+    if (u.pass !== pass) return { ok:false, error:'Wrong password. Try again.' };
+    localStorage.setItem(SES_KEY, username);
+    return { ok:true, user:{ username, name:u.name, profile:u.profile } };
+  }
+
+  function logOut() { localStorage.removeItem(SES_KEY); }
+
+  function getProfile(key, fallback) {
+    const u = currentUser();
+    if (!u) return fallback;
+    return (u.profile[key] !== undefined) ? u.profile[key] : fallback;
+  }
+  function setProfile(key, value) {
+    const name = localStorage.getItem(SES_KEY);
+    if (!name) return;
+    const db = readDB();
+    if (!db.users[name]) return;
+    db.users[name].profile[key] = value;
+    writeDB(db);
+  }
+  return { users, currentUser, signUp, logIn, logOut, getProfile, setProfile };
+})();
+
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const app = $('#app');
+
+  /* --- 0. Progress store (per account, saved in localStorage) --- */
+  const PKEY = u => `cruisestudy_progress_${u}`;
+  const blankProgress = () => ({ done:[], saved:[], fcKnown:[], attempts:[], best:null, streak:0, lastDay:null });
+  let prog = blankProgress();
+
+  function loadProgress() {
+    const user = Auth.currentUser();
+    if (!user) { prog = blankProgress(); return; }
+    try {
+      const raw = JSON.parse(localStorage.getItem(PKEY(user.username)));
+      prog = raw ? { ...blankProgress(), ...raw } : blankProgress();
+    } catch { prog = blankProgress(); }
+    // Streak: +1 on a new day, keep when same day, reset after a missed day
+    const today = new Date().toDateString();
+    if (prog.lastDay !== today) {
+      const yest = new Date(Date.now() - 86400000).toDateString();
+      prog.streak = (prog.lastDay === yest) ? (prog.streak || 0) + 1 : 1;
+      prog.lastDay = today;
+      saveProgress();
+    }
+  }
+  function saveProgress() {
+    const user = Auth.currentUser();
+    if (!user) return;
+    prog.done = [...doneSet];
+    prog.saved = [...savedSet];
+    try { localStorage.setItem(PKEY(user.username), JSON.stringify(prog)); } catch {}
+  }
+
+  /* --- 1. Auth screen --- */
+  const authForm = $('#auth-form');
+  const authError = $('#auth-error');
+  let authMode = 'login';
+  function setAuthMode(mode) {
+    authMode = mode;
+    $('#auth-tab-login').setAttribute('aria-selected', String(mode === 'login'));
+    $('#auth-tab-signup').setAttribute('aria-selected', String(mode === 'signup'));
+    $('#auth-name-wrap').hidden = mode !== 'signup';
+    $('#auth-pass2-wrap').hidden = mode !== 'signup';
+    $('#auth-submit').textContent = mode === 'login' ? 'Log in' : 'Create account';
+    authError.hidden = true;
+  }
+  $('#auth-tab-login').addEventListener('click', () => setAuthMode('login'));
+  $('#auth-tab-signup').addEventListener('click', () => setAuthMode('signup'));
+  function showAuthError(msg) {
+    authError.textContent = msg;
+    authError.hidden = false;
+  }
+  authForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const user = $('#auth-user').value.trim().toLowerCase();
+    const pass = $('#auth-pass').value;
+    if (!user || !pass) return showAuthError('Please fill in both username and password.');
+    if (authMode === 'login') {
+      const res = Auth.logIn(user, pass);
+      if (!res.ok) return showAuthError(res.error);
+      enterApp(res.user);
+    } else {
+      const name = $('#auth-name').value.trim();
+      if (!name) return showAuthError('Please enter your full name.');
+      if (pass.length < 4) return showAuthError('Password must be at least 4 characters.');
+      if (pass !== $('#auth-pass2').value) return showAuthError('Passwords do not match.');
+      const res = Auth.signUp(name, user, pass);
+      if (!res.ok) return showAuthError(res.error);
+      enterApp(res.user, true);
+    }
+  });
+
+  /* --- 2. Screen navigation --- */
+  const navMap = { home:'home', materi:'materi', flashcard:'latihan', kuis:'latihan', interview:'interview', ujian:'ujian', pengaturan:'pengaturan' };
+  let currentScreen = 'auth';
+  let needsOnboarding = false;
+
+  function go(name, focusHeading = true) {
+    const target = $(`#screen-${name}`);
+    if (!target) return;
+    // Guard: auth required, onboarding for new accounts
+    if (name !== 'auth' && !Auth.currentUser()) { go('auth', false); return; }
+    if (name !== 'auth' && needsOnboarding && name !== 'onboarding') { go('onboarding', false); return; }
+    if (currentScreen === 'interview' && name !== 'interview') pauseTimer();
+    currentScreen = name;
+    $$('.screen').forEach(s => s.classList.toggle('is-active', s === target));
+    app.classList.toggle('is-onboarding', name === 'auth' || name === 'onboarding');
+    const activeNav = navMap[name] || '';
+    $$('[data-nav]').forEach(b => {
+      if (b.dataset.nav === activeNav) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (focusHeading) {
+      const h1 = $('h1', target);
+      if (h1) h1.focus({ preventScroll: true });
+    }
+    try { history.replaceState(null, '', '#' + name); } catch {}
+  }
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-go]');
+    if (btn) go(btn.dataset.go);
+  });
+
+  /* --- 2. Complete Study Material Data (from materi.txt: 63 topics) --- */
+  const MATERI_PARTS = {
+    'general': { label: 'Part 1 · General', badge: 'General', items: [
+      { num:'1.1', title:'Cross Contamination', body:[
+        ['p','Meaning: Germs (bacteria and viruses) move from one place, food, or tool to another.'],
+        ['h','How to prevent it:'],
+        ['ul',['Wear PPE.','Keep clean tools and dirty tools apart.','Use different tools for different areas.','Wash your hands before and after work.','Keep your body clean.']]
+      ]},
+      { num:'1.2', title:'Body Hygiene', check:true, body:[
+        ['p','Meaning: Keeping your body, uniform, hair, nails, and personal items clean.'],
+        ['ul',['Shower 2 times a day.','Brush your teeth 3 times a day.','Shave your beard.','Keep nails short.','Keep hair neat.','Wear a clean, neat uniform.','Use deodorant and perfume.','Polish your shoes.']],
+        ['check','Food workers are often told to avoid strong perfume.']
+      ]},
+      { num:'1.3', title:'Handwashing', extra:true, body:[
+        ['p','Steps: Wet hands > add soap > scrub at least 20 seconds (palms, backs, between fingers, thumbs, nails) > rinse > dry with a paper towel.'],
+        ['h','Wash your hands:'],
+        ['ul',['Before and after work','After using the toilet','After touching garbage, chemicals, or raw food','After sneezing, coughing, eating, or smoking','Before wearing new gloves']]
+      ]},
+      { num:'1.4', title:'Sanitizing', body:[
+        ['p','Meaning: Reducing germs on a surface to a safe level, following health standards.'],
+        ['extra','Cleaning removes dirt. Sanitizing reduces germs. Clean first, then sanitize.']
+      ]},
+      { num:'1.5', title:'Garbage', check:true, body:[
+        ['p','Meaning: Waste that people can no longer use.'],
+        ['p','How to handle it: Wear PPE and separate waste by bin color.'],
+        ['ul',['Yellow: food waste','Grey: aluminum cans','Blue: plastic (wrap, straws)','Red: human and hazardous waste (tissues, diapers, tampons)','White: paper and wood','Green: glass and bottles']],
+        ['check','Bin colors can be different on each cruise line.']
+      ]},
+      { num:'1.6', title:'Chemicals', body:[
+        ['p','Meaning: Substances used to clean and sanitize.'],
+        ['h','Safety rules:'],
+        ['ul',['Wear PPE.','Read the label before use.','All crew must be able to read the MSDS.','Store chemicals separately, based on their labels.','Never mix chemicals unless the instructions allow it.']],
+        ['p','Characteristics: corrosive (damages skin or metal), reactive (can react dangerously), flammable (burns easily).']
+      ]},
+      { num:'1.7', title:'MSDS (Material Safety Data Sheet)', body:[
+        ['p','Meaning: A document that explains how to use a chemical safely. Today it is often called SDS (Safety Data Sheet).'],
+        ['h','It tells you:'],
+        ['ul',['What the chemical is and its dangers','How to store it','What PPE to wear','First aid if an accident happens']]
+      ]},
+      { num:'1.8', title:'PPE (Personal Protective Equipment)', body:[
+        ['p','Meaning: Equipment that protects you from danger.'],
+        ['ul',['Helmet, hat, or hair cap: head and hair','Goggles: eyes','Mask: nose and mouth','Ear plugs: ears','Apron: body and uniform','Gloves: hands','Safety shoes: feet','Respirator: lungs (dangerous fumes)']]
+      ]},
+      { num:'1.9', title:'Three-Bucket System', body:[
+        ['ul',['Red bucket: WASH with warm water and soap','Grey bucket: RINSE with warm water','White bucket: SANITIZE with warm water and chlorine']],
+        ['p','Prepare: wear PPE, fill each bucket, mix, and check chlorine with a tester.'],
+        ['p','Memory tip: Red, Grey, White = Wash, Rinse, Sanitize.']
+      ]},
+      { num:'1.10', title:'USPH', body:[
+        ['p','United States Public Health. It is linked to health and hygiene standards on cruise ships.'],
+        ['extra','Inspections of cruise ships in US ports are done by the CDC Vessel Sanitation Program (VSP).']
+      ]},
+      { num:'1.11', title:'FAI (Food Allergy and Intolerance)', check:true, body:[
+        ['ul',['Allergy: the immune system reacts to a food. It can be life-threatening.','Intolerance: the body has difficulty processing a food.']],
+        ['p','Allergy examples: crustaceans, eggs, fish, peanuts, soybeans, milk, tree nuts, celery, sesame.'],
+        ['p','Intolerance examples: gluten, lactose (milk, some cheese).'],
+        ['check','The original notes list mustard as intolerance. In many countries it is listed as an allergen.'],
+        ['p','Reactions: rash, red skin, itchy mouth, swollen face, lips, or tongue, dizziness, fainting, shaking, coughing, wheezing, difficulty breathing, stomachache.'],
+        ['extra','If a guest has a serious reaction, call the medical team immediately. Never guess ingredients.']
+      ]},
+      { num:'1.12', title:'HACCP (Hazard Analysis and Critical Control Points)', body:[
+        ['p','Meaning: A system to find and control food dangers, from raw material until eating.'],
+        ['p','Dangers: biological (bacteria), chemical (cleaning liquid), physical (glass, hair), and allergens.'],
+        ['p','Goals: safe food, no cross contamination, good quality, international standards.'],
+        ['extra-ol','Seven principles:',['Analyze hazards','Find critical control points','Set critical limits','Monitor','Take corrective action','Verify the system','Keep records']]
+      ]},
+      { num:'1.13', title:'Food Temperature Safety', extra:true, body:[
+        ['ul',['Danger zone: 41-135 F (5-57 C). Germs grow fast.','Cold food: 41 F (5 C) or lower.','Hot food: 135 F (57 C) or higher.','Minimum cooking: poultry 165 F (74 C); ground meat 155 F (68 C); whole meat and fish 145 F (63 C).','Cooling: from 135 F to 70 F (21 C) within 2 hours, then to 41 F within the next 4 hours.']]
+      ]},
+      { num:'1.14', title:'Norovirus and Illness', extra:true, body:[
+        ['ul',['A stomach virus that spreads very easily on ships.','Signs: vomiting, diarrhea, nausea, stomach pain.','If you feel sick: do not work, report to the medical center.','Wash hands with soap and water. Hand sanitizer alone is not enough.']]
+      ]},
+      { num:'1.15', title:'Ship Safety', extra:true, check:true, body:[
+        ['ul',['General emergency alarm: 7 short blasts and 1 long blast. Go to your assigned station.','Muster station: the meeting point in an emergency.','Know your duty on the muster list.','Fire extinguisher: P.A.S.S. = Pull, Aim, Squeeze, Sweep.','Never use water on an oil or electrical fire.','Never use elevators during a fire.']],
+        ['check','Other alarm signals follow your ship\'s rules.']
+      ]},
+      { num:'1.16', title:'Caution Sign', body:[
+        ['p','A yellow sign that warns people about danger, such as a wet floor. Remove it when the area is safe.']
+      ]},
+      { num:'1.17', title:'Guest Complaint', body:[
+        ['ol',['Listen. Do not interrupt.','Apologize.','Act quickly.','Apologize again and check that the guest is satisfied.','If not satisfied, call your supervisor.']]
+      ]},
+      { num:'1.18', title:'Interview and Service Phrases', extra:true, body:[
+        ['ul',['"My name is ... and I am applying for the position of ..."','"I am hardworking, clean, and a good team player."','"I am sorry for the inconvenience."','"I will take care of it right away."','"Let me check with my supervisor."','"Could you repeat that, please?"']]
+      ]}
+    ] },
+    'Storekeeper': { label: 'Part 2 · Storekeeper', badge: 'Storekeeper', items: [
+      { num:'2.1', title:'Who Is a Storekeeper?', body:[
+        ['p','A crew member who receives, stores, counts, and issues goods. The storekeeper keeps provision areas clean under USPH rules and helps the Provision Master.']
+      ]},
+      { num:'2.2', title:'Main Duties', body:[
+        ['ul',['Receive and check goods.','Put goods in the correct storeroom.','Arrange shelves neatly.','Check expiry dates.','Count stock and match it with system records.','Prepare orders for the galley and bar.','Make packing lists.','Process files from the administrator, then pack and release goods.','Label items with name and barcode every week.','Make daily and weekly reports.','Report damaged or problem items.','Clean and sanitize storerooms, refrigerators, freezers, floors, stairs, elevators, and assigned galley areas.']]
+      ]},
+      { num:'2.3', title:'Tools and Equipment', body:[
+        ['ul',['Moving: trolley, manual and electric hand pallet truck, forklift, racks','Stock counting: barcode scanner, tap scanner, label printer, barcodes, computer','Storing: wooden, iron, and plastic pallets','Measuring: weighing scale; thermometer [EXTRA]','Support: pulley, ladder','Cleaning: broom, dustpan, bucket, mop, brush, caution sign']]
+      ]},
+      { num:'2.4', title:'Provision Areas and Storerooms', body:[
+        ['p','Main areas: fresh room, dry room, freezer room.'],
+        ['ol',['Fruit and vegetable room: fruits and vegetables','Frozen room: bread, frozen vegetables','Dairy room: milk, eggs, cheese','Dry room: rice, flour','Ice cream room: ice cream, ice blocks','Chemical room: chemicals','Bar room: drinks and bar items']],
+        ['p','Warehouse organization: arrange goods neatly so work is fast and safe.']
+      ]},
+      { num:'2.5', title:'Storeroom Temperatures', check:true, body:[
+        ['ul',[
+          'Freezer (-23 to -18 C): Meat room (beef, pork, lamb, chicken, ham, sausage, bacon); Seafood room (salmon, lobster, scallop, shrimp, tuna, crab); Ice cream room (ice cream, ice blocks)',
+          'Fruit and vegetable room (3 to 6 C)',
+          'Dairy room (2 to 4 C): milk, cheese, eggs, yogurt, chocolate',
+          'Dry room (10 to 15 C): condensed milk, pasta, honey, canned food, ketchup, soy sauce, sugar, flour, jam, cones, waffles, coffee, rice, seasoning',
+          'Chemical room (15 to 25 C): housekeeping and galley chemicals'
+        ]],
+        ['check','Cut fruit and other high-risk food must stay at 5 C or lower.']
+      ]},
+      { num:'2.6', title:'Receiving Goods', extra:true, body:[
+        ['ol',['Prepare space, tools, and the Purchase Order (PO).','Check that the delivery vehicle is clean.','Compare delivery note with the PO: item, quantity, unit.','Check temperature: cold food 5 C or lower; frozen food frozen solid.','Check expiry date, label, packaging, smell, and pests.','Accept good items. Reject bad items.','Record and sign documents.','Store quickly: frozen first, then chilled, then dry goods.']],
+        ['p','Reject: swollen, rusty, or badly dented cans; torn or leaking packages; wet boxes; expired items; thawed or refrozen food; items with pests; missing labels.']
+      ]},
+      { num:'2.7', title:'Storage Rules', extra:true, body:[
+        ['ul',['Keep food at least 15 cm (6 inches) off the floor and away from walls.','Keep chemicals away from food.','Ready-to-eat food on top. Below it: seafood, whole meat, ground meat, and poultry at the bottom.','Label items with name, date received, and expiry date.','Heavy items on low shelves.','Do not block air flow in cold rooms.','Keep doors of cold rooms closed.','Keep ripening fruit such as bananas and apples apart from sensitive vegetables.','Check and record temperatures regularly.']]
+      ]},
+      { num:'2.8', title:'Thawing Food', extra:true, body:[
+        ['p','Safe ways: in the refrigerator; under cool running water; in a microwave if cooked at once; as part of cooking. Do not thaw at room temperature.']
+      ]},
+      { num:'2.9', title:'Stock Rotation', check:true, body:[
+        ['ul',['FIFO (First In, First Out): the item that came first goes out first. Example: eggs, milk.','FEFO (First Expired, First Out): the item that expires first goes out first.','LIFO (Last In, First Out): the newest item goes out first. Examples in the original notes: MSG, wine.']],
+        ['check','For food, FIFO and FEFO are the safe choices. Confirm when LIFO is used.'],
+        ['p','Example: Milk A arrived Monday and expires 20 May. Milk B arrived Tuesday and expires 15 May. FIFO uses A. FEFO uses B.']
+      ]},
+      { num:'2.10', title:'Inventory Management', body:[
+        ['p','Goal: not too much stock, not too little.'],
+        ['extra','Key words below are additional study terms:'],
+        ['ul',['Par stock: the normal amount you should keep','Minimum stock: the lowest safe amount','Safety stock: extra stock for emergencies','Lead time: time from order to delivery','Reorder point: (daily use x lead time) + safety stock. Example: (10 x 5) + 20 = 70 units','Overstock: too much stock','Out of stock: nothing left','Dead stock: stock that does not move']]
+      ]},
+      { num:'2.11', title:'Stock Opname (Stocktaking)', body:[
+        ['p','Meaning: Counting real goods and comparing with system data.'],
+        ['extra','Steps: prepare list > organize shelves > count > record > compare > recount differences > find the cause > report.'],
+        ['p','Variance: physical stock - system stock. Example: 95 - 100 = -5 (5 units missing).'],
+        ['p','Possible causes: wrong input, wrong count, damage, wrong location, unrecorded issue, theft.']
+      ]},
+      { num:'2.12', title:'Documents', extra:true, body:[
+        ['ul',['Purchase Requisition (PR): request to buy','Purchase Order (PO): official order to the supplier','Delivery Note: list of goods sent','Invoice: bill from the supplier','Receiving Report: record of goods accepted','Store Requisition: request from a department','Bin Card: record of item movement at the shelf','Packing List: list of items packed']]
+      ]},
+      { num:'2.13', title:'Issuing and Distribution', body:[
+        ['ol',['Receive the request.','Check the authorized signature.','Check stock.','Pick items using FIFO or FEFO.','Check quantity and condition.','Deliver on schedule.','Record in the system.']],
+        ['p','If you cannot fill a request, tell the responsible person.']
+      ]},
+      { num:'2.14', title:'Data, Computer, and Procurement Skills', body:[
+        ['ul',['Enter stock data and make daily and weekly reports.','Excel: VLOOKUP (find data), PivotTable (summarize data), SUM, filter, sort','Software: MYOB, Accurate, SAP','WMS (Warehouse Management System): tracks stock and location','Procurement: understand ordering and keep good relations with vendors and suppliers.']]
+      ]},
+      { num:'2.15', title:'Barcode (12-Digit UPC-A)', check:true, body:[
+        ['ul',['Digit 1: number system','Digits 2-6: manufacturer code','Digits 7-11: product code','Digit 12: check digit (checks that the code is correct)']],
+        ['p','Storeroom zones can be marked with letters.'],
+        ['check','The original notes say the last digit is the number of units. In standard UPC-A it is a check digit. Company prefix length can also vary.']
+      ]},
+      { num:'2.16', title:'Safe Lifting', check:true, body:[
+        ['p','Maximum for one person: 27 kg. Heavier: two people or a hand pallet truck.'],
+        ['h','Steps:'],
+        ['ol',['Check the load and clear the path.','Stand close to the load.','Bend knees and hips.','Keep back straight and stomach muscles tight.','Hold the load close, arms near your body.','Lift slowly using your legs. Look ahead.','Do not twist. Turn with your feet.','Put it down the same way.']],
+        ['check','Weight limits can differ by company.']
+      ]},
+      { num:'2.17', title:'Loading Products and Chemicals', body:[
+        ['ul',['Prepare a checklist.','Separate by weight.','Inspect before lifting.','For chemicals: check label, MSDS, and container condition; keep types separate; wear PPE.']]
+      ]},
+      { num:'2.18', title:'Basic Rules', body:[
+        ['ul',['Follow FIFO and FEFO.','Wear PPE.','Keep storage clean.','Refrigerator: short storage. Freezer: long storage. Dry room: long storage of dry goods.']]
+      ]},
+      { num:'2.19', title:'Pest Control and Cleaning', extra:true, body:[
+        ['ul',['Look for droppings, bite marks, eggs, and insects.','Keep food closed and floors dry.','Clean spills at once.','Report pests to your supervisor.']]
+      ]},
+      { num:'2.20', title:'Situation Questions', extra:true, body:[
+        ['qa',[
+          ['A frozen delivery is soft. What do you do?','I do not accept it. I report it to my supervisor and record it.'],
+          ['System shows 50, but you count 45.','I recount, check records and other locations, then report the difference.'],
+          ['You find expired milk.','I separate it, label it "Do not use", record it, and report it.'],
+          ['A chemical is leaking.','I warn others, wear correct PPE, follow the MSDS, and report it.'],
+          ['A request has no signature.','I do not release the goods until an authorized person signs.'],
+          ['A box weighs 35 kg.','I ask a partner or use a hand pallet truck.']
+        ]]
+      ]}
+    ] },
+    'Galley Steward': { label: 'Part 3 · Galley Steward', badge: 'Galley Steward', items: [
+      { num:'3.1', title:'Basic Words', body:[
+        ['ul',[
+          'Galley: ship area for cooking and washing tools and equipment.',
+          'Galley steward: F&B crew who washes and sanitizes tools and galley areas.',
+          'Restaurant equipment: large service items (table, chair, tablecloth, napkin, vase).',
+          'Restaurant tools (ceramic): dinner, dessert, and bread and butter plates; soup and salad bowls; tea and coffee cups.',
+          'Restaurant tools (glass): water goblet; red wine, white wine, cocktail, beer, and juice glasses.',
+          'Kitchen tools: small items (frying pan, roasting pan, spatula, tray, rolling pin, cutting board).',
+          'Kitchen equipment: large appliances (stove, deep fryer, oven, grill, fridge, salamander).'
+        ]]
+      ]},
+      { num:'3.2', title:'Which Method?', body:[
+        ['ul',[
+          'Restaurant tools: dishwash machine',
+          'Kitchen tools: potwash sinks',
+          'Kitchen equipment: three-bucket system',
+          'Grease on tools: potwash',
+          'Grease on equipment: three-bucket system'
+        ]]
+      ]},
+      { num:'3.3', title:'Dishwash Machine', body:[
+        ['p','Washes and sanitizes restaurant tools.'],
+        ['ul',['Single tank: one compartment.','Multiple tank: separate tanks for wash, rinse, sanitize.']],
+        ['p','Brands in the notes: Beko, Bosch, Modena, Whoosh.'],
+        ['p','Operate: wear PPE > check temperature log > scrape food > load > close and run > wait > unload to a clean rack > check cleanliness > record temperature.'],
+        ['p','Clean: wear PPE > drain > open > remove nozzles and filter > wash with soap and green pad > rinse warm > reinstall > refill > wait for green light.']
+      ]},
+      { num:'3.4', title:'Potwash (Three Sinks)', body:[
+        ['ul',['Sink 1: wash, warm water and soap','Sink 2: rinse, warm water','Sink 3: sanitize, chlorine or hot water']],
+        ['p','Prepare: wear PPE > fill sinks > add soap and chlorine > test chlorine > check temperature and log it.'],
+        ['p','Use: pre-wash > wash > rinse > sanitize 5-10 minutes > lift with hook > air dry on rack.'],
+        ['p','Clean: wash inside, outside, and table with soap and green pad > rinse > check > close drain and refill.']
+      ]},
+      { num:'3.5', title:'Temperatures and Chlorine', check:true, body:[
+        ['ul',[
+          'Dishwasher: 150-165 F overall; wash 158 F; final rinse 180 F',
+          'Potwash: wash and rinse 110 F; hot water sanitize 171 F',
+          'Chlorine: 100-110 ppm. Too light: add chlorine. Too dark: add water.',
+          'Bleach solution: water mixed with chlorine.'
+        ]],
+        ['check','Temperatures depend on machine type. Chlorine level and contact time follow the label and company rules.'],
+        ['check','Hot water at 171 F and chlorine are two different sanitizing methods.']
+      ]},
+      { num:'3.6', title:'Chemicals Used', body:[
+        ['ul',['Soap: three-bucket system','Jet force / detergent: dishwash machine','Chlorine: sanitizing']],
+        ['p','Storage: dry chemicals on top, liquids at the bottom.'],
+        ['p','Empty dispenser: refill following MSDS and supervisor rules.'],
+        ['p','Know chemical characteristics to prevent dangerous reactions.']
+      ]},
+      { num:'3.7', title:'Cleaning Equipment', body:[
+        ['p','Always wear PPE and double-check.'],
+        ['extra','Switch off power and let hot equipment cool to a safe level before cleaning.'],
+        ['ul',[
+          'Fridge: switch off > move goods to a rack > wash with soap > wipe > return goods > switch on.',
+          'Stove: remove food > soap and green pad > rinse > wipe.',
+          'Oven: soap and sponge > wipe.',
+          'Deep fryer: cool the oil > drain it > soap and green pad > rinse > close drain.',
+          'Grill: heat briefly > switch off > grill cleaner > wooden brush > rinse.',
+          'Salamander: heat briefly > switch off > grill cleaner > wooden brush > rinse.',
+          'Grease trap: warm soapy water > green pad > wipe > check no grease remains.'
+        ]]
+      ]},
+      { num:'3.8', title:'Cleaning Areas', body:[
+        ['ul',[
+          'Order: top to bottom (ceiling, exhaust, walls > tables > floor).',
+          'Ceiling: ceiling broom.',
+          'Wall: soap and green pad > rinse > wipe > check high areas.',
+          'Floor: caution sign > sweep > wash and brush > rinse > squeegee > remove sign.',
+          'Exhaust: switch off > wash cover and fan > rinse > dry > reinstall > switch on.',
+          'Drain: caution sign > remove cover > wash and brush > flush with warm water > reinstall > remove sign.',
+          'Dry system: let items air dry. Do not use a towel.'
+        ]]
+      ]},
+      { num:'3.9', title:'Cutting Boards', check:true, body:[
+        ['ul',['Red: raw meat','Yellow: poultry','Blue: fish and seafood','Green: vegetables and fruit','Brown: cooked meat','White: dairy','Purple: vegan / allergen-free']],
+        ['check','Purple often means allergen-free. Confirm the ship\'s color code.'],
+        ['p','Clean: separate by color > pre-wash > Sink 1 > Sink 2 > Sink 3 for 5 minutes > hook > rack.']
+      ]},
+      { num:'3.10', title:'Waste and Broken Glass', body:[
+        ['ul',[
+          'Soft food waste: pulper. Hard waste (large bones, shells): garbage room.',
+          'Broken glass: PPE > caution sign > sweep > wipe small pieces > glass bin > remove sign.'
+        ]]
+      ]},
+      { num:'3.11', title:'Team Positions', check:true, body:[
+        ['ul',[
+          'Mechanical dishwash staffing note: 3 persons dirty side, 2 persons clean side.',
+          'Work area plan of 6 persons: 3 dishwash, 2 potwash, 1 kitchen cleaner.'
+        ]],
+        ['check','These two plans count people differently. Ask your trainer.']
+      ]}
+    ] },
+    'Laundry': { label: 'Part 4 · Laundry', badge: 'Laundry', items: [
+      { num:'4.1', title:'What Is Laundry?', body:[
+        ['p','A Housekeeping section that washes, dries, presses, and arranges linen, guest clothes, and crew uniforms.']
+      ]},
+      { num:'4.2', title:'Linen', body:[
+        ['ul',[
+          'F&B linen: napkin, tablecloth, table mat, tray cloth, chair cover, waiter towel, table skirting, galley linen.',
+          'HK linen: bed sheet, blanket, duvet cover, bed mat, pillowcase, pillow protector, towels.',
+          'Towels: towel, hand towel, bath towel, bath mat, face towel.'
+        ]]
+      ]},
+      { num:'4.3', title:'Roles', body:[
+        ['p','Order taker, washer, dry cleaner, presser, spot remover, checker, marker and labeler.']
+      ]},
+      { num:'4.4', title:'Machines', body:[
+        ['ul',[
+          'Washing machine: water and detergent.',
+          'Dry cleaning machine: items that cannot be washed with water, such as some silk, traditional clothes, wedding dresses, tuxedos. Check the care label.',
+          'Mangler: presses and folds large flat linen.',
+          'Steam press: guest clothes and uniforms.',
+          'Vacuum spotting board: removes stains before washing.'
+        ]]
+      ]},
+      { num:'4.5', title:'PPE', body:[
+        ['p','Ear plugs, safety shoes, gloves, rubber apron, mask, respirator.']
+      ]},
+      { num:'4.6', title:'Sorting', body:[
+        ['ul',[
+          'Fabric: terry, cotton, linen, polyester',
+          'Color: white, bright, dark',
+          'Soil: light, medium, heavy'
+        ]],
+        ['p','Check care labels to find items that cannot be washed with water.']
+      ]},
+      { num:'4.7', title:'How to Operate', body:[
+        ['ul',[
+          'Washer: PPE > sort > check labels > load > add detergent and softener > run > move to trolley > send to pressing.',
+          'Dry cleaner: PPE > check label and stains > load > set program > run > move to trolley > send to labeling.',
+          'Steam press: PPE > check item is allowed > wait for green light > place item > press > send to packing.',
+          'Mangler: PPE > wait for ready light > feed linen > collect folded linen. Keep fingers away from rollers.',
+          'Spot remover: PPE > identify stain > apply chemical > rinse with nozzle > brush gently if needed > send to washer.'
+        ]]
+      ]},
+      { num:'4.8', title:'Spot Remover Chemicals (names in the notes)', body:[
+        ['ul',[
+          'Ink: ink stains',
+          'Rust: rust stains',
+          'Bon: blood stains',
+          'Yellow: yellow stains',
+          'Quick: oil stains',
+          'Tar: paint and tar stains'
+        ]]
+      ]},
+      { num:'4.9', title:'Washing Chemicals', body:[
+        ['p','Detergent, liquid detergent, softener, bleach.'],
+        ['ul',[
+          'Chlorine bleach: white items',
+          'Oxygen bleach: colored items'
+        ]]
+      ]},
+      { num:'4.10', title:'Numbers to Remember', check:true, body:[
+        ['ul',[
+          'Water: low 30-40 C; medium 40-60 C; high 60-80 C',
+          'Liquid dosage: light soil 20-30 ml/kg; medium 30-40 ml/kg; heavy 40-50 ml/kg',
+          'Laundry / dryer capacity: 100-120 kg',
+          'Washer per unit: 30-40 kg',
+          'Same day: 6 hours; Express: 1 day; Regular: 2-3 days'
+        ]],
+        ['check','Capacity, dosage, and service times depend on the company. "Same day 6 hours, express 1 day" is unusual, so confirm it.']
+      ]},
+      { num:'4.11', title:'Tools', body:[
+        ['p','Trolley (move linen), scale (prevent overload), marking tape and tags, buckets, boxes, plastic bags, laundry bags, hangers, ironing table, spotting brush.']
+      ]},
+      { num:'4.12', title:'Order, Marking, Checking', body:[
+        ['ul',[
+          'When taking an order, record the cabin number and other marks.',
+          'Normal numbers = cabin number. Roman numbers = date.',
+          'Mark and label at the start.',
+          'Check at the start, before ironing, and at final packing.',
+          'Wash underwear separately in a special soft washer.'
+        ]]
+      ]},
+      { num:'4.13', title:'Teamwork', body:[
+        ['p','Give support, give trust, and communicate clearly.']
+      ]},
+      { num:'4.14', title:'Extra Tips', extra:true, body:[
+        ['ul',[
+          'Empty all pockets before washing.',
+          'Count items and note damage when receiving.',
+          'Keep clean linen and dirty linen apart.',
+          'Clean the dryer lint filter to reduce fire risk.',
+          'Report lost or damaged guest items at once.'
+        ]]
+      ]}
+    ] }
+  };
+
+  let activeRole = Auth.getProfile('role', 'Galley Steward');
+  let viewedRole = activeRole;
+  let activeMateriTab = 'general';
+  let showExtra = Auth.getProfile('extra', true);
+  const savedSet = new Set();
+  const doneSet = new Set();
+  const openMap = new Map([['general','1.1'],['Galley Steward','3.1'],['Storekeeper','2.1'],['Laundry','4.1']]);
+  const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  const fmtLine = s => {
+    const idx = s.indexOf(': ');
+    if (idx > 0 && idx <= 34 && !s.startsWith('"')) {
+      return `<strong>${esc(s.slice(0, idx))}:</strong> ${esc(s.slice(idx + 2))}`;
+    }
+    return esc(s);
+  };
+
+  function visibleItems(partKey) {
+    return MATERI_PARTS[partKey].items.filter(t => showExtra || !t.extra);
+  }
+
+  function renderBody(blocks) {
+    return blocks.map(b => {
+      const [type, a, c] = b;
+      if (type === 'p') return `<p>${fmtLine(a)}</p>`;
+      if (type === 'h') return `<p class="acc-label">${esc(a)}</p>`;
+      if (type === 'ul') return `<ul>${a.map(x => `<li>${fmtLine(x)}</li>`).join('')}</ul>`;
+      if (type === 'ol') return `<ol>${a.map(x => `<li>${fmtLine(x)}</li>`).join('')}</ol>`;
+      if (type === 'qa') return `<div class="qa-list">${a.map(([q, ans]) => `<div class="qa-item"><p><strong>Q:</strong> ${esc(q)}</p><p><strong>A:</strong> ${esc(ans)}</p></div>`).join('')}</div>`;
+      if (type === 'check') return `<div class="note note-check"><svg class="icon"><use href="#i-alert"/></svg><span><strong>Check company standard:</strong> ${esc(a)}</span></div>`;
+      if (type === 'extra') return showExtra ? `<div class="note note-extra"><svg class="icon"><use href="#i-plus"/></svg><span><strong>Additional:</strong> ${esc(a)}</span></div>` : '';
+      if (type === 'extra-ol') return showExtra ? `<div class="note note-extra"><svg class="icon"><use href="#i-plus"/></svg><div><strong>Additional · ${esc(a)}</strong><ol style="margin-top:6px">${c.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></div>` : '';
+      return '';
+    }).join('');
+  }
+
+  function renderTopicCard(t, partKey, prefix, expanded) {
+    const pid = `acc-${prefix}-${t.num.replace('.', '_')}`;
+    const isSaved = savedSet.has(t.num);
+    const isDone = doneSet.has(t.num);
+    const badges = [
+      prefix !== 'part' ? `<span class="badge badge-neutral">${esc(MATERI_PARTS[partKey].badge)}</span>` : '',
+      t.extra ? '<span class="badge badge-additional"><svg class="icon"><use href="#i-plus"/></svg>Additional</span>' : '',
+      t.check ? '<span class="badge badge-check"><svg class="icon"><use href="#i-alert"/></svg>Check company standard</span>' : ''
+    ].filter(Boolean).join('');
+    const doneDot = isDone ? '<span class="acc-done-dot" aria-label="Completed"><svg class="icon"><use href="#i-check"/></svg></span>' : '';
+    return `<div class="acc-item${isDone ? ' is-done' : ''}" data-topic="${esc(t.num)}" data-part="${esc(partKey)}">
+      <button class="acc-btn" type="button" aria-expanded="${expanded}" aria-controls="${pid}">
+        <span class="acc-num">${esc(t.num)}</span>
+        <span class="acc-title">${doneDot}<span>${esc(t.title)}</span>${badges}</span>
+        <svg class="icon chev"><use href="#i-chev-down"/></svg>
+      </button>
+      <div class="acc-panel" id="${pid}"${expanded ? '' : ' hidden'}>
+        ${renderBody(t.body)}
+        <div class="acc-foot">
+          <button class="acc-act js-toggle-save${isSaved ? ' is-saved' : ''}" type="button" data-num="${esc(t.num)}" aria-pressed="${isSaved}">
+            <svg class="icon icon-sm"><use href="#i-bookmark"/></svg><span>${isSaved ? 'Saved' : 'Save'}</span>
+          </button>
+          <button class="acc-act js-toggle-done${isDone ? ' is-done' : ''}" type="button" data-num="${esc(t.num)}" aria-pressed="${isDone}">
+            <svg class="icon icon-sm"><use href="#i-check-circle"/></svg><span>${isDone ? 'Completed' : 'Mark complete'}</span>
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }
+  function updateProgressUI() {
+    const genVis = visibleItems('general');
+    const roleVis = visibleItems(activeRole);
+    const genDone = genVis.filter(t => doneSet.has(t.num)).length;
+    const roleDone = roleVis.filter(t => doneSet.has(t.num)).length;
+    const totalVis = genVis.length + roleVis.length;
+    const totalDone = genDone + roleDone;
+    const pct = totalVis ? Math.round((totalDone / totalVis) * 100) : 0;
+    const allTotal = Object.keys(MATERI_PARTS).reduce((n, k) => n + visibleItems(k).length, 0);
+
+    $$('.js-total-topics').forEach(el => el.textContent = `${allTotal} topics`);
+    $$('.js-stat-done').forEach(el => el.textContent = String(totalDone));
+    $$('.js-side-pct').forEach(el => el.textContent = `${pct}%`);
+    $$('.js-side-bar').forEach(el => el.style.width = `${pct}%`);
+    const ring = $('.js-hero-ring');
+    if (ring) {
+      ring.style.setProperty('--p', String(pct));
+      ring.setAttribute('data-label', `${pct}%`);
+      ring.setAttribute('aria-label', `${pct} percent progress`);
+    }
+    const genPct = genVis.length ? Math.round((genDone / genVis.length) * 100) : 0;
+    const rolePct = roleVis.length ? Math.round((roleDone / roleVis.length) * 100) : 0;
+    $$('.js-gen-count').forEach(el => el.textContent = `${genDone}/${genVis.length}`);
+    $$('.js-gen-bar').forEach(el => el.style.width = `${genPct}%`);
+    $$('.js-role-count').forEach(el => el.textContent = `${roleDone}/${roleVis.length}`);
+    $$('.js-role-bar').forEach(el => el.style.width = `${rolePct}%`);
+
+    const nextTopic = roleVis.find(t => !doneSet.has(t.num)) || genVis.find(t => !doneSet.has(t.num)) || roleVis[0];
+    const heroNext = $('.js-hero-next');
+    if (heroNext && nextTopic) heroNext.textContent = `${nextTopic.num} ${nextTopic.title}`;
+
+    Object.keys(MATERI_PARTS).forEach(k => {
+      const list = visibleItems(k);
+      const d = list.filter(t => doneSet.has(t.num)).length;
+      const meta = $(`[data-part-meta="${k}"]`);
+      if (meta) meta.textContent = `${d}/${list.length} done`;
+      const pill = $(`[data-pick-role="${k}"]`);
+      if (pill) pill.innerHTML = `${esc(k)} <span class="t-small t-muted">(${list.length})</span>`;
+    });
+
+    const savedBadge = $('.js-saved-count');
+    if (savedBadge) savedBadge.textContent = savedSet.size ? `(${savedSet.size})` : '';
+  }
+
+  function renderPart(partKey) {
+    const container = $(`.js-part-list[data-part="${partKey}"]`);
+    if (!container) return;
+    const items = visibleItems(partKey);
+    const defaultOpen = openMap.get(partKey);
+    container.innerHTML = items.map(t => renderTopicCard(t, partKey, 'part', t.num === defaultOpen)).join('');
+    const expBtn = $(`.js-expand-all[data-target="${partKey}"]`);
+    if (expBtn) expBtn.textContent = 'Expand all';
+  }
+
+  function renderSaved() {
+    const box = $('#materi-saved');
+    const empty = $('.js-saved-empty');
+    if (!box) return;
+    const hits = [];
+    Object.entries(MATERI_PARTS).forEach(([k, part]) => {
+      part.items.forEach(t => {
+        if (savedSet.has(t.num) && (showExtra || !t.extra)) hits.push([k, t]);
+      });
+    });
+    box.innerHTML = hits.map(([k, t]) => renderTopicCard(t, k, 'saved', true)).join('');
+    if (empty) empty.hidden = hits.length > 0;
+  }
+
+  function renderAllMateri() {
+    Object.keys(MATERI_PARTS).forEach(renderPart);
+    renderSaved();
+    updateProgressUI();
+    if (searchInput && searchInput.value.trim()) filterMateri();
+  }
+  /* --- 3. Role selection, Materi tabs, accordion & search --- */
+  function showRolePanel(role) {
+    viewedRole = role;
+    $$('[data-role-panel]').forEach(p => p.hidden = p.dataset.rolePanel !== role);
+    $$('[data-pick-role]').forEach(p => p.setAttribute('aria-pressed', String(p.dataset.pickRole === role)));
+  }
+
+  function setRole(role) {
+    activeRole = role;
+    Auth.setProfile('role', role);
+    $$('.role[data-role]').forEach(r => r.setAttribute('aria-checked', String(r.dataset.role === role)));
+    $$('.js-role-name').forEach(el => el.textContent = role);
+    showRolePanel(role);
+    updateProgressUI();
+  }
+  $$('.role[data-role]').forEach(btn => btn.addEventListener('click', () => setRole(btn.dataset.role)));
+  $$('[data-pick-role]').forEach(btn => btn.addEventListener('click', () => showRolePanel(btn.dataset.pickRole)));
+
+  /* Onboarding start button → confirm role, save, go Home */
+  const onbStart = $('.js-onb-start');
+  if (onbStart) {
+    onbStart.addEventListener('click', () => {
+      needsOnboarding = false;
+      Auth.setProfile('role', activeRole);
+      saveProgress();
+      renderHomeStats();
+      go('home');
+    });
+  }
+
+  const searchInput = $('#materi-search');
+  const searchWrap = $('.js-search-results');
+  const searchList = $('.js-search-list');
+  const searchHeading = $('.js-search-heading');
+  const emptySearch = $('.js-empty');
+
+  function setMateriTab(tabName) {
+    activeMateriTab = tabName;
+    if (searchInput && searchInput.value.trim()) searchInput.value = '';
+    if (searchWrap) searchWrap.hidden = true;
+    $$('#screen-materi [data-tab]').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === tabName)));
+    $$('#screen-materi [data-panel]').forEach(p => p.hidden = p.dataset.panel !== tabName);
+    if (tabName === 'saved') renderSaved();
+  }
+  $$('#screen-materi [data-tab]').forEach(t => t.addEventListener('click', () => setMateriTab(t.dataset.tab)));
+  $$('[data-tab-jump]').forEach(b => b.addEventListener('click', () => setMateriTab(b.dataset.tabJump)));
+
+  const continueBtn = $('.js-continue-btn');
+  if (continueBtn) {
+    continueBtn.addEventListener('click', () => {
+      const roleVis = visibleItems(activeRole);
+      const nextTopic = roleVis.find(t => !doneSet.has(t.num)) || visibleItems('general').find(t => !doneSet.has(t.num)) || roleVis[0];
+      go('materi');
+      if (!nextTopic) return;
+      const isGen = nextTopic.num.startsWith('1.');
+      setMateriTab(isGen ? 'general' : 'role');
+      if (!isGen) showRolePanel(activeRole);
+      const item = $(`#screen-materi [data-panel="${isGen ? 'general' : 'role'}"] .acc-item[data-topic="${nextTopic.num}"]`);
+      if (item) {
+        const btn = $('.acc-btn', item);
+        const panel = $('.acc-panel', item);
+        if (btn && panel) { btn.setAttribute('aria-expanded', 'true'); panel.hidden = false; }
+        item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  }
+  $('#screen-materi').addEventListener('click', e => {
+    const accBtn = e.target.closest('.acc-btn');
+    if (accBtn) {
+      const open = accBtn.getAttribute('aria-expanded') === 'true';
+      accBtn.setAttribute('aria-expanded', String(!open));
+      const panel = document.getElementById(accBtn.getAttribute('aria-controls'));
+      if (panel) panel.hidden = open;
+      return;
+    }
+    const saveBtn = e.target.closest('.js-toggle-save');
+    if (saveBtn) {
+      const num = saveBtn.dataset.num;
+      if (savedSet.has(num)) savedSet.delete(num); else savedSet.add(num);
+      saveProgress();
+      $$(`.js-toggle-save[data-num="${num}"]`).forEach(b => {
+        const on = savedSet.has(num);
+        b.classList.toggle('is-saved', on);
+        b.setAttribute('aria-pressed', String(on));
+        $('span', b).textContent = on ? 'Saved' : 'Save';
+      });
+      if (activeMateriTab === 'saved') renderSaved();
+      updateProgressUI();
+      return;
+    }
+    const doneBtn = e.target.closest('.js-toggle-done');
+    if (doneBtn) {
+      const num = doneBtn.dataset.num;
+      if (doneSet.has(num)) doneSet.delete(num); else doneSet.add(num);
+      saveProgress();
+      const on = doneSet.has(num);
+      $$(`.acc-item[data-topic="${num}"]`).forEach(card => {
+        card.classList.toggle('is-done', on);
+        const title = $('.acc-title', card);
+        const dot = $('.acc-done-dot', title);
+        if (on && !dot) title.insertAdjacentHTML('afterbegin', '<span class="acc-done-dot" aria-label="Completed"><svg class="icon"><use href="#i-check"/></svg></span>');
+        else if (!on && dot) dot.remove();
+        const b = $('.js-toggle-done', card);
+        if (b) { b.classList.toggle('is-done', on); b.setAttribute('aria-pressed', String(on)); $('span', b).textContent = on ? 'Completed' : 'Mark complete'; }
+      });
+      updateProgressUI();
+      return;
+    }
+    const expBtn = e.target.closest('.js-expand-all');
+    if (expBtn) {
+      const partKey = expBtn.dataset.target;
+      const list = $(`.js-part-list[data-part="${partKey}"]`);
+      if (!list) return;
+      const btns = $$('.acc-btn', list);
+      const allOpen = btns.every(b => b.getAttribute('aria-expanded') === 'true');
+      btns.forEach(b => {
+        b.setAttribute('aria-expanded', String(!allOpen));
+        const p = document.getElementById(b.getAttribute('aria-controls'));
+        if (p) p.hidden = allOpen;
+      });
+      expBtn.textContent = allOpen ? 'Expand all' : 'Collapse all';
+    }
+  });
+
+  function topicHaystack(t) {
+    const parts = [t.num, t.title];
+    t.body.forEach(b => {
+      if (typeof b[1] === 'string') parts.push(b[1]);
+      else if (Array.isArray(b[1])) b[1].forEach(x => parts.push(Array.isArray(x) ? x.join(' ') : x));
+      if (Array.isArray(b[2])) parts.push(b[2].join(' '));
+    });
+    return parts.join(' ').toLowerCase();
+  }
+
+  function filterMateri() {
+    const q = searchInput.value.trim().toLowerCase();
+    if (!q) {
+      if (searchWrap) searchWrap.hidden = true;
+      $$('#screen-materi [data-panel]').forEach(p => p.hidden = p.dataset.panel !== activeMateriTab);
+      return;
+    }
+    $$('#screen-materi [data-panel]').forEach(p => p.hidden = true);
+    if (searchWrap) searchWrap.hidden = false;
+    let total = 0;
+    const html = Object.entries(MATERI_PARTS).map(([k, part]) => {
+      const hits = visibleItems(k).filter(t => topicHaystack(t).includes(q));
+      if (!hits.length) return '';
+      total += hits.length;
+      return `<div class="search-group"><h3 style="margin-bottom:var(--s1)">${esc(part.label)} <span class="t-small t-muted">(${hits.length})</span></h3><div class="accordion">${hits.map(t => renderTopicCard(t, k, 'srch', hits.length <= 3)).join('')}</div></div>`;
+    }).join('');
+    if (searchList) searchList.innerHTML = html;
+    if (searchHeading) searchHeading.textContent = total ? `Search results (${total} topic${total === 1 ? '' : 's'})` : 'Search results';
+    if (emptySearch) emptySearch.hidden = total > 0;
+  }
+  if (searchInput) searchInput.addEventListener('input', filterMateri);
+  $$('.js-clear-search').forEach(b => b.addEventListener('click', () => { searchInput.value = ''; filterMateri(); searchInput.focus(); }));
+
+  /* --- 4. Flashcards --- */
+  const cards = [
+    { term: 'FIFO', ans: 'First In, First Out. The item that came first goes out first.', badge: 'check' },
+    { term: 'Three-Bucket System', ans: 'Red = WASH (warm water + soap), Grey = RINSE (warm water), White = SANITIZE (warm water + chlorine).', badge: '' },
+    { term: 'PPE', ans: 'Personal Protective Equipment: goggles (eyes), gloves (hands), safety shoes (feet).', badge: '' },
+    { term: 'Chlorine & Final Rinse', ans: 'Chlorine: 100–110 ppm. Dishwasher final rinse: 180 °F.', badge: 'check' },
+    { term: 'Handwashing', ans: 'Wet hands, add soap, scrub at least 20 seconds, rinse, dry with a paper towel.', badge: 'additional' }
+  ];
+  let fcIdx = 0;
+  const fcBtn = $('#flashcard');
+
+  function renderCard() {
+    const c = cards[fcIdx];
+    fcBtn.classList.remove('is-flipped');
+    fcBtn.setAttribute('aria-label', `Card: ${c.term}. Tap to reveal answer`);
+    $('.js-fc-term').textContent = c.term;
+    $('.js-fc-ans').textContent = c.ans;
+    $('.js-fc-pos').textContent = String(fcIdx + 1);
+    $('.js-fc-total').textContent = String(cards.length);
+    $('.js-fc-bar').style.width = `${((fcIdx + 1) / cards.length) * 100}%`;
+    const known = prog.fcKnown.includes(c.term);
+    const badgeEl = $('.js-fc-badge');
+    badgeEl.innerHTML = c.badge === 'check'
+      ? '<span class="badge badge-check"><svg class="icon"><use href="#i-alert"/></svg>Check company standard</span>'
+      : c.badge === 'additional'
+      ? '<span class="badge badge-additional"><svg class="icon"><use href="#i-plus"/></svg>Additional</span>'
+      : '';
+    const knownEl = $('.js-fc-known');
+    if (knownEl) {
+      knownEl.hidden = !known;
+      knownEl.innerHTML = known ? '<span class="badge badge-success"><svg class="icon"><use href="#i-check"/></svg>Known</span>' : '';
+    }
+    const tile = $('.js-fc-tile');
+    if (tile) tile.textContent = `${cards.length} cards · ${prog.fcKnown.length} known`;
+  }
+  fcBtn.addEventListener('click', () => {
+    const flipped = fcBtn.classList.toggle('is-flipped');
+    fcBtn.setAttribute('aria-label', flipped ? 'Answer shown. Tap to flip back to term' : 'Flashcard. Tap to reveal answer');
+  });
+  function fcNext() { fcIdx = (fcIdx + 1) % cards.length; renderCard(); }
+  $('.js-fc-got').addEventListener('click', () => {
+    const term = cards[fcIdx].term;
+    if (!prog.fcKnown.includes(term)) { prog.fcKnown.push(term); saveProgress(); }
+    fcNext();
+  });
+  $('.js-fc-again').addEventListener('click', () => {
+    const term = cards[fcIdx].term;
+    const i = prog.fcKnown.indexOf(term);
+    if (i >= 0) { prog.fcKnown.splice(i, 1); saveProgress(); }
+    fcNext();
+  });
+  $$('.js-fc-skip').forEach(b => b.addEventListener('click', fcNext));
+  $$('.js-fc-prev').forEach(b => b.addEventListener('click', () => { fcIdx = (fcIdx - 1 + cards.length) % cards.length; renderCard(); }));
+  renderCard();
+
+  /* --- 5. Quiz --- */
+  const quiz = [
+    { topic: '1.9 Three-Bucket System', q: 'Which bucket is used to SANITIZE in the three-bucket system?', opts: ['Red bucket', 'Grey bucket', 'White bucket', 'Blue bucket'], ans: 2, exp: 'White bucket uses warm water and chlorine to sanitize. Red is wash, Grey is rinse.' },
+    { topic: '1.8 PPE', q: 'Which PPE protects your eyes from chemicals and splashes?', opts: ['Safety shoes', 'Goggles', 'Gloves', 'Apron'], ans: 1, exp: 'Goggles protect eyes; gloves protect hands; safety shoes protect feet.' },
+    { topic: '3.5 Temperatures & Chlorine', q: 'What is the chlorine level in the potwash sink?', opts: ['50–60 ppm', '100–110 ppm', '200–250 ppm', '10–20 ppm'], ans: 1, exp: 'Chlorine level is 100–110 ppm. Always check company standard on board.' },
+    { topic: '3.9 Cutting Boards', q: 'Which cutting board color is used for fish and seafood?', opts: ['Red', 'Green', 'Blue', 'Yellow'], ans: 2, exp: 'Blue is for fish and seafood. Red is raw meat; Green is vegetables and fruit.' }
+  ];
+  const letters = ['A', 'B', 'C', 'D'];
+  let qIdx = 0, qSel = -1, qChecked = false;
+  let qAnswers = []; // {picked, correct} per question
+  const qOpts = $('.js-options'), qFb = $('.js-feedback'), qCheck = $('.js-q-check');
+
+  function startExam() {
+    qIdx = 0;
+    qAnswers = [];
+    go('kuis');
+    renderQuiz();
+  }
+  $$('.js-exam-start').forEach(b => b.addEventListener('click', startExam));
+
+  function renderQuiz() {
+    const item = quiz[qIdx];
+    qSel = -1; qChecked = false;
+    $('.js-q-pos').textContent = String(qIdx + 1);
+    $('.js-q-total').textContent = String(quiz.length);
+    $('.js-q-bar').style.width = `${((qIdx + 1) / quiz.length) * 100}%`;
+    $('.js-q-topic').textContent = item.topic;
+    $('.js-q-text').textContent = item.q;
+    qFb.hidden = true; qFb.className = 'feedback js-feedback'; qFb.innerHTML = '';
+    qCheck.disabled = true; qCheck.textContent = 'Check answer';
+    qOpts.innerHTML = item.opts.map((txt, i) =>
+      `<li><button class="option" type="button" data-opt="${i}"><span class="opt-key">${letters[i]}</span><span class="opt-text">${txt}</span><span class="opt-status"></span></button></li>`
+    ).join('');
+  }
+  qOpts.addEventListener('click', e => {
+    const b = e.target.closest('.option');
+    if (!b || qChecked) return;
+    qSel = Number(b.dataset.opt);
+    $$('.option', qOpts).forEach((o, i) => o.classList.toggle('is-selected', i === qSel));
+    qCheck.disabled = false;
+  });
+  qCheck.addEventListener('click', () => {
+    if (!qChecked) {
+      if (qSel < 0) return;
+      qChecked = true;
+      const item = quiz[qIdx];
+      const ok = qSel === item.ans;
+      qAnswers.push({ topic: item.topic, q: item.q, picked: item.opts[qSel], correct: item.opts[item.ans], ok });
+      $$('.option', qOpts).forEach((o, i) => {
+        o.disabled = true;
+        o.classList.remove('is-selected');
+        if (i === item.ans) {
+          o.classList.add('is-correct');
+          $('.opt-key', o).innerHTML = '<svg class="icon"><use href="#i-check"/></svg>';
+          $('.opt-status', o).textContent = 'Correct';
+        } else if (i === qSel) {
+          o.classList.add('is-wrong');
+          $('.opt-key', o).innerHTML = '<svg class="icon"><use href="#i-x"/></svg>';
+          $('.opt-status', o).textContent = 'Wrong';
+        }
+      });
+      qFb.classList.add(ok ? 'is-correct' : 'is-wrong');
+      qFb.innerHTML = `<svg class="icon icon-sm" style="color:${ok ? 'var(--success-text)' : 'var(--error-text)'}"><use href="#i-${ok ? 'check-circle' : 'x-circle'}"/></svg><div><p class="fb-title">${ok ? 'Correct answer' : 'Not quite right'}</p><p class="t-small">${item.exp}</p></div>`;
+      qFb.hidden = false;
+      qCheck.textContent = qIdx === quiz.length - 1 ? 'View exam results' : 'Next question';
+    } else if (qIdx === quiz.length - 1) {
+      finishExam();
+      renderQuiz();
+      go('ujian');
+    } else {
+      qIdx++; renderQuiz();
+    }
+  });
+  $('.js-q-skip').addEventListener('click', () => { qIdx = (qIdx + 1) % quiz.length; renderQuiz(); });
+
+  /* --- 5b. Exam results (real, from quiz answers) --- */
+  function renderExamUI() {
+    const empty = $('.js-exam-empty'), results = $('.js-exam-results');
+    if (!empty || !results) return;
+    const attempts = prog.attempts || [];
+    if (!attempts.length) {
+      empty.hidden = false;
+      results.hidden = true;
+      return;
+    }
+    empty.hidden = true;
+    results.hidden = false;
+    const latest = attempts[0];
+    const pct = Math.round((latest.correct / latest.total) * 100);
+    const ring = $('.js-exam-ring');
+    ring.style.setProperty('--p', String(pct));
+    ring.setAttribute('data-label', `${pct}%`);
+    ring.setAttribute('aria-label', `Score ${pct} percent`);
+    const passed = pct >= 70;
+    const status = $('.js-exam-status');
+    status.className = `status-pass js-exam-status ${passed ? '' : 'badge-error'}`;
+    status.innerHTML = passed
+      ? '<svg class="icon icon-sm"><use href="#i-check-circle"/></svg>Passed'
+      : '<svg class="icon icon-sm"><use href="#i-x-circle"/></svg>Not passed';
+    status.style.background = passed ? 'var(--success-tint)' : 'var(--error-tint)';
+    status.style.color = passed ? 'var(--success-text)' : 'var(--error-text)';
+    $('.js-exam-summary').textContent = `${latest.correct} of ${latest.total} correct · Passing score 70%`;
+    // Score by section
+    const gen = latest.answers.filter(a => /^1\./.test(a.topic));
+    const role = latest.answers.filter(a => !/^1\./.test(a.topic));
+    const genPct = gen.length ? Math.round((gen.filter(a => a.ok).length / gen.length) * 100) : 0;
+    const rolePct = role.length ? Math.round((role.filter(a => a.ok).length / role.length) * 100) : 0;
+    $('.js-exam-gen-score').textContent = `${gen.filter(a => a.ok).length}/${gen.length}`;
+    $('.js-exam-gen-bar').style.width = `${genPct}%`;
+    $('.js-exam-gen-bar').style.background = genPct >= 70 ? 'var(--success)' : 'var(--warning)';
+    $('.js-exam-role-score').textContent = `${role.filter(a => a.ok).length}/${role.length}`;
+    $('.js-exam-role-bar').style.width = `${rolePct}%`;
+    $('.js-exam-role-bar').style.background = rolePct >= 70 ? 'var(--success)' : 'var(--warning)';
+    // Review answers
+    const wrong = latest.answers.filter(a => !a.ok);
+    $('.js-exam-wrong').textContent = `${wrong.length} incorrect`;
+    $('.js-exam-review').innerHTML = latest.answers.map(a => `
+      <div class="review-item">
+        <span class="icon-tile ${a.ok ? 'is-success' : 'is-error'}"><svg class="icon"><use href="#i-${a.ok ? 'check' : 'x'}"/></svg></span>
+        <div class="grow">
+          <p><strong>${a.q}</strong></p>
+          ${a.ok
+            ? `<p class="t-small"><span style="color:var(--success-text);font-weight:600">Correct:</span> ${a.correct}</p>`
+            : `<p class="t-small"><span style="color:var(--error-text);font-weight:600">Your answer:</span> ${a.picked}</p>
+               <p class="t-small"><span style="color:var(--success-text);font-weight:600">Correct:</span> ${a.correct}</p>`}
+        </div>
+      </div>`).join('');
+    // Attempt history
+    const hist = $('.js-exam-history');
+    hist.innerHTML = attempts.slice(0, 5).map(a => {
+      const p = Math.round((a.correct / a.total) * 100);
+      return `<div class="row between"><span class="t-small t-muted">${a.date}</span><span class="badge ${p >= 70 ? 'badge-success' : 'badge-error'}">${a.correct}/${a.total} · ${p}%</span></div>`;
+    }).join('');
+    $('.js-exam-nohist').hidden = attempts.length > 0;
+  }
+
+  function finishExam() {
+    const total = qAnswers.length;
+    const correct = qAnswers.filter(a => a.ok).length;
+    const pct = total ? Math.round((correct / total) * 100) : 0;
+    const now = new Date();
+    const date = now.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' }) + ' ' +
+      now.toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit' });
+    prog.attempts.unshift({ date, total, correct, answers:qAnswers.slice() });
+    prog.attempts = prog.attempts.slice(0, 10);
+    if (prog.best === null || pct > prog.best) prog.best = pct;
+    saveProgress();
+    renderHomeStats();
+    renderExamUI();
+  }
+  renderQuiz();
+
+  /* --- 6. Interview timer & prompts --- */
+  const prompts = [
+    { cat: 'Introduction · Basic', q: 'Tell me about yourself and why you want to work on a cruise ship.', steps: ['State your name and relevant experience.', 'Mention teamwork and discipline.', 'Share your motivation for cruise hospitality.'], phrases: ['“I have experience working in a fast-paced kitchen.”', '“I enjoy working with an international team.”'] },
+    { cat: 'Scenario · Guest Complaint', q: 'A guest says the table is dirty and he is angry. What do you do?', steps: ['Listen. Do not interrupt.', 'Apologize.', 'Act quickly.', 'Apologize again and check the guest is satisfied.', 'If not satisfied, call your supervisor.'], phrases: ['“I am sorry for the inconvenience.”', '“I will take care of it right away.”', '“Let me check with my supervisor.”'] },
+    { cat: 'Safety · Hygiene', q: 'How do you prevent cross contamination during your shift?', steps: ['Explain what cross contamination means.', 'Mention PPE and handwashing.', 'Give a concrete example (cutting boards / clean vs dirty tools).'], phrases: ['“I always separate clean and dirty equipment.”', '“I follow color-coded cutting board standards.”'] },
+    { cat: 'Teamwork · Collaboration', q: 'Your teammate is falling behind during rush hour. What do you do?', steps: ['Finish your urgent safety task first.', 'Offer help calmly without blaming.', 'Inform supervisor if extra support is needed.'], phrases: ['“Let me help you clear this station.”', '“We work together to keep service on time.”'] },
+    { cat: 'Emergency · Safety', q: 'You see a small grease fire in the galley. What steps do you take?', steps: ['Stay calm and raise the alarm.', 'Never use water on a grease fire.', 'Use the right extinguisher with P.A.S.S. if trained, or call supervisor.'], phrases: ['“Safety comes first on board.”', '“I follow P.A.S.S.: Pull, Aim, Squeeze, Sweep.”'] }
+  ];
+  let ivIdx = 1;
+  let totalSec = Number(Auth.getProfile('ivDur', 120)) || 120;
+  let leftSec = totalSec, timerId = null;
+  const CIRC = 326.73;
+  const tRing = $('#timer-ring'), tVal = $('#timer-val'), tText = $('#timer-text'), tState = $('#timer-state'), tToggle = $('#timer-toggle');
+  function syncIvTile() {
+    const tile = $('.js-iv-tile');
+    if (tile) tile.textContent = `${totalSec / 60}-min simulation`;
+  }
+  syncIvTile();
+
+  function fmt(sec) { return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }
+  function paintTimer() {
+    tText.textContent = fmt(leftSec);
+    tVal.style.strokeDashoffset = String(CIRC * (1 - leftSec / totalSec));
+    tRing.classList.toggle('is-low', leftSec <= 30);
+  }
+  function pauseTimer() {
+    if (!timerId) return;
+    clearInterval(timerId); timerId = null;
+    tToggle.innerHTML = '<svg class="icon icon-sm"><use href="#i-play"/></svg><span>Resume</span>';
+    tState.innerHTML = '<svg class="icon icon-xs"><use href="#i-pause"/></svg>Paused';
+  }
+  function resetTimer() {
+    clearInterval(timerId); timerId = null; leftSec = totalSec; paintTimer();
+    tToggle.innerHTML = '<svg class="icon icon-sm"><use href="#i-play"/></svg><span>Start answering</span>';
+    tState.innerHTML = '<svg class="icon icon-xs"><use href="#i-clock"/></svg>Ready to start';
+  }
+  tToggle.addEventListener('click', () => {
+    if (timerId) { pauseTimer(); return; }
+    if (leftSec === 0) leftSec = totalSec;
+    paintTimer();
+    tToggle.innerHTML = '<svg class="icon icon-sm"><use href="#i-pause"/></svg><span>Pause</span>';
+    tState.innerHTML = '<span class="rec-dot" aria-hidden="true"></span>Answering';
+    timerId = setInterval(() => {
+      leftSec = Math.max(0, leftSec - 1);
+      paintTimer();
+      if (leftSec === 0) {
+        clearInterval(timerId); timerId = null;
+        tToggle.innerHTML = '<svg class="icon icon-sm"><use href="#i-rotate"/></svg><span>Restart</span>';
+        tState.innerHTML = '<svg class="icon icon-xs"><use href="#i-alert"/></svg>Time is up';
+      }
+    }, 1000);
+  });
+  $('#timer-reset').addEventListener('click', resetTimer);
+
+  function renderPrompt() {
+    const p = prompts[ivIdx];
+    $('.js-iv-pos').textContent = `Question ${ivIdx + 1} of ${prompts.length}`;
+    $('.js-iv-cat').textContent = p.cat;
+    $('.js-iv-q').textContent = p.q;
+    $('.js-iv-steps').innerHTML = p.steps.map(s => `<li>${s}</li>`).join('');
+    $('.js-iv-phrases').innerHTML = p.phrases.map(s => `<p class="phrase">${s}</p>`).join('');
+    resetTimer();
+  }
+  $('.js-iv-prev').addEventListener('click', () => { ivIdx = (ivIdx - 1 + prompts.length) % prompts.length; renderPrompt(); });
+  $('.js-iv-next').addEventListener('click', () => { ivIdx = (ivIdx + 1) % prompts.length; renderPrompt(); });
+
+  /* --- 7. Settings: dark mode, switches, text size, reset --- */
+  const darkToggle = $('#dark-toggle');
+  const metaTheme = $('meta[name="theme-color"]');
+  function setTheme(dark, persist = true) {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    if (darkToggle) darkToggle.setAttribute('aria-checked', String(dark));
+    if (metaTheme) metaTheme.content = dark ? '#0E1621' : '#F4F7FA';
+    if (persist) Auth.setProfile('theme', dark ? 'dark' : 'light');
+  }
+  const extraToggle = $('#extra-toggle');
+  $$('.switch').forEach(sw => {
+    sw.addEventListener('click', () => {
+      const next = sw.getAttribute('aria-checked') !== 'true';
+      if (sw === darkToggle) setTheme(next);
+      else if (sw === extraToggle) {
+        sw.setAttribute('aria-checked', String(next));
+        showExtra = next;
+        Auth.setProfile('extra', next);
+        renderAllMateri();
+      } else {
+        sw.setAttribute('aria-checked', String(next));
+        if (sw.id === 'remind-toggle') Auth.setProfile('remind', next);
+      }
+    });
+  });
+
+  $$('[data-size]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $$('[data-size]').forEach(b => {
+        const on = b === btn;
+        b.setAttribute('aria-checked', String(on));
+        b.setAttribute('aria-selected', String(on));
+      });
+      document.body.style.fontSize = btn.dataset.size;
+      Auth.setProfile('font', btn.dataset.size);
+    });
+  });
+
+  /* Interview duration setting */
+  $$('[data-ivdur]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $$('[data-ivdur]').forEach(b => {
+        const on = b === btn;
+        b.setAttribute('aria-checked', String(on));
+        b.setAttribute('aria-selected', String(on));
+      });
+      totalSec = Number(btn.dataset.ivdur) || 120;
+      Auth.setProfile('ivDur', totalSec);
+      resetTimer();
+      syncIvTile();
+    });
+  });
+
+  /* Reset progress (two-stage confirm) */
+  const resetBtn = $('#reset-progress-btn');
+  let armed = false;
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      if (!armed) {
+        armed = true;
+        resetBtn.innerHTML = '<svg class="icon icon-sm"><use href="#i-alert"/></svg>Tap again to reset';
+        setTimeout(() => { if (armed) { armed = false; resetBtn.innerHTML = '<svg class="icon icon-sm"><use href="#i-trash"/></svg>Reset study progress'; } }, 4000);
+      } else {
+        armed = false;
+        prog = blankProgress();
+        doneSet.clear();
+        savedSet.clear();
+        prog.lastDay = new Date().toDateString();
+        saveProgress();
+        renderAllMateri();
+        renderCard();
+        renderHomeStats();
+        renderExamUI();
+        resetBtn.innerHTML = '<svg class="icon icon-sm"><use href="#i-check"/></svg>Progress reset';
+        setTimeout(() => { resetBtn.innerHTML = '<svg class="icon icon-sm"><use href="#i-trash"/></svg>Reset study progress'; }, 2000);
+      }
+    });
+  }
+
+  /* Log out → back to auth screen */
+  const logoutBtn = $('#logout-btn');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', () => {
+      Auth.logOut();
+      location.hash = '';
+      location.reload();
+    });
+  }
+
+  /* --- 8. Home stats (live) --- */
+  function renderHomeStats() {
+    const user = Auth.currentUser();
+    const first = user ? (user.name || user.username).split(' ')[0] : '';
+    $$('.js-greeting').forEach(el => { el.textContent = first ? `Welcome back, ${first}` : 'Welcome back'; });
+    $$('.js-profile-name').forEach(el => { el.textContent = user ? (user.name || user.username) : 'Guest'; });
+    $$('.js-avatar').forEach(el => { el.textContent = user ? (user.name || user.username).slice(0, 2).toUpperCase() : '?'; });
+    $$('.js-stat-done').forEach(el => { el.textContent = String(doneSet.size); });
+    $$('.js-stat-quiz').forEach(el => { el.textContent = prog.best === null ? '—' : `${prog.best}%`; });
+    $$('.js-stat-streak').forEach(el => { el.textContent = String(prog.streak || 0); });
+    const examBar = $('.js-exam-bar');
+    const examStat = $('.js-exam-stat');
+    if (examBar) examBar.style.width = prog.best === null ? '0%' : `${prog.best}%`;
+    if (examStat) examStat.textContent = prog.best === null ? 'Not taken' : `Best ${prog.best}%`;
+  }
+
+  /* --- 9. Apply saved profile & session at startup --- */
+  function applyProfile() {
+    const user = Auth.currentUser();
+    if (!user) return;
+    setTheme(Auth.getProfile('theme', 'light') === 'dark', false);
+    const font = Auth.getProfile('font', '16px');
+    document.body.style.fontSize = font;
+    $$('[data-size]').forEach(b => {
+      const on = b.dataset.size === font;
+      b.setAttribute('aria-checked', String(on));
+      b.setAttribute('aria-selected', String(on));
+    });
+    const extra = Auth.getProfile('extra', true);
+    showExtra = extra;
+    if (extraToggle) extraToggle.setAttribute('aria-checked', String(extra));
+    const ivDur = Number(Auth.getProfile('ivDur', 120)) || 120;
+    totalSec = ivDur; leftSec = ivDur;
+    $$('[data-ivdur]').forEach(b => {
+      const on = Number(b.dataset.ivdur) === ivDur;
+      b.setAttribute('aria-checked', String(on));
+      b.setAttribute('aria-selected', String(on));
+    });
+    const remind = $('#remind-toggle');
+    if (remind) remind.setAttribute('aria-checked', String(Auth.getProfile('remind', true)));
+    paintTimer();
+  }
+
+  function hydrateFromProgress() {
+    doneSet.clear();
+    (prog.done || []).forEach(n => doneSet.add(n));
+    savedSet.clear();
+    (prog.saved || []).forEach(n => savedSet.add(n));
+  }
+
+  function enterApp(user, isNew = false) {
+    loadProgress();
+    hydrateFromProgress();
+    activeRole = Auth.getProfile('role', 'Galley Steward');
+    viewedRole = activeRole;
+    needsOnboarding = isNew;
+    applyProfile();
+    setRole(activeRole);
+    renderAllMateri();
+    renderCard();
+    renderExamUI();
+    renderHomeStats();
+    syncStaticTiles();
+    resetTimer();
+    syncIvTile();
+    go(isNew ? 'onboarding' : 'home');
+  }
+
+  /* Restore session on page load */
+  function syncStaticTiles() {
+    $$('.js-quiz-tile').forEach(el => { el.textContent = `${quiz.length} questions`; });
+    $$('.js-q-total').forEach(el => { el.textContent = String(quiz.length); });
+  }
+  (function init() {
+    const user = Auth.currentUser();
+    if (user) {
+      loadProgress();
+      hydrateFromProgress();
+      needsOnboarding = false;
+      applyProfile();
+      setRole(activeRole);
+      renderAllMateri();
+      renderCard();
+      renderExamUI();
+      renderHomeStats();
+      syncStaticTiles();
+      resetTimer();
+      syncIvTile();
+      const params = new URLSearchParams(location.search);
+      if (params.get('theme') === 'dark') setTheme(true, false);
+      const hash = location.hash.replace('#', '');
+      go(hash && $(`#screen-${hash}`) ? hash : 'home', false);
+    } else {
+      prog = blankProgress();
+      go('auth', false);
+    }
+  })();
+})();
+</script>
+</body>
+</html>
