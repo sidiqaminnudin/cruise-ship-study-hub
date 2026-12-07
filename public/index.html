@@ -376,6 +376,9 @@ button{-webkit-tap-highlight-color:transparent}
 .auth-input{width:100%;min-height:48px;padding:0 14px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--surface);font-size:16px;color:var(--text)}
 .auth-input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
 .auth-error{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:var(--radius-sm);background:var(--error-tint);color:var(--error-text);font-size:14px;font-weight:600}
+.iv-select{min-height:44px;padding:0 12px;border-radius:var(--radius);border:1.5px solid var(--border);background:var(--surface);font-size:14px;font-weight:600;color:var(--text);cursor:pointer}
+.iv-select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
+
 
 /* Prototype helper */
 .proto-label{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
@@ -825,6 +828,20 @@ button{-webkit-tap-highlight-color:transparent}
     <h1 id="t-iv" tabindex="-1">Interview</h1>
     <button class="icon-btn is-outline" data-go="pengaturan" aria-label="Settings"><svg class="icon"><use href="#i-settings"/></svg></button>
   </header>
+
+  <div class="card stack section" id="iv-bank-card">
+    <div class="row between wrap" style="gap:12px">
+      <span class="t-caption">Question bank</span>
+      <select class="iv-select" id="iv-filter" aria-label="Filter interview questions by role">
+        <option value="all">All roles</option>
+        <option value="General">General</option>
+        <option value="Storekeeper">Storekeeper</option>
+        <option value="Galley Steward">Galley Steward</option>
+        <option value="Laundry">Laundry</option>
+      </select>
+    </div>
+    <p class="t-small t-muted" id="iv-count" style="margin:0">Showing 11 of 11 questions</p>
+  </div>
 
   <div class="iv-cols">
     <div class="stack">
@@ -2073,13 +2090,25 @@ const Auth = (() => {
 
   /* --- 6. Interview timer & prompts --- */
   const prompts = [
-    { cat: 'Introduction · Basic', q: 'Tell me about yourself and why you want to work on a cruise ship.', steps: ['State your name and relevant experience.', 'Mention teamwork and discipline.', 'Share your motivation for cruise hospitality.'], phrases: ['“I have experience working in a fast-paced kitchen.”', '“I enjoy working with an international team.”'] },
-    { cat: 'Scenario · Guest Complaint', q: 'A guest says the table is dirty and he is angry. What do you do?', steps: ['Listen. Do not interrupt.', 'Apologize.', 'Act quickly.', 'Apologize again and check the guest is satisfied.', 'If not satisfied, call your supervisor.'], phrases: ['“I am sorry for the inconvenience.”', '“I will take care of it right away.”', '“Let me check with my supervisor.”'] },
-    { cat: 'Safety · Hygiene', q: 'How do you prevent cross contamination during your shift?', steps: ['Explain what cross contamination means.', 'Mention PPE and handwashing.', 'Give a concrete example (cutting boards / clean vs dirty tools).'], phrases: ['“I always separate clean and dirty equipment.”', '“I follow color-coded cutting board standards.”'] },
-    { cat: 'Teamwork · Collaboration', q: 'Your teammate is falling behind during rush hour. What do you do?', steps: ['Finish your urgent safety task first.', 'Offer help calmly without blaming.', 'Inform supervisor if extra support is needed.'], phrases: ['“Let me help you clear this station.”', '“We work together to keep service on time.”'] },
-    { cat: 'Emergency · Safety', q: 'You see a small grease fire in the galley. What steps do you take?', steps: ['Stay calm and raise the alarm.', 'Never use water on a grease fire.', 'Use the right extinguisher with P.A.S.S. if trained, or call supervisor.'], phrases: ['“Safety comes first on board.”', '“I follow P.A.S.S.: Pull, Aim, Squeeze, Sweep.”'] }
+    // --- General (semua role) ---
+    { role:'General', cat:'Introduction · Basic', q:'Tell me about yourself and why you want to work on a cruise ship.', steps:['State your name and relevant experience.','Mention teamwork and discipline.','Share your motivation for cruise hospitality.'], phrases:['“I have experience working in a fast-paced kitchen.”','“I enjoy working with an international team.”'] },
+    { role:'General', cat:'Teamwork · Collaboration', q:'Your teammate is falling behind during rush hour. What do you do?', steps:['Finish your urgent safety task first.','Offer help calmly without blaming.','Inform supervisor if extra support is needed.'], phrases:['“Let me help you clear this station.”','“We work together to keep service on time.”'] },
+    { role:'General', cat:'Safety · Emergency', q:'You hear the fire alarm while working. What do you do?', steps:['Stay calm and follow the muster station procedure.','Never run — walk quickly, keep exits clear.','Assist guests and report to your assembly station.'], phrases:['“Safety comes first on board.”','“I know my muster station and my duties.”'] },
+    // --- Storekeeper (markas: ship knowledge, storeroom, STCW) ---
+    { role:'Storekeeper', cat:'Ship · Knowledge', q:'Can you tell me what you know about this ship?', steps:['Mention the cruise line, ship class and key guest numbers (guests + crew).','Name main guest areas: cabins, restaurants, bars, pool deck, theater.','Highlight ship services you support: provision storerooms, galley stores, housekeeping linen room.','Close with why this floating city needs strong logistics and teamwork.'], phrases:['“This ship carries more than two thousand guests plus about one thousand crew — like a floating city.”','“I support the ship through the provision and storeroom operation.”'] },
+    { role:'Storekeeper', cat:'Provision · Storeroom', q:'As a Storekeeper, how do you receive goods and manage the storeroom?', steps:['Check quantity, temperature and quality against the invoice before signing.','Follow stock rotation FIFO / FEFO (first in, first out / first expire, first out).','Keep dry store 10–15 °C, chiller 0–5 °C, freezer −23/−18 °C.','Record every issue in/out so the inventory stays accurate.'], phrases:['“I check everything before I sign — quantity, temperature and quality.”','“I follow FIFO: first in, first out, to keep stock fresh.”'] },
+    { role:'Storekeeper', cat:'STCW · Safety', q:'What is STCW and why is it important for your job?', steps:['Explain: Standards of Training, Certification and Watchkeeping — the international seafarer standard.','Mention the basic safety training: personal survival, fire prevention, elementary first aid, personal safety.','Connect it to your job: safety and hygiene rules protect food, linen, crew and guests.'], phrases:['“STCW is the international standard for every seafarer on board.”','“My basic safety training keeps me, my crewmates and our guests safe.”'] },
+    // --- Galley Steward ---
+    { role:'Galley Steward', cat:'Scenario · Guest Complaint', q:'A guest says the table is dirty and he is angry. What do you do?', steps:['Listen. Do not interrupt.','Apologize.','Act quickly.','Apologize again and check the guest is satisfied.','If not satisfied, call your supervisor.'], phrases:['“I am sorry for the inconvenience.”','“I will take care of it right away.”','“Let me check with my supervisor.”'] },
+    { role:'Galley Steward', cat:'Safety · Hygiene', q:'How do you prevent cross contamination during your shift?', steps:['Explain what cross contamination means.','Mention PPE and handwashing.','Give a concrete example (cutting boards / clean vs dirty tools).'], phrases:['“I always separate clean and dirty equipment.”','“I follow color-coded cutting board standards.”'] },
+    { role:'Galley Steward', cat:'Emergency · Safety', q:'You see a small grease fire in the galley. What steps do you take?', steps:['Stay calm and raise the alarm.','Never use water on a grease fire.','Use the right extinguisher with P.A.S.S. if trained, or call supervisor.'], phrases:['“Safety comes first on board.”','“I follow P.A.S.S.: Pull, Aim, Squeeze, Sweep.”'] },
+    // --- Laundry ---
+    { role:'Laundry', cat:'Linen · Service', q:'A guest reports a stain on fresh linen in the cabin. What do you do?', steps:['Apologize and replace the linen immediately.','Send the stained item to the laundry for re-wash.','Report the issue so the wash process can be checked.'], phrases:['“I am sorry — I will change it right away.”','“I will make sure the laundry process is checked.”'] },
+    { role:'Laundry', cat:'Chemicals · Safety', q:'How do you handle laundry chemicals safely?', steps:['Follow the dilution ratio on the label exactly.','Wear gloves and PPE when dosing.','Never mix chemicals — some combinations create toxic gas.'], phrases:['“I follow the dilution chart for every chemical.”','“I never mix chemicals — safety first.”'] }
   ];
-  let ivIdx = 1;
+  let ivIdx = 0;
+  let ivFilter = 'all';
+  let ivView = prompts.slice();
   let totalSec = Number(Auth.getProfile('ivDur', 120)) || 120;
   let leftSec = totalSec, timerId = null;
   const CIRC = 326.73;
@@ -2126,16 +2155,25 @@ const Auth = (() => {
   $('#timer-reset').addEventListener('click', resetTimer);
 
   function renderPrompt() {
-    const p = prompts[ivIdx];
-    $('.js-iv-pos').textContent = `Question ${ivIdx + 1} of ${prompts.length}`;
-    $('.js-iv-cat').textContent = p.cat;
+    const p = ivView[ivIdx];
+    $('.js-iv-pos').textContent = `Question ${ivIdx + 1} of ${ivView.length}`;
+    $('.js-iv-cat').textContent = `${p.role} · ${p.cat}`;
     $('.js-iv-q').textContent = p.q;
     $('.js-iv-steps').innerHTML = p.steps.map(s => `<li>${s}</li>`).join('');
     $('.js-iv-phrases').innerHTML = p.phrases.map(s => `<p class="phrase">${s}</p>`).join('');
     resetTimer();
   }
-  $('.js-iv-prev').addEventListener('click', () => { ivIdx = (ivIdx - 1 + prompts.length) % prompts.length; renderPrompt(); });
-  $('.js-iv-next').addEventListener('click', () => { ivIdx = (ivIdx + 1) % prompts.length; renderPrompt(); });
+  function applyIvFilter(val) {
+    ivFilter = val;
+    ivView = val === 'all' ? prompts.slice() : prompts.filter(p => p.role === val);
+    ivIdx = 0;
+    $('#iv-count').textContent = `Showing ${ivView.length} of ${prompts.length} questions`;
+    renderPrompt();
+  }
+  $('#iv-filter').addEventListener('change', e => applyIvFilter(e.target.value));
+  $('.js-iv-prev').addEventListener('click', () => { ivIdx = (ivIdx - 1 + ivView.length) % ivView.length; renderPrompt(); });
+  $('.js-iv-next').addEventListener('click', () => { ivIdx = (ivIdx + 1) % ivView.length; renderPrompt(); });
+  renderPrompt();
 
   /* --- 7. Settings: dark mode, switches, text size, reset --- */
   const darkToggle = $('#dark-toggle');

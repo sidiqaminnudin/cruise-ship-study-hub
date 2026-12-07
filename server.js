@@ -10,6 +10,8 @@ const Database = require('better-sqlite3');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
 
 /* ---------- Database ---------- */
 const db = new Database(process.env.DB_FILE || path.join(__dirname, 'data.db'));
@@ -59,6 +61,13 @@ function userToSessionUser(u) {
 /* ---------- Middleware ---------- */
 app.use(express.json({ limit:'1mb' }));
 app.use(cookieParser());
+// Security headers (CSP disabled: single-file frontend uses inline <script>)
+app.use(helmet({ contentSecurityPolicy: false }));
+// Rate limits: general API + stricter auth anti-brute-force
+const apiLimiter = rateLimit({ windowMs: 15*60*1000, max: 300, standardHeaders: true, legacyHeaders: false });
+const authLimiter = rateLimit({ windowMs: 15*60*1000, max: 20, standardHeaders: true, legacyHeaders: false,
+  message: { ok:false, error:'Too many attempts. Please try again in 15 minutes.' } });
+app.use('/api', apiLimiter);
 // Signed session cookie (HMAC). Set SESSION_SECRET in production.
 const SES_SECRET = process.env.SESSION_SECRET || 'cruisestudy-dev-secret-v1';
 
@@ -93,7 +102,7 @@ api.get('/session', (req, res) => {
   res.json({ ok:true, user:currentUser(req) });
 });
 
-api.post('/signup', (req, res) => {
+api.post('/signup', authLimiter, (req, res) => {
   const name = String(req.body.name || '').trim();
   const username = String(req.body.username || '').trim().toLowerCase();
   const pass = String(req.body.pass || '');
@@ -107,7 +116,7 @@ api.post('/signup', (req, res) => {
   res.json({ ok:true, user:userToSessionUser(getUserStmt.get(username)) });
 });
 
-api.post('/login', (req, res) => {
+api.post('/login', authLimiter, (req, res) => {
   const username = String(req.body.username || '').trim().toLowerCase();
   const pass = String(req.body.pass || '');
   if (!username || !pass) return res.status(400).json({ ok:false, error:'Please fill in both username and password.' });
