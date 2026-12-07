@@ -1030,63 +1030,54 @@ button{-webkit-tap-highlight-color:transparent}
 </div>
 <script>
 /* =========================================================
-   Auth & storage — multi-account, data saved in localStorage
+   Auth & storage — talks to the Express + SQLite backend
    ========================================================= */
 const Auth = (() => {
-  const DB_KEY = 'cruisestudy_db_v1';   // { users: { username: {name, pass, profile} } }
-  const SES_KEY = 'cruisestudy_session'; // current username
-  const DEFAULT_PROFILE = { role:'Galley Steward', theme:'light', font:'16px', extra:true, ivDur:120 };
+  const DEFAULT_PROFILE = { role:'Galley Steward', theme:'light', font:'16px', extra:true, ivDur:120, remind:true };
+  let cache = null; // current user object from /api/session
 
-  function readDB() {
-    try { return JSON.parse(localStorage.getItem(DB_KEY)) || { users:{} }; }
-    catch { return { users:{} }; }
-  }
-  function writeDB(db) {
-    try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch {}
-  }
-  const users = () => Object.keys(readDB().users);
-
-  function currentUser() {
-    const name = localStorage.getItem(SES_KEY);
-    if (!name) return null;
-    const db = readDB();
-    return db.users[name] ? { username:name, name:db.users[name].name, profile:db.users[name].profile } : null;
+  async function api(path, body) {
+    const res = await fetch('/api' + path, {
+      method: body ? 'POST' : 'GET',
+      headers: { 'Content-Type': 'application/json' },
+      body: body ? JSON.stringify(body) : undefined
+    });
+    let data = {};
+    try { data = await res.json(); } catch {}
+    if (!res.ok || data.ok === false) throw new Error(data.error || 'Server error. Try again.');
+    return data;
   }
 
-  function signUp(name, username, pass) {
-    const db = readDB();
-    if (db.users[username]) return { ok:false, error:'That username is already taken. Try another one.' };
-    db.users[username] = { name:name.trim(), pass, profile:{ ...DEFAULT_PROFILE } };
-    writeDB(db);
-    localStorage.setItem(SES_KEY, username);
-    return { ok:true, user:{ username, name:name.trim(), profile:db.users[username].profile } };
-  }
+  async function refresh() { cache = (await api('/session')).user; return cache; }
 
-  function logIn(username, pass) {
-    const db = readDB();
-    const u = db.users[username];
-    if (!u) return { ok:false, error:'No account found with that username. Sign up first.' };
-    if (u.pass !== pass) return { ok:false, error:'Wrong password. Try again.' };
-    localStorage.setItem(SES_KEY, username);
-    return { ok:true, user:{ username, name:u.name, profile:u.profile } };
-  }
+  function currentUser() { return cache; }
 
-  function logOut() { localStorage.removeItem(SES_KEY); }
+  async function signUp(name, username, pass) {
+    const data = await api('/signup', { name, username, pass });
+    cache = data.user;
+    return { ok:true, user:data.user };
+  }
+  async function logIn(username, pass) {
+    const data = await api('/login', { username, pass });
+    cache = data.user;
+    return { ok:true, user:data.user };
+  }
+  async function logOut() {
+    try { await api('/logout', {}); } catch {}
+    cache = null;
+  }
 
   function getProfile(key, fallback) {
-    const u = currentUser();
-    if (!u) return fallback;
-    return (u.profile[key] !== undefined) ? u.profile[key] : fallback;
+    if (!cache || !cache.profile) return fallback;
+    const v = cache.profile[key];
+    return (v !== undefined && v !== null) ? v : fallback;
   }
-  function setProfile(key, value) {
-    const name = localStorage.getItem(SES_KEY);
-    if (!name) return;
-    const db = readDB();
-    if (!db.users[name]) return;
-    db.users[name].profile[key] = value;
-    writeDB(db);
+  async function setProfile(key, value) {
+    if (!cache) return;
+    cache.profile = { ...DEFAULT_PROFILE, ...(cache.profile || {}), [key]: value };
+    try { await api('/profile', { [key]: value }); } catch {}
   }
-  return { users, currentUser, signUp, logIn, logOut, getProfile, setProfile };
+  return { refresh, currentUser, signUp, logIn, logOut, getProfile, setProfile };
 })();
 
 (() => {
@@ -1094,34 +1085,43 @@ const Auth = (() => {
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const app = $('#app');
 
-  /* --- 0. Progress store (per account, saved in localStorage) --- */
-  const PKEY = u => `cruisestudy_progress_${u}`;
+  /* --- 0. Progress store (per account, saved on the server via API) --- */
   const blankProgress = () => ({ done:[], saved:[], fcKnown:[], attempts:[], best:null, streak:0, lastDay:null });
   let prog = blankProgress();
 
-  function loadProgress() {
+  async function loadProgress() {
     const user = Auth.currentUser();
     if (!user) { prog = blankProgress(); return; }
     try {
-      const raw = JSON.parse(localStorage.getItem(PKEY(user.username)));
-      prog = raw ? { ...blankProgress(), ...raw } : blankProgress();
+      const res = await fetch('/api/progress');
+      const data = await res.json();
+      prog = data.ok ? { ...blankProgress(), ...data.progress } : blankProgress();
     } catch { prog = blankProgress(); }
-    // Streak: +1 on a new day, keep when same day, reset after a missed day
-    const today = new Date().toDateString();
-    if (prog.lastDay !== today) {
-      const yest = new Date(Date.now() - 86400000).toDateString();
-      prog.streak = (prog.lastDay === yest) ? (prog.streak || 0) + 1 : 1;
-      prog.lastDay = today;
-      saveProgress();
-    }
   }
-  function saveProgress() {
+  /* Debounced save: one POST in flight at a time, latest state always queued */
+  let saveTimer = null, saveInFlight = false, saveQueued = false;
+  function doSave() {
     const user = Auth.currentUser();
     if (!user) return;
     prog.done = [...doneSet];
     prog.saved = [...savedSet];
-    try { localStorage.setItem(PKEY(user.username), JSON.stringify(prog)); } catch {}
+    saveInFlight = true;
+    fetch('/api/progress', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(prog) })
+      .then(() => { saveInFlight = false; if (saveQueued) { saveQueued = false; doSave(); } })
+      .catch(() => { saveInFlight = false; saveQueued = false; });
   }
+  function saveProgress() {
+    if (saveInFlight) { saveQueued = true; return; }
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(doSave, 250);
+  }
+  /* Flush pending save when the page is closed */
+  window.addEventListener('beforeunload', () => {
+    if (!saveTimer && !saveQueued) return;
+    clearTimeout(saveTimer);
+    prog.done = [...doneSet]; prog.saved = [...savedSet];
+    try { navigator.sendBeacon('/api/progress', new Blob([JSON.stringify(prog)], { type:'application/json' })); } catch {}
+  });
 
   /* --- 1. Auth screen --- */
   const authForm = $('#auth-form');
@@ -1142,23 +1142,29 @@ const Auth = (() => {
     authError.textContent = msg;
     authError.hidden = false;
   }
-  authForm.addEventListener('submit', e => {
+  authForm.addEventListener('submit', async e => {
     e.preventDefault();
     const user = $('#auth-user').value.trim().toLowerCase();
     const pass = $('#auth-pass').value;
     if (!user || !pass) return showAuthError('Please fill in both username and password.');
-    if (authMode === 'login') {
-      const res = Auth.logIn(user, pass);
-      if (!res.ok) return showAuthError(res.error);
-      enterApp(res.user);
-    } else {
-      const name = $('#auth-name').value.trim();
-      if (!name) return showAuthError('Please enter your full name.');
-      if (pass.length < 4) return showAuthError('Password must be at least 4 characters.');
-      if (pass !== $('#auth-pass2').value) return showAuthError('Passwords do not match.');
-      const res = Auth.signUp(name, user, pass);
-      if (!res.ok) return showAuthError(res.error);
-      enterApp(res.user, true);
+    const submitBtn = $('#auth-submit');
+    submitBtn.disabled = true;
+    try {
+      if (authMode === 'login') {
+        const res = await Auth.logIn(user, pass);
+        enterApp(res.user);
+      } else {
+        const name = $('#auth-name').value.trim();
+        if (!name) { showAuthError('Please enter your full name.'); return; }
+        if (pass.length < 4) { showAuthError('Password must be at least 4 characters.'); return; }
+        if (pass !== $('#auth-pass2').value) { showAuthError('Passwords do not match.'); return; }
+        const res = await Auth.signUp(name, user, pass);
+        enterApp(res.user, true);
+      }
+    } catch (err) {
+      showAuthError(err.message || 'Something went wrong. Try again.');
+    } finally {
+      submitBtn.disabled = false;
     }
   });
 
@@ -2213,8 +2219,8 @@ const Auth = (() => {
   /* Log out → back to auth screen */
   const logoutBtn = $('#logout-btn');
   if (logoutBtn) {
-    logoutBtn.addEventListener('click', () => {
-      Auth.logOut();
+    logoutBtn.addEventListener('click', async () => {
+      await Auth.logOut();
       location.hash = '';
       location.reload();
     });
@@ -2270,8 +2276,8 @@ const Auth = (() => {
     (prog.saved || []).forEach(n => savedSet.add(n));
   }
 
-  function enterApp(user, isNew = false) {
-    loadProgress();
+  async function enterApp(user, isNew = false) {
+    await loadProgress();
     hydrateFromProgress();
     activeRole = Auth.getProfile('role', 'Galley Steward');
     viewedRole = activeRole;
@@ -2293,10 +2299,10 @@ const Auth = (() => {
     $$('.js-quiz-tile').forEach(el => { el.textContent = `${quiz.length} questions`; });
     $$('.js-q-total').forEach(el => { el.textContent = String(quiz.length); });
   }
-  (function init() {
-    const user = Auth.currentUser();
+  async function init() {
+    const user = await Auth.refresh();
     if (user) {
-      loadProgress();
+      await loadProgress();
       hydrateFromProgress();
       needsOnboarding = false;
       applyProfile();
@@ -2316,7 +2322,8 @@ const Auth = (() => {
       prog = blankProgress();
       go('auth', false);
     }
-  })();
+  }
+  init();
 })();
 </script>
 </body>
