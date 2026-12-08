@@ -597,7 +597,7 @@ button{-webkit-tap-highlight-color:transparent}
     <section class="section" aria-labelledby="t-latihan">
       <div class="section-head"><h2 id="t-latihan">Quick practice</h2></div>
       <div class="grid-2 tiles">
-        <button class="card tile" data-go="materi"><span class="icon-tile is-primary"><svg class="icon"><use href="#i-book"/></svg></span><span><strong>Study</strong><br><span class="t-small t-muted js-total-topics">63 topics</span></span></button>
+        <button class="card tile" data-go="materi"><span class="icon-tile is-primary"><svg class="icon"><use href="#i-book"/></svg></span><span><strong>Study</strong><br><span class="t-small t-muted js-total-topics">69 topics</span></span></button>
         <button class="card tile" data-go="flashcard"><span class="icon-tile"><svg class="icon"><use href="#i-cards"/></svg></span><span><strong>Flashcards</strong><br><span class="t-small t-muted js-fc-tile">5 cards · 0 known</span></span></button>
         <button class="card tile" data-go="kuis"><span class="icon-tile is-success"><svg class="icon"><use href="#i-target"/></svg></span><span><strong>Quiz</strong><br><span class="t-small t-muted js-quiz-tile">11 questions</span></span></button>
         <button class="card tile" data-go="interview"><span class="icon-tile is-warning"><svg class="icon"><use href="#i-mic"/></svg></span><span><strong>Interview</strong><br><span class="t-small t-muted js-iv-tile">2-min simulation</span></span></button>
@@ -1218,7 +1218,7 @@ const Auth = (() => {
     if (btn) go(btn.dataset.go);
   });
 
-  /* --- 2. Complete Study Material Data (from materi.txt: 63 topics) --- */
+  /* --- 2. Complete Study Material Data (from materi.txt: 69 topics) --- */
   const MATERI_PARTS = {
     'general': { label: 'Part 1 · General', badge: 'General', items: [
       { num:'1.1', title:'Cross Contamination', body:[
@@ -1394,6 +1394,25 @@ const Auth = (() => {
           ['A request has no signature.','I do not release the goods until an authorized person signs.'],
           ['A box weighs 35 kg.','I ask a partner or use a hand pallet truck.']
         ]]
+      ]},
+      { num:'2.21', title:'MSDS', extra:true, body:[
+        ['p','Meaning: Material Safety Data Sheet - the document for every chemical on board.'],
+        ['ul',['Sections: product identity, hazard, ingredients, first aid, fire, spill and leak, handling and storage, PPE.','Where to find it: in the chemical room or from your supervisor.','Rule: never use a chemical before reading the label and the MSDS.']]
+      ]},
+      { num:'2.22', title:'Reject Checklist', extra:true, body:[
+        ['ul',['Reject: swollen, rusty, or badly dented cans; torn or leaking packages; wet boxes; expired items; thawed or refrozen food; pests; missing labels.','Do not argue with the supplier. Record and report.','Reject tag: label the item and move it to the quarantine area.']]
+      ]},
+      { num:'2.23', title:'Fire Safety for Stores', extra:true, body:[
+        ['ul',['Classes: A = solid (wood, cardboard); B = liquid (oil, paint); C = electrical; D = metal; K/F = cooking oil.','Water: only for Class A. Never water on oil or electrical fires.','CO2 and dry powder: safe for electrical and liquid fires.','In stores: keep cardboard flat and away from lights; keep aisles clear; know your nearest extinguisher and alarm point.']]
+      ]},
+      { num:'2.24', title:'Expiry Dates', extra:true, body:[
+        ['ul',['Use by: for safety. Do not use after this date.','Best before: for quality. Often still safe after, but check first.','Display until: for the shop, not for safety.','Rule: FEFO in stores. Record expired items and report them.']]
+      ]},
+      { num:'2.25', title:'Unit of Measure and Conversion', extra:true, body:[
+        ['ul',['Weight: 1 kg = 1000 g; 1 lb = 454 g; 1 oz = 28 g.','Volume: 1 liter = 1000 ml; 1 US gallon = 3.78 L; 1 UK gallon = 4.55 L.','Length: 1 inch = 2.54 cm; 1 foot = 30.5 cm.','Temperature: F = (C x 9 / 5) + 32; C = (F - 32) x 5 / 9.','Example: 0 C = 32 F; 100 C = 212 F; -18 C = about 0 F.']]
+      ]},
+      { num:'2.26', title:'Weight and Measures in Recipes', extra:true, body:[
+        ['ul',['1 pinch = less than 1/8 teaspoon.','3 teaspoons = 1 tablespoon.','4 tablespoons = 1/4 cup.','2 cups = 1 pint; 4 cups = 1 quart.','16 oz = 1 pound.','Example: recipe says 2 lb flour. 2 x 454 g = 908 g.']]
       ]}
     ] },
     'Galley Steward': { label: 'Part 3 · Galley Steward', badge: 'Galley Steward', items: [
@@ -1887,7 +1906,13 @@ const Auth = (() => {
     { term: 'Three-Bucket System', ans: 'Red = WASH (warm water + soap), Grey = RINSE (warm water), White = SANITIZE (warm water + chlorine).', badge: '' },
     { term: 'PPE', ans: 'Personal Protective Equipment: goggles (eyes), gloves (hands), safety shoes (feet).', badge: '' },
     { term: 'Chlorine & Final Rinse', ans: 'Chlorine: 100–110 ppm. Dishwasher final rinse: 180 °F.', badge: 'check' },
-    { term: 'Handwashing', ans: 'Wet hands, add soap, scrub at least 20 seconds, rinse, dry with a paper towel.', badge: 'additional' }
+    { term: 'Handwashing', ans: 'Wet hands, add soap, scrub at least 20 seconds, rinse, dry with a paper towel.', badge: 'additional' },
+    { term: 'MSDS', ans: 'Material Safety Data Sheet - the document for every chemical: hazards, first aid, spill control, and required PPE. Read it before using any chemical.', badge: '' },
+    { term: 'Use by vs Best before', ans: 'Use by = safety limit, do not use after. Best before = quality only, often still safe but check first.', badge: '' },
+    { term: 'Fire Classes', ans: 'A = solid (wood, paper). B = liquid (oil, paint). C = electrical. D = metal. K/F = cooking oil. Water only for Class A.', badge: 'check' },
+    { term: '1 lb in grams', ans: '1 lb = 454 g. 1 oz = 28 g. 1 kg = 1000 g.', badge: '' },
+    { term: 'Freezer in Fahrenheit', ans: '-18 C = about 0 F. Convert with F = (C x 9 / 5) + 32.', badge: 'check' },
+    { term: 'Reject tag', ans: 'Label the rejected item and move it to the quarantine area. Record and report - never argue with the supplier.', badge: '' }
   ];
   let fcIdx = 0;
   const fcBtn = $('#flashcard');
@@ -1941,7 +1966,15 @@ const Auth = (() => {
     { topic: '1.9 Three-Bucket System', q: 'Which bucket is used to SANITIZE in the three-bucket system?', opts: ['Red bucket', 'Grey bucket', 'White bucket', 'Blue bucket'], ans: 2, exp: 'White bucket uses warm water and chlorine to sanitize. Red is wash, Grey is rinse.' },
     { topic: '1.8 PPE', q: 'Which PPE protects your eyes from chemicals and splashes?', opts: ['Safety shoes', 'Goggles', 'Gloves', 'Apron'], ans: 1, exp: 'Goggles protect eyes; gloves protect hands; safety shoes protect feet.' },
     { topic: '3.5 Temperatures & Chlorine', q: 'What is the chlorine level in the potwash sink?', opts: ['50–60 ppm', '100–110 ppm', '200–250 ppm', '10–20 ppm'], ans: 1, exp: 'Chlorine level is 100–110 ppm. Always check company standard on board.' },
-    { topic: '3.9 Cutting Boards', q: 'Which cutting board color is used for fish and seafood?', opts: ['Red', 'Green', 'Blue', 'Yellow'], ans: 2, exp: 'Blue is for fish and seafood. Red is raw meat; Green is vegetables and fruit.' }
+    { topic: '3.9 Cutting Boards', q: 'Which cutting board color is used for fish and seafood?', opts: ['Red', 'Green', 'Blue', 'Yellow'], ans: 2, exp: 'Blue is for fish and seafood. Red is raw meat; Green is vegetables and fruit.' },
+    { topic: '2.21 MSDS', q: 'Where can you find the MSDS for a chemical?', opts: ['In the chemical room or from your supervisor', 'Inside the food freezer', 'On the guest deck', 'In the cabin bathroom'], ans: 0, exp: 'MSDS sheets are kept in the chemical room or from your supervisor. Read them before using any chemical.' },
+    { topic: '2.22 Reject Checklist', q: 'Which delivery should you REJECT?', opts: ['A can that is clean and sealed', 'A can that is swollen and badly dented', 'A box with a clear label', 'A cold delivery at 4 C'], ans: 1, exp: 'Swollen, rusty, or badly dented cans can mean a botulism risk. Always reject, record, and report.' },
+    { topic: '2.23 Fire Safety', q: 'Which extinguisher is safe for an ELECTRICAL fire (Class C)?', opts: ['Water jet', 'CO2 or dry powder', 'Fire blanket only', 'Foam with water'], ans: 1, exp: 'CO2 and dry powder are safe for electrical fires. Water conducts electricity and must never be used.' },
+    { topic: '2.23 Fire Safety', q: 'A cooking oil fire in the galley is which class?', opts: ['Class A', 'Class B', 'Class K/F', 'Class D'], ans: 2, exp: 'Cooking oil and fat fires are Class K/F. Never use water - it causes a violent flare-up.' },
+    { topic: '2.24 Expiry Dates', q: 'What does USE BY mean?', opts: ['Best quality until this date', 'A safety limit - do not use after this date', 'Only for shop display', 'Same as Best Before'], ans: 1, exp: 'Use by is a safety limit. Best before is only about quality.' },
+    { topic: '2.25 Unit of Measure', q: 'How many grams is 1 pound (lb)?', opts: ['100 g', '28 g', '454 g', '1000 g'], ans: 2, exp: '1 lb = 454 g. 1 oz = 28 g. 1 kg = 1000 g.' },
+    { topic: '2.25 Unit of Measure', q: 'Convert -18 C to Fahrenheit.', opts: ['About 0 F', 'About 10 F', 'About 32 F', 'About 45 F'], ans: 0, exp: 'F = (C x 9 / 5) + 32 = (-18 x 9 / 5) + 32 = about 0 F. That is the freezer standard.' },
+    { topic: '2.26 Recipe Measures', q: 'How many tablespoons are in 1/4 cup?', opts: ['2', '4', '8', '16'], ans: 1, exp: '4 tablespoons = 1/4 cup. Also: 3 teaspoons = 1 tablespoon, 16 oz = 1 pound.' }
   ];
   const letters = ['A', 'B', 'C', 'D'];
   let qIdx = 0, qSel = -1, qChecked = false;

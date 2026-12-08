@@ -346,6 +346,44 @@ A: I do not release the goods until an authorized person signs.
 Q: A box weighs 35 kg.
 A: I ask a partner or use a hand pallet truck.
 
+2.21 MSDS [EXTRA]
+Meaning: Material Safety Data Sheet - the document for every chemical on board.
+Sections: product identity; hazard; ingredients; first aid; fire; spill and leak; handling and storage; PPE.
+Where to find it: in the chemical room or from your supervisor.
+Rule: never use a chemical before reading the label and the MSDS.
+
+2.22 REJECT CHECKLIST [EXTRA]
+Reject any delivery with: swollen, rusty, or badly dented cans; torn or leaking packages; wet boxes; expired items; thawed or refrozen food; pests; missing labels.
+Do not argue with the supplier. Just record and report.
+Reject tag: label the item and move it to the quarantine area.
+
+2.23 FIRE SAFETY FOR STORES [EXTRA]
+Classes: A = solid (wood, cardboard); B = liquid (oil, paint, spirit); C = electrical; D = metal; K/F = cooking oil.
+Water: only for Class A. Never water on oil or electrical fires.
+CO2 and dry powder: safe for electrical and liquid fires.
+In stores: keep cardboard flat and away from lights; keep aisles clear; know the nearest extinguisher and alarm point.
+
+2.24 EXPIRY DATES [EXTRA]
+Use by: for safety. Do not use after this date.
+Best before: for quality. Often still safe after, but check first.
+Display until: for the shop, not for safety.
+Rule: FEFO in stores. Record expired items and report them.
+
+2.25 UNIT OF MEASURE AND CONVERSION [EXTRA]
+Weight: 1 kg = 1000 g; 1 lb = 454 g; 1 oz = 28 g.
+Volume: 1 liter = 1000 ml; 1 US gallon = 3.78 L; 1 UK gallon = 4.55 L.
+Length: 1 inch = 2.54 cm; 1 foot = 30.5 cm.
+Temperature: F = (C x 9 / 5) + 32. C = (F - 32) x 5 / 9.
+Example: 0 C = 32 F; 100 C = 212 F; -18 C = 0 F.
+
+2.26 WEIGHT AND MEASURES IN RECIPES [EXTRA]
+1 pinch = less than 1/8 teaspoon.
+3 teaspoons = 1 tablespoon.
+4 tablespoons = 1/4 cup.
+2 cups = 1 pint; 4 cups = 1 quart.
+16 oz = 1 pound.
+Example: recipe says 2 lb flour. 2 x 454 g = 908 g.
+
 
 ================================================================
 PART 3: GALLEY STEWARD (ELECTIVE)
