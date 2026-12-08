@@ -597,9 +597,9 @@ button{-webkit-tap-highlight-color:transparent}
     <section class="section" aria-labelledby="t-latihan">
       <div class="section-head"><h2 id="t-latihan">Quick practice</h2></div>
       <div class="grid-2 tiles">
-        <button class="card tile" data-go="materi"><span class="icon-tile is-primary"><svg class="icon"><use href="#i-book"/></svg></span><span><strong>Study</strong><br><span class="t-small t-muted js-total-topics">69 topics</span></span></button>
-        <button class="card tile" data-go="flashcard"><span class="icon-tile"><svg class="icon"><use href="#i-cards"/></svg></span><span><strong>Flashcards</strong><br><span class="t-small t-muted js-fc-tile">5 cards · 0 known</span></span></button>
-        <button class="card tile" data-go="kuis"><span class="icon-tile is-success"><svg class="icon"><use href="#i-target"/></svg></span><span><strong>Quiz</strong><br><span class="t-small t-muted js-quiz-tile">11 questions</span></span></button>
+        <button class="card tile" data-go="materi"><span class="icon-tile is-primary"><svg class="icon"><use href="#i-book"/></svg></span><span><strong>Study</strong><br><span class="t-small t-muted js-total-topics">73 topics</span></span></button>
+        <button class="card tile" data-go="flashcard"><span class="icon-tile"><svg class="icon"><use href="#i-cards"/></svg></span><span><strong>Flashcards</strong><br><span class="t-small t-muted js-fc-tile">18 cards · 0 known</span></span></button>
+        <button class="card tile" data-go="kuis"><span class="icon-tile is-success"><svg class="icon"><use href="#i-target"/></svg></span><span><strong>Quiz</strong><br><span class="t-small t-muted js-quiz-tile">22 questions</span></span></button>
         <button class="card tile" data-go="interview"><span class="icon-tile is-warning"><svg class="icon"><use href="#i-mic"/></svg></span><span><strong>Interview</strong><br><span class="t-small t-muted js-iv-tile">2-min simulation</span></span></button>
       </div>
     </section>
@@ -685,7 +685,7 @@ button{-webkit-tap-highlight-color:transparent}
   <div class="section" role="tabpanel" data-panel="role" hidden>
     <div class="role-pills" role="group" aria-label="Select role section">
       <button class="role-pill" type="button" data-pick-role="Galley Steward" aria-pressed="true">Galley Steward <span class="t-small t-muted">(11)</span></button>
-      <button class="role-pill" type="button" data-pick-role="Storekeeper" aria-pressed="false">Storekeeper <span class="t-small t-muted">(20)</span></button>
+      <button class="role-pill" type="button" data-pick-role="Storekeeper" aria-pressed="false">Storekeeper <span class="t-small t-muted">(30)</span></button>
       <button class="role-pill" type="button" data-pick-role="Laundry" aria-pressed="false">Laundry <span class="t-small t-muted">(14)</span></button>
     </div>
     <div data-role-panel="Galley Steward">
@@ -748,9 +748,9 @@ button{-webkit-tap-highlight-color:transparent}
   </div>
 
   <div class="quiz-head" style="max-width:560px;margin-left:auto;margin-right:auto">
-    <span class="t-small t-muted" style="white-space:nowrap">Card <strong class="js-fc-pos" style="color:var(--text)">1</strong> of <span class="js-fc-total">5</span></span>
+    <span class="t-small t-muted" style="white-space:nowrap">Card <strong class="js-fc-pos" style="color:var(--text)">1</strong> of <span class="js-fc-total">18</span></span>
     <div class="progress"><span class="js-fc-bar" style="width:20%"></span></div>
-    <span class="badge badge-primary">General</span>
+    <span class="badge badge-primary js-fc-role">Storekeeper</span>
   </div>
 
   <div class="fc-wrap">
@@ -840,7 +840,7 @@ button{-webkit-tap-highlight-color:transparent}
         <option value="Laundry">Laundry</option>
       </select>
     </div>
-    <p class="t-small t-muted" id="iv-count" style="margin:0">Showing 11 of 11 questions</p>
+    <p class="t-small t-muted" id="iv-count" style="margin:0">Showing 16 of 16 questions</p>
   </div>
 
   <div class="iv-cols">
@@ -1218,7 +1218,7 @@ const Auth = (() => {
     if (btn) go(btn.dataset.go);
   });
 
-  /* --- 2. Complete Study Material Data (from materi.txt: 69 topics) --- */
+  /* --- 2. Complete Study Material Data (from materi.txt: 73 topics) --- */
   const MATERI_PARTS = {
     'general': { label: 'Part 1 · General', badge: 'General', items: [
       { num:'1.1', title:'Cross Contamination', body:[
@@ -1413,6 +1413,39 @@ const Auth = (() => {
       ]},
       { num:'2.26', title:'Weight and Measures in Recipes', extra:true, body:[
         ['ul',['1 pinch = less than 1/8 teaspoon.','3 teaspoons = 1 tablespoon.','4 tablespoons = 1/4 cup.','2 cups = 1 pint; 4 cups = 1 quart.','16 oz = 1 pound.','Example: recipe says 2 lb flour. 2 x 454 g = 908 g.']]
+      ]},
+      { num:'2.27', title:'USPH and VSP Compliance in Stores', extra:true, body:[
+        ['ul',[
+          'Clearance: keep all food, pallets, and boxes at least 15 cm (6 inches) off the deck and away from walls for airflow, cleaning, and pest inspection.',
+          'Pallets and coving: use clean plastic or metal racks/pallets inside food rooms (avoid untreated wood); keep curved floor-to-wall joints (coving) clean.',
+          'Temperatures (C and F): Freezer -23 to -18 C (-10 to 0 F); Chiller 0 to 4 C (32 to 40 F, USPH max 5 C / 41 F); Dry store 10 to 15 C (up to 21 C / 50-70 F) at 50-60% humidity.',
+          'Thermometers and logs: verify air and product thermometers and log cold-room temperatures at least twice daily; calibrate probes at 0 C (32 F) in crushed ice and water.',
+          'Thaw room SOP: thaw in a dedicated thaw chiller (4 C / 40 F or lower) on drip trays, tagged with start date and use-by date; never refreeze thawed food; keep outer shipping cartons out of clean galleys.'
+        ]]
+      ]},
+      { num:'2.28', title:'Cruise Provisioning Systems and Discrepancy Control', extra:true, body:[
+        ['ul',[
+          'Marine ERP software: cruise lines manage stock and requisitions in MXP (MarineXchange), CrunchTime, Oracle Fidelio Materials Control (FMC), or SAP.',
+          'Turnaround loading order: inspect temperature and quality dockside before loading, then put away Frozen first, Chilled/Dairy/Meat second, Fresh Produce third, and Dry/Hotel stores last.',
+          'Short delivery and credit memo: record missing, damaged, or rejected items on the Delivery Note and Discrepancy Report before signing so Finance claims a Credit Memo.',
+          'Spoilage and breakage log: never discard damaged or expired goods without recording item, quantity, batch, and reason, signed by the Provision Master.',
+          'Spot checks: perform daily blind spot checks on high-value items (lobster, tenderloin, champagne, saffron) ahead of month-end physical inventory.'
+        ]]
+      ]},
+      { num:'2.29', title:'Bonded Stores and Customs Rules', extra:true, body:[
+        ['ul',[
+          'Bonded goods: high-duty liquor, wine, beer, cigarettes/tobacco, and duty-free retail items kept in a high-security locked bond room.',
+          'Customs sealing: port Customs officers verify bond manifests and place official seals on bonded lockers in territorial waters; breaking a customs seal without permission is a serious legal offense.',
+          'Issuing and breakage: issue only at scheduled hours against a signed Bond Requisition; if a bottle breaks, keep the sealed neck/cap as physical proof for audit and the Provision Master.'
+        ]]
+      ]},
+      { num:'2.30', title:'Allergens, Chemical Lockers, Sea-Fastening and MARPOL', extra:true, body:[
+        ['ul',[
+          'Allergen segregation: keep major allergens (peanuts, tree nuts, shellfish, gluten flour, soy, milk, sesame) in sealed, labeled bins on dedicated shelves - never store open allergen powders above allergen-free stock.',
+          'Chemical locker: store chemicals in a ventilated, locked chemical room away from food; separate acids from alkalis/chlorine; store liquids on bottom shelves with spill trays and powders above; keep MSDS, PPE, spill kit, and eyewash accessible.',
+          'Rough seas (sea-fastening): secure pallets, trolleys, high racks, and cylinders with straps, bars, and shelf lips before sailing; place heavy boxes on low shelves and lock parked pallet jacks.',
+          'MARPOL Annex V: flatten cardboard and segregate plastic wrap/strapping, food spoilage, glass, metal cans, and hazardous waste into designated color bins - never throw anything overboard.'
+        ]]
       ]}
     ] },
     'Galley Steward': { label: 'Part 3 · Galley Steward', badge: 'Galley Steward', items: [
@@ -1902,17 +1935,24 @@ const Auth = (() => {
 
   /* --- 4. Flashcards --- */
   const cards = [
-    { term: 'FIFO', ans: 'First In, First Out. The item that came first goes out first.', badge: 'check' },
-    { term: 'Three-Bucket System', ans: 'Red = WASH (warm water + soap), Grey = RINSE (warm water), White = SANITIZE (warm water + chlorine).', badge: '' },
-    { term: 'PPE', ans: 'Personal Protective Equipment: goggles (eyes), gloves (hands), safety shoes (feet).', badge: '' },
-    { term: 'Chlorine & Final Rinse', ans: 'Chlorine: 100–110 ppm. Dishwasher final rinse: 180 °F.', badge: 'check' },
-    { term: 'Handwashing', ans: 'Wet hands, add soap, scrub at least 20 seconds, rinse, dry with a paper towel.', badge: 'additional' },
-    { term: 'MSDS', ans: 'Material Safety Data Sheet - the document for every chemical: hazards, first aid, spill control, and required PPE. Read it before using any chemical.', badge: '' },
-    { term: 'Use by vs Best before', ans: 'Use by = safety limit, do not use after. Best before = quality only, often still safe but check first.', badge: '' },
-    { term: 'Fire Classes', ans: 'A = solid (wood, paper). B = liquid (oil, paint). C = electrical. D = metal. K/F = cooking oil. Water only for Class A.', badge: 'check' },
-    { term: '1 lb in grams', ans: '1 lb = 454 g. 1 oz = 28 g. 1 kg = 1000 g.', badge: '' },
-    { term: 'Freezer in Fahrenheit', ans: '-18 C = about 0 F. Convert with F = (C x 9 / 5) + 32.', badge: 'check' },
-    { term: 'Reject tag', ans: 'Label the rejected item and move it to the quarantine area. Record and report - never argue with the supplier.', badge: '' }
+    { role: 'Storekeeper', term: 'FIFO', ans: 'First In, First Out. The item that came first goes out first.', badge: 'check' },
+    { role: 'General', term: 'Three-Bucket System', ans: 'Red = WASH (warm water + soap), Grey = RINSE (warm water), White = SANITIZE (warm water + chlorine).', badge: '' },
+    { role: 'General', term: 'PPE', ans: 'Personal Protective Equipment: goggles (eyes), gloves (hands), safety shoes (feet).', badge: '' },
+    { role: 'Galley Steward', term: 'Chlorine & Final Rinse', ans: 'Chlorine: 100–110 ppm. Dishwasher final rinse: 180 °F.', badge: 'check' },
+    { role: 'General', term: 'Handwashing', ans: 'Wet hands, add soap, scrub at least 20 seconds, rinse, dry with a paper towel.', badge: 'additional' },
+    { role: 'Storekeeper', term: 'MSDS', ans: 'Material Safety Data Sheet - the document for every chemical: hazards, first aid, spill control, and required PPE. Read it before using any chemical.', badge: '' },
+    { role: 'Storekeeper', term: 'Use by vs Best before', ans: 'Use by = safety limit, do not use after. Best before = quality only, often still safe but check first.', badge: '' },
+    { role: 'Storekeeper', term: 'Fire Classes', ans: 'A = solid (wood, paper). B = liquid (oil, paint). C = electrical. D = metal. K/F = cooking oil. Water only for Class A.', badge: 'check' },
+    { role: 'Storekeeper', term: '1 lb in grams', ans: '1 lb = 454 g. 1 oz = 28 g. 1 kg = 1000 g.', badge: '' },
+    { role: 'Storekeeper', term: 'Freezer in Fahrenheit', ans: '-18 C = about 0 F. Convert with F = (C x 9 / 5) + 32.', badge: 'check' },
+    { role: 'Storekeeper', term: 'Reject tag', ans: 'Label the rejected item and move it to the quarantine area. Record and report - never argue with the supplier.', badge: '' },
+    { role: 'Storekeeper', term: 'Storeroom Temperatures', ans: 'Freezer: -23 to -18 C (-10 to 0 F). Chiller: 0 to 4 C (32 to 40 F, USPH max 5 C / 41 F). Dry store: 10 to 15 C (up to 21 C / 70 F), dry and ventilated.', badge: 'check' },
+    { role: 'Storekeeper', term: 'USPH 6-Inch Rule', ans: 'Keep all food, pallets, and boxes at least 15 cm (6 inches) off the deck and away from walls for airflow, cleaning, and pest inspection.', badge: 'additional' },
+    { role: 'Storekeeper', term: 'FEFO vs FIFO', ans: 'FEFO = First Expired, First Out (earliest expiry used first). FIFO = First In, First Out (oldest delivery used first). Always check expiry dates.', badge: 'check' },
+    { role: 'Storekeeper', term: 'Safe Lifting Technique', ans: 'Max ~27 kg alone. Stand close, feet apart, bend knees, keep back straight, hold load close, lift with legs, pivot with feet (never twist).', badge: 'check' },
+    { role: 'Storekeeper', term: 'Bonded Stores', ans: 'High-duty alcohol, tobacco, and duty-free goods locked and sealed by Customs in port. Never break a customs seal; keep broken bottle necks for audit.', badge: 'additional' },
+    { role: 'Storekeeper', term: 'Thermometer Calibration', ans: 'Ice-point method: place probe in crushed ice and water; it must read 0 C (32 F). Log cold-room temperatures at least twice daily.', badge: 'additional' },
+    { role: 'Storekeeper', term: 'MARPOL Annex V', ans: 'Ship garbage regulation: segregate cardboard, plastic, food waste, glass, cans, and hazardous waste into color bins. Never throw anything overboard.', badge: 'additional' }
   ];
   let fcIdx = 0;
   const fcBtn = $('#flashcard');
@@ -1926,6 +1966,8 @@ const Auth = (() => {
     $('.js-fc-pos').textContent = String(fcIdx + 1);
     $('.js-fc-total').textContent = String(cards.length);
     $('.js-fc-bar').style.width = `${((fcIdx + 1) / cards.length) * 100}%`;
+    const roleEl = $('.js-fc-role');
+    if (roleEl) roleEl.textContent = c.role || 'General';
     const known = prog.fcKnown.includes(c.term);
     const badgeEl = $('.js-fc-badge');
     badgeEl.innerHTML = c.badge === 'check'
@@ -1938,8 +1980,7 @@ const Auth = (() => {
       knownEl.hidden = !known;
       knownEl.innerHTML = known ? '<span class="badge badge-success"><svg class="icon"><use href="#i-check"/></svg>Known</span>' : '';
     }
-    const tile = $('.js-fc-tile');
-    if (tile) tile.textContent = `${cards.length} cards · ${prog.fcKnown.length} known`;
+    $$('.js-fc-tile').forEach(el => { el.textContent = `${cards.length} cards · ${prog.fcKnown.length} known`; });
   }
   fcBtn.addEventListener('click', () => {
     const flipped = fcBtn.classList.toggle('is-flipped');
@@ -1965,8 +2006,14 @@ const Auth = (() => {
   const quiz = [
     { topic: '1.9 Three-Bucket System', q: 'Which bucket is used to SANITIZE in the three-bucket system?', opts: ['Red bucket', 'Grey bucket', 'White bucket', 'Blue bucket'], ans: 2, exp: 'White bucket uses warm water and chlorine to sanitize. Red is wash, Grey is rinse.' },
     { topic: '1.8 PPE', q: 'Which PPE protects your eyes from chemicals and splashes?', opts: ['Safety shoes', 'Goggles', 'Gloves', 'Apron'], ans: 1, exp: 'Goggles protect eyes; gloves protect hands; safety shoes protect feet.' },
+    { topic: '1.13 Food Temperature Safety', q: 'What is the temperature DANGER ZONE where bacteria grow rapidly?', opts: ['0 to 4 C (32–40 F)', '5 to 57 C (41–135 F)', '-23 to -18 C (-10–0 F)', '74 to 100 C (165–212 F)'], ans: 1, exp: 'The USPH temperature danger zone is 41–135 °F (5–57 °C). Keep cold food at 41 °F (5 °C) or lower and hot food at 135 °F (57 °C) or higher.' },
+    { topic: '1.15 Ship Safety', q: 'What is the ship’s General Emergency Alarm signal?', opts: ['3 long blasts', 'Continuous ringing for 10 seconds', '7 short blasts followed by 1 long blast', '2 short blasts and 2 long blasts'], ans: 2, exp: '7 short blasts and 1 long blast signals the General Emergency Alarm — proceed calmly to your assigned muster station.' },
     { topic: '3.5 Temperatures & Chlorine', q: 'What is the chlorine level in the potwash sink?', opts: ['50–60 ppm', '100–110 ppm', '200–250 ppm', '10–20 ppm'], ans: 1, exp: 'Chlorine level is 100–110 ppm. Always check company standard on board.' },
     { topic: '3.9 Cutting Boards', q: 'Which cutting board color is used for fish and seafood?', opts: ['Red', 'Green', 'Blue', 'Yellow'], ans: 2, exp: 'Blue is for fish and seafood. Red is raw meat; Green is vegetables and fruit.' },
+    { topic: '2.5 Storeroom Temperatures', q: 'What are the standard temperatures for Freezer, Dairy Chiller, and Dry Room?', opts: ['Freezer -5 C, Dairy 10 C, Dry 25 C', 'Freezer -23 to -18 C, Dairy 2 to 4 C, Dry 10 to 15 C', 'Freezer 0 C, Dairy 8 C, Dry 30 C', 'Freezer -10 C, Dairy -2 C, Dry 5 C'], ans: 1, exp: 'Freezer runs at -23 to -18 °C (-10 to 0 °F), Dairy chiller at 2 to 4 °C (all high-risk cold food ≤ 5 °C / 41 °F), and Dry store at 10 to 15 °C (up to 21 °C).' },
+    { topic: '2.6 Receiving Goods', q: 'You receive a pallet of flour infested with insects during loading. What is your FIRST action?', opts: ['Accept it and wash the bags', 'Store it in the dry room and tell the chef later', 'Isolate it in the quarantine area, reject the lot, tag it, and report to the Provision Master', 'Throw it overboard immediately'], ans: 2, exp: 'Immediately isolate insect-infested goods away from clean stock, reject and tag the lot, record on the Discrepancy Report, and notify the Provision Master.' },
+    { topic: '2.9 Stock Rotation', q: 'Milk A arrived Monday (expires 20 May). Milk B arrived Tuesday (expires 15 May). Under FEFO, which do you issue first?', opts: ['Milk A', 'Milk B', 'Either one', 'Mix both together'], ans: 1, exp: 'FEFO (First Expired, First Out) issues Milk B first because 15 May expires earlier than 20 May.' },
+    { topic: '2.16 Safe Lifting', q: 'Which technique is CORRECT when lifting and packing heavy boxes in a ship storeroom?', opts: ['Bend your waist with straight legs and twist onto the shelf', 'Bend knees, keep back straight, hold box close, lift with legs, and store heavy boxes on bottom shelves', 'Carry 45 kg alone to save time on loading day', 'Stack the heaviest boxes on the top shelf'], ans: 1, exp: 'Bend your knees, keep your back straight, lift with your leg muscles, pivot with your feet (never twist), use a pallet truck/partner over 27 kg, and place heavy items on low shelves.' },
     { topic: '2.21 MSDS', q: 'Where can you find the MSDS for a chemical?', opts: ['In the chemical room or from your supervisor', 'Inside the food freezer', 'On the guest deck', 'In the cabin bathroom'], ans: 0, exp: 'MSDS sheets are kept in the chemical room or from your supervisor. Read them before using any chemical.' },
     { topic: '2.22 Reject Checklist', q: 'Which delivery should you REJECT?', opts: ['A can that is clean and sealed', 'A can that is swollen and badly dented', 'A box with a clear label', 'A cold delivery at 4 C'], ans: 1, exp: 'Swollen, rusty, or badly dented cans can mean a botulism risk. Always reject, record, and report.' },
     { topic: '2.23 Fire Safety', q: 'Which extinguisher is safe for an ELECTRICAL fire (Class C)?', opts: ['Water jet', 'CO2 or dry powder', 'Fire blanket only', 'Foam with water'], ans: 1, exp: 'CO2 and dry powder are safe for electrical fires. Water conducts electricity and must never be used.' },
@@ -1974,7 +2021,11 @@ const Auth = (() => {
     { topic: '2.24 Expiry Dates', q: 'What does USE BY mean?', opts: ['Best quality until this date', 'A safety limit - do not use after this date', 'Only for shop display', 'Same as Best Before'], ans: 1, exp: 'Use by is a safety limit. Best before is only about quality.' },
     { topic: '2.25 Unit of Measure', q: 'How many grams is 1 pound (lb)?', opts: ['100 g', '28 g', '454 g', '1000 g'], ans: 2, exp: '1 lb = 454 g. 1 oz = 28 g. 1 kg = 1000 g.' },
     { topic: '2.25 Unit of Measure', q: 'Convert -18 C to Fahrenheit.', opts: ['About 0 F', 'About 10 F', 'About 32 F', 'About 45 F'], ans: 0, exp: 'F = (C x 9 / 5) + 32 = (-18 x 9 / 5) + 32 = about 0 F. That is the freezer standard.' },
-    { topic: '2.26 Recipe Measures', q: 'How many tablespoons are in 1/4 cup?', opts: ['2', '4', '8', '16'], ans: 1, exp: '4 tablespoons = 1/4 cup. Also: 3 teaspoons = 1 tablespoon, 16 oz = 1 pound.' }
+    { topic: '2.26 Recipe Measures', q: 'How many tablespoons are in 1/4 cup?', opts: ['2', '4', '8', '16'], ans: 1, exp: '4 tablespoons = 1/4 cup. Also: 3 teaspoons = 1 tablespoon, 16 oz = 1 pound.' },
+    { topic: '2.27 USPH & VSP Compliance', q: 'Under USPH / VSP rules, what is the minimum clearance off the deck for stored food?', opts: ['2 cm (1 inch)', '5 cm (2 inches)', '15 cm (6 inches)', '50 cm (20 inches)'], ans: 2, exp: 'All food, boxes, and pallets must be kept at least 15 cm (6 inches) off the deck and away from walls for airflow, cleaning, and pest inspection.' },
+    { topic: '2.28 Provisioning & Discrepancies', q: 'During turnaround loading, in what order should deliveries be put away into storerooms?', opts: ['Dry goods first, then produce, then frozen', 'Frozen first, then chilled/dairy/meat, then produce, then dry goods', 'Chemicals first, then dry goods, then frozen', 'Any order is fine'], ans: 1, exp: 'Protect the cold chain: put away Frozen items first, Chilled/Dairy/Meat second, Fresh Produce third, and Dry/Hotel stores last.' },
+    { topic: '2.29 Bonded Stores', q: 'What must you do if a bottle of liquor accidentally breaks inside the Bonded Store?', opts: ['Sweep it into the bin and say nothing', 'Drink or discard it without paperwork', 'Keep the sealed bottle neck/cap, record it in the breakage log, and report to the Provision Master', 'Break the port customs seal to replace it'], ans: 2, exp: 'Bonded stores are strictly audited by Customs and Finance. Always save the sealed bottle neck/cap as physical proof and log the breakage.' },
+    { topic: '2.30 Allergens & Chemical Storage', q: 'How should liquid chemicals and dry powder chemicals be arranged inside the chemical locker?', opts: ['Liquids on top shelves above dry powders', 'Mixed together with dry food', 'Liquids on bottom shelves with spill trays, dry powders above, and acids separated from alkalis', 'Stored on the floor blocking the eyewash'], ans: 2, exp: 'Store liquids on low shelves with secondary spill containment so leaks cannot drip onto dry chemicals, and always separate acids from chlorine/alkalis.' }
   ];
   const letters = ['A', 'B', 'C', 'D'];
   let qIdx = 0, qSel = -1, qChecked = false;
@@ -2127,9 +2178,14 @@ const Auth = (() => {
     { role:'General', cat:'Introduction · Basic', q:'Tell me about yourself and why you want to work on a cruise ship.', steps:['State your name and relevant experience.','Mention teamwork and discipline.','Share your motivation for cruise hospitality.'], phrases:['“I have experience working in a fast-paced kitchen.”','“I enjoy working with an international team.”'] },
     { role:'General', cat:'Teamwork · Collaboration', q:'Your teammate is falling behind during rush hour. What do you do?', steps:['Finish your urgent safety task first.','Offer help calmly without blaming.','Inform supervisor if extra support is needed.'], phrases:['“Let me help you clear this station.”','“We work together to keep service on time.”'] },
     { role:'General', cat:'Safety · Emergency', q:'You hear the fire alarm while working. What do you do?', steps:['Stay calm and follow the muster station procedure.','Never run — walk quickly, keep exits clear.','Assist guests and report to your assembly station.'], phrases:['“Safety comes first on board.”','“I know my muster station and my duties.”'] },
-    // --- Storekeeper (markas: ship knowledge, storeroom, STCW) ---
+    // --- Storekeeper (markas: ship knowledge, storeroom, STCW, receiving, lifting, temperatures, USPH) ---
     { role:'Storekeeper', cat:'Ship · Knowledge', q:'Can you tell me what you know about this ship?', steps:['Mention the cruise line, ship class and key guest numbers (guests + crew).','Name main guest areas: cabins, restaurants, bars, pool deck, theater.','Highlight ship services you support: provision storerooms, galley stores, housekeeping linen room.','Close with why this floating city needs strong logistics and teamwork.'], phrases:['“This ship carries more than two thousand guests plus about one thousand crew — like a floating city.”','“I support the ship through the provision and storeroom operation.”'] },
-    { role:'Storekeeper', cat:'Provision · Storeroom', q:'As a Storekeeper, how do you receive goods and manage the storeroom?', steps:['Check quantity, temperature and quality against the invoice before signing.','Follow stock rotation FIFO / FEFO (first in, first out / first expire, first out).','Keep dry store 10–15 °C, chiller 0–5 °C, freezer −23/−18 °C.','Record every issue in/out so the inventory stays accurate.'], phrases:['“I check everything before I sign — quantity, temperature and quality.”','“I follow FIFO: first in, first out, to keep stock fresh.”'] },
+    { role:'Storekeeper', cat:'Provision · Storeroom', q:'As a Storekeeper, how do you receive goods and manage the storeroom?', steps:['Check quantity, temperature and quality against the Purchase Order and invoice before signing.','Follow stock rotation FIFO / FEFO (first in, first out / first expired, first out).','Keep dry store 10–15 °C, chiller 0–4 °C (max 5 °C), freezer −23 to −18 °C.','Record every issue in/out so the inventory system stays accurate.'], phrases:['“I check everything before I sign — quantity, temperature and quality.”','“I follow FIFO and FEFO to keep all stock fresh and safe.”'] },
+    { role:'Storekeeper', cat:'Receiving · Pest Control', q:'What action do you take when you receive food products that are infested with insects?', steps:['Isolate the infested items immediately in the quarantine/reject area away from clean provisions.','Reject the lot — do not sign as accepted — and attach a clear "REJECTED / DO NOT USE" tag.','Notify the Provision Master or supervisor right away and record details and photos on the Discrepancy Report.','Inspect nearby pallets and the loading zone, then clean and sanitize the receiving area.'], phrases:['“I immediately isolate the infested product in the quarantine area so pests cannot spread.”','“I reject the delivery, tag it clearly, record it on the discrepancy report, and inform the Provision Master.”'] },
+    { role:'Storekeeper', cat:'Ergonomics · Manual Handling', q:'What lifting techniques do you use when loading and packing heavy items in the storeroom?', steps:['Check the weight and clear the path first — if over 27 kg (or company limit), use a hand pallet truck, trolley, or two-person team lift.','Wear PPE (safety shoes and grip gloves) and stand close to the load with feet shoulder-width apart.','Bend your knees and hips, keep your back straight and core tight, hold the box close to your body, and lift smoothly with your legs.','Never twist your spine — pivot with your feet — and pack heavy items on bottom shelves, secured for rough seas.'], phrases:['“I always bend my knees, keep my back straight, and lift with my leg muscles — never my back.”','“For loads over the single-person limit, I use a pallet jack or a two-person lift, and I pack heavy boxes on lower shelves.”'] },
+    { role:'Storekeeper', cat:'Temperatures · USPH', q:'What are the standard temperatures for the Freezer, Chiller, and Dry Storeroom on a cruise ship?', steps:['State Freezer temperature: −18 °C to −23 °C (0 °F to −10 °F), keeping meat, seafood, and ice cream frozen solid.','State Chiller temperature: 0 °C to 4 °C (32 °F to 40 °F), and never above the USPH critical limit of 5 °C (41 °F) — dairy 2–4 °C, produce 3–6 °C.','State Dry Storeroom temperature: 10 °C to 15 °C (up to 21 °C / 50–70 °F), cool, dry (50–60% humidity), and stored at least 15 cm (6 inches) off the deck.','Mention checking and logging cold-room temperatures at least twice daily and reporting any out-of-range reading immediately.'], phrases:['“Our freezer is kept at minus 18 to minus 23 Celsius, our chiller at 0 to 4 Celsius — always under 5 Celsius for USPH — and our dry storeroom at 10 to 15 Celsius.”','“I check and log temperatures twice daily and keep cold-room doors closed.”'] },
+    { role:'Storekeeper', cat:'Inventory · Stocktaking', q:'During month-end stocktaking, your physical count does not match the computer system. What do you do?', steps:['Recount the shelf carefully and check secondary locations, thaw rooms, or overflow racks.','Review recent receiving reports, store requisitions, bin cards, and spoilage/breakage logs for unposted entries.','Never change numbers to hide a shortage — record the exact variance and report it to the Provision Master.'], phrases:['“I recount carefully, check pending requisitions and spoilage logs, and report the exact variance to the Provision Master.”'] },
+    { role:'Storekeeper', cat:'USPH · Sanitation', q:'How do you keep your provision storerooms ready for a surprise USPH / VSP inspection?', steps:['Keep all food and boxes at least 15 cm (6 inches) off the deck and away from bulkheads on clean plastic or metal racks.','Ensure every item is labeled with product name, received date, and expiry date, and rotated strictly by FIFO/FEFO.','Verify calibrated thermometers and up-to-date temperature logs in every cold room, and keep chemicals locked separately.'], phrases:['“Every item is stored six inches off the deck, clearly dated, and rotated by FEFO.”','“We maintain USPH standards on every shift — clean decks, calibrated thermometers, and zero expired items.”'] },
     { role:'Storekeeper', cat:'STCW · Safety', q:'What is STCW and why is it important for your job?', steps:['Explain: Standards of Training, Certification and Watchkeeping — the international seafarer standard.','Mention the basic safety training: personal survival, fire prevention, elementary first aid, personal safety.','Connect it to your job: safety and hygiene rules protect food, linen, crew and guests.'], phrases:['“STCW is the international standard for every seafarer on board.”','“My basic safety training keeps me, my crewmates and our guests safe.”'] },
     // --- Galley Steward ---
     { role:'Galley Steward', cat:'Scenario · Guest Complaint', q:'A guest says the table is dirty and he is angry. What do you do?', steps:['Listen. Do not interrupt.','Apologize.','Act quickly.','Apologize again and check the guest is satisfied.','If not satisfied, call your supervisor.'], phrases:['“I am sorry for the inconvenience.”','“I will take care of it right away.”','“Let me check with my supervisor.”'] },
@@ -2206,7 +2262,7 @@ const Auth = (() => {
   $('#iv-filter').addEventListener('change', e => applyIvFilter(e.target.value));
   $('.js-iv-prev').addEventListener('click', () => { ivIdx = (ivIdx - 1 + ivView.length) % ivView.length; renderPrompt(); });
   $('.js-iv-next').addEventListener('click', () => { ivIdx = (ivIdx + 1) % ivView.length; renderPrompt(); });
-  renderPrompt();
+  applyIvFilter(ivFilter);
 
   /* --- 7. Settings: dark mode, switches, text size, reset --- */
   const darkToggle = $('#dark-toggle');
@@ -2367,6 +2423,8 @@ const Auth = (() => {
 
   /* Restore session on page load */
   function syncStaticTiles() {
+    $$('.js-fc-tile').forEach(el => { el.textContent = `${cards.length} cards · ${prog.fcKnown.length} known`; });
+    $$('.js-fc-total').forEach(el => { el.textContent = String(cards.length); });
     $$('.js-quiz-tile').forEach(el => { el.textContent = `${quiz.length} questions`; });
     $$('.js-q-total').forEach(el => { el.textContent = String(quiz.length); });
   }

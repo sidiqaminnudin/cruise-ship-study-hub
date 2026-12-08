@@ -384,6 +384,31 @@ Example: 0 C = 32 F; 100 C = 212 F; -18 C = 0 F.
 16 oz = 1 pound.
 Example: recipe says 2 lb flour. 2 x 454 g = 908 g.
 
+2.27 USPH AND VSP COMPLIANCE IN STORES [EXTRA]
+Clearance: keep all food, pallets, and boxes at least 15 cm (6 inches) off the deck and away from walls for airflow, cleaning, and pest inspection.
+Pallets and coving: use clean plastic or metal pallets/racks inside food rooms (avoid untreated wood); keep curved floor-to-wall joints (coving) clean.
+Temperature reference: Freezer -23 to -18 C (-10 to 0 F); Chiller 0 to 4 C (32 to 40 F, USPH max 5 C / 41 F); Dry store 10 to 15 C (up to 21 C / 50-70 F) with 50-60% humidity.
+Thermometers and logs: cold rooms use air and product thermometers; check and log temperatures at least twice daily; calibrate probes at 0 C (32 F) in crushed ice and water.
+Thaw room SOP: thaw inside a dedicated thaw chiller (4 C / 40 F or below) on drip trays, tagged with start date and use-by date; never refreeze thawed food; keep outer shipping cardboard out of clean galleys.
+
+2.28 CRUISE PROVISIONING SYSTEMS AND DISCREPANCY CONTROL [EXTRA]
+Marine inventory software: cruise ships track stock, recipes, and orders in systems such as MXP (MarineXchange), CrunchTime, Oracle Fidelio Materials Control (FMC), or SAP.
+Turnaround loading priority: check dockside temperature and quality before loading, then store in strict order - Frozen first, Chilled/Dairy/Meat second, Fresh Produce third, Dry and Hotel stores last.
+Short delivery and credit memo: if goods are missing, damaged, or rejected, record the exact difference on the Delivery Note and Discrepancy Report before signing so Finance can claim a Credit Memo.
+Spoilage and breakage log: never throw away damaged or expired stock without recording item, quantity, batch, and reason, signed by the Provision Master.
+Spot checks: run daily blind spot checks on high-value items (lobster, prime beef, champagne, saffron) in addition to month-end or end-of-voyage physical inventory.
+
+2.29 BONDED STORES AND CUSTOMS RULES [EXTRA]
+Bonded goods: high-duty items such as liquor, wine, beer, cigarettes/tobacco, and duty-free retail stock kept in a locked high-security bond room.
+Customs sealing: port Customs officers inspect the bond manifest and place official seals on bonded storerooms in port; never break or tamper with a customs seal (serious legal offense and dismissal).
+Issuing and breakage: release bonded stock only at authorized hours against a signed Bond Requisition; if a bottle breaks, keep the sealed bottle neck/cap as physical proof for audit and the Provision Master.
+
+2.30 ALLERGENS, CHEMICAL STORAGE, SEA-FASTENING AND MARPOL [EXTRA]
+Allergen segregation: store major allergens (nuts, peanuts, shellfish, gluten flour, soy, milk, sesame) in sealed, labeled bins on dedicated shelves - never store open allergen powders above allergen-free food.
+Chemical locker: store chemicals in a locked, ventilated chemical room separate from food; separate acids from alkalis/chlorine; place liquids on low shelves with spill trays and dry powders above; keep MSDS, PPE, spill kit, and eyewash ready.
+Rough seas (sea-fastening): secure pallets, trolleys, racks, and gas cylinders with straps, bars, and shelf lips before sailing; place heavy boxes on bottom shelves and lock pallet jacks when parked.
+MARPOL Annex V (garbage in stores): flatten cardboard and separate plastic wrap/straps, food spoilage, glass, metal cans, and hazardous waste into ship color bins - never throw any waste overboard.
+
 
 ================================================================
 PART 3: GALLEY STEWARD (ELECTIVE)
