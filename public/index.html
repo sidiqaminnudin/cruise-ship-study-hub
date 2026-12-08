@@ -350,6 +350,44 @@ button{-webkit-tap-highlight-color:transparent}
 .prompt-q{font-size:18px;line-height:28px;font-weight:600}
 .phrase{padding:12px var(--s2);border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-size:15px}
 @media (min-width:900px){.iv-cols{display:grid;grid-template-columns:5fr 4fr;gap:var(--s3);align-items:start}}
+.iv-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--border);background:var(--surface);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:border-color .15s,background-color .15s,color .15s}
+.iv-chip:hover{border-color:var(--accent);color:var(--text)}
+.iv-chip[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-tint);color:var(--primary)}
+.iv-q-box{padding:var(--s2);border-radius:var(--radius);background:var(--surface-2);border:1px solid var(--border);display:flex;flex-direction:column;gap:12px}
+.btn-rec.is-recording{background:var(--error);color:#FFFFFF;border-color:var(--error)}
+.rec-dot.is-pulse{animation:recpulse 1.1s ease-in-out infinite}
+@keyframes recpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.82)}}
+.rec-meter{display:flex;align-items:flex-end;justify-content:center;gap:4px;height:28px;padding:4px 12px;border-radius:999px;background:var(--surface-2)}
+.rec-meter span{width:4px;height:6px;border-radius:2px;background:var(--accent);transition:height .08s linear}
+.rec-box{padding:var(--s2);border-radius:var(--radius);border:1.5px solid var(--accent);background:var(--accent-tint);display:flex;flex-direction:column;gap:12px}
+.rec-box audio{width:100%;height:40px;border-radius:var(--radius-sm)}
+.iv-textarea{width:100%;min-height:92px;padding:12px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--surface);font:inherit;font-size:15px;color:var(--text);resize:vertical}
+.iv-textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
+.eval-card{border:1.5px solid var(--primary);position:relative}
+.eval-hero{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;padding-bottom:var(--s2);border-bottom:1px solid var(--border)}
+.eval-verdict{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.eval-verdict.is-layak{background:var(--success-tint);color:var(--success-text)}
+.eval-verdict.is-latihan{background:var(--warning-tint);color:var(--warning-text)}
+.eval-verdict.is-belum{background:var(--error-tint);color:var(--error-text)}
+.eval-transcript{padding:12px;border-radius:var(--radius-sm);background:var(--surface-2);font-size:15px;font-style:italic;border-left:3px solid var(--primary)}
+.eval-fix{padding:12px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--border);display:flex;flex-direction:column;gap:4px}
+.eval-said{color:var(--error-text);text-decoration:line-through;font-size:14px}
+.eval-better{color:var(--success-text);font-weight:600;font-size:15px}
+.eval-sample{padding:12px var(--s2);border-radius:var(--radius-sm);background:var(--primary-tint);border-left:4px solid var(--primary);font-size:15px}
+.phrase-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 12px;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-size:15px}
+.phrase-speak{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--border);background:var(--surface);color:var(--primary);display:grid;place-items:center;cursor:pointer;transition:background-color .15s,border-color .15s}
+.phrase-speak:hover,.phrase-speak.is-playing{border-color:var(--primary);background:var(--primary-tint)}
+.mock-banner{border:1.5px solid var(--accent);background:var(--accent-tint)}
+.mock-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.mock-step{padding:6px 8px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--surface);font-size:12px;font-weight:700;text-align:center;color:var(--muted);cursor:pointer}
+.mock-step.is-active{border-color:var(--primary);background:var(--primary);color:#FFFFFF}
+.mock-step.is-done{border-color:var(--success);background:var(--success-tint);color:var(--success-text)}
+.mock-step.is-warn{border-color:var(--warning);background:var(--warning-tint);color:var(--warning-text)}
+.fu-box{padding:var(--s2);border-radius:var(--radius);border:1.5px dashed var(--accent);background:var(--surface-2);display:flex;flex-direction:column;gap:10px}
+.iv-hist-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}
+.iv-hist-row:last-child{border-bottom:0;padding-bottom:0}
+.spin-dot{display:inline-block;width:16px;height:16px;border:2.5px solid var(--track);border-top-color:var(--accent);border-radius:50%;animation:ivspin .8s linear infinite}
+@keyframes ivspin{to{transform:rotate(360deg)}}
 
 /* Exam result */
 .result-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s2)}
@@ -433,6 +471,9 @@ button{-webkit-tap-highlight-color:transparent}
     <symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22M4.9 4.9l2.5 2.5M16.6 16.6l2.5 2.5M4.9 19.1l2.5-2.5M16.6 7.4l2.5-2.5"/></symbol>
     <symbol id="i-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v14"/><path d="M8 11h8"/><path d="M4.5 13.5a7.5 7.5 0 0 0 15 0"/></symbol>
     <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 9c1.7 0 1.7-1.5 3.3-1.5S7 9 8.7 9s1.7-1.5 3.3-1.5S13.7 9 15.3 9 17 7.5 18.7 7.5 20.3 9 22 9"/><path d="M2 15c1.7 0 1.7-1.5 3.3-1.5S7 15 8.7 15s1.7-1.5 3.3-1.5S13.7 15 15.3 15 17 13.5 18.7 13.5 20.3 15 22 15"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.1A10.5 10.5 0 0 1 12 5c6 0 9.5 7 9.5 7a16.8 16.8 0 0 1-3.2 4.3"/><path d="M6.2 6.2C3.9 7.8 2.5 12 2.5 12a16.9 16.9 0 0 0 9.5 7c1.4 0 2.7-.3 3.9-.8"/></symbol>
   </defs>
 </svg>
 <div class="app is-onboarding" id="app">
@@ -597,10 +638,10 @@ button{-webkit-tap-highlight-color:transparent}
     <section class="section" aria-labelledby="t-latihan">
       <div class="section-head"><h2 id="t-latihan">Quick practice</h2></div>
       <div class="grid-2 tiles">
-        <button class="card tile" data-go="materi"><span class="icon-tile is-primary"><svg class="icon"><use href="#i-book"/></svg></span><span><strong>Study</strong><br><span class="t-small t-muted js-total-topics">73 topics</span></span></button>
+        <button class="card tile" data-go="materi"><span class="icon-tile is-primary"><svg class="icon"><use href="#i-book"/></svg></span><span><strong>Study</strong><br><span class="t-small t-muted js-total-topics">85 topics</span></span></button>
         <button class="card tile" data-go="flashcard"><span class="icon-tile"><svg class="icon"><use href="#i-cards"/></svg></span><span><strong>Flashcards</strong><br><span class="t-small t-muted js-fc-tile">18 cards · 0 known</span></span></button>
         <button class="card tile" data-go="kuis"><span class="icon-tile is-success"><svg class="icon"><use href="#i-target"/></svg></span><span><strong>Quiz</strong><br><span class="t-small t-muted js-quiz-tile">22 questions</span></span></button>
-        <button class="card tile" data-go="interview"><span class="icon-tile is-warning"><svg class="icon"><use href="#i-mic"/></svg></span><span><strong>Interview</strong><br><span class="t-small t-muted js-iv-tile">2-min simulation</span></span></button>
+        <button class="card tile" data-go="interview"><span class="icon-tile is-warning"><svg class="icon"><use href="#i-mic"/></svg></span><span><strong>Interview</strong><br><span class="t-small t-muted js-iv-tile">2-min · 11 questions</span></span></button>
       </div>
     </section>
 
@@ -610,6 +651,7 @@ button{-webkit-tap-highlight-color:transparent}
         <div class="bar-row"><span class="t-small"><strong>General</strong> <span class="badge badge-primary">Required</span></span><span class="t-small t-muted js-gen-count">14/18</span><div class="progress is-primary"><span class="js-gen-bar" style="width:78%"></span></div></div>
         <div class="bar-row"><span class="t-small"><strong class="js-role-name">Galley Steward</strong></span><span class="t-small t-muted js-role-count">5/11</span><div class="progress"><span class="js-role-bar" style="width:45%"></span></div></div>
         <div class="bar-row"><span class="t-small"><strong>Final exam</strong></span><span class="t-small t-muted js-exam-stat">Not taken</span><div class="progress"><span class="js-exam-bar" style="width:0%"></span></div></div>
+        <div class="bar-row"><span class="t-small"><strong>Interview readiness</strong></span><span class="t-small t-muted js-iv-stat">0/11 hire-ready</span><div class="progress"><span class="js-iv-bar" style="width:0%"></span></div></div>
       </div>
     </section>
   </div>
@@ -742,9 +784,21 @@ button{-webkit-tap-highlight-color:transparent}
     <h1 id="t-fc" tabindex="-1">Practice</h1>
     <button class="icon-btn is-outline" data-go="pengaturan" aria-label="Settings"><svg class="icon"><use href="#i-settings"/></svg></button>
   </header>
-  <div class="segmented" role="tablist" aria-label="Practice mode" style="margin-bottom:var(--s3)">
+  <div class="segmented" role="tablist" aria-label="Practice mode" style="margin-bottom:var(--s2)">
     <button class="tab" role="tab" aria-selected="true">Flashcards</button>
     <button class="tab" role="tab" aria-selected="false" data-go="kuis">Quiz</button>
+  </div>
+
+  <div class="row between wrap" style="max-width:560px;margin:0 auto var(--s2);gap:8px">
+    <select class="iv-select" id="fc-filter" aria-label="Filter flashcards by role">
+      <option value="my-role" id="fc-opt-myrole">My role (General + Galley Steward)</option>
+      <option value="all">All roles</option>
+      <option value="General">General only</option>
+      <option value="Storekeeper">Storekeeper</option>
+      <option value="Galley Steward">Galley Steward</option>
+      <option value="Laundry">Laundry</option>
+    </select>
+    <button class="iv-chip" type="button" id="fc-unknown-only" aria-pressed="false"><svg class="icon icon-xs"><use href="#i-rotate"/></svg><span id="fc-unknown-lbl">Unlearned only</span></button>
   </div>
 
   <div class="quiz-head" style="max-width:560px;margin-left:auto;margin-right:auto">
@@ -787,12 +841,24 @@ button{-webkit-tap-highlight-color:transparent}
     <h1 id="t-kuis" tabindex="-1">Quiz</h1>
     <span class="badge badge-neutral"><svg class="icon"><use href="#i-target"/></svg>Practice quiz</span>
   </header>
-  <div class="segmented" role="tablist" aria-label="Practice mode" style="margin-bottom:var(--s3)">
+  <div class="segmented" role="tablist" aria-label="Practice mode" style="margin-bottom:var(--s2)">
     <button class="tab" role="tab" aria-selected="false" data-go="flashcard">Flashcards</button>
     <button class="tab" role="tab" aria-selected="true">Quiz</button>
   </div>
 
   <div class="q-card" style="margin:0 auto">
+    <div class="row between wrap" style="margin-bottom:var(--s2);gap:8px">
+      <select class="iv-select" id="quiz-filter" aria-label="Filter quiz questions by role">
+        <option value="my-role" id="quiz-opt-myrole">My role Exam (General + Galley Steward)</option>
+        <option value="all">All roles</option>
+        <option value="General">General only</option>
+        <option value="Storekeeper">Storekeeper</option>
+        <option value="Galley Steward">Galley Steward</option>
+        <option value="Laundry">Laundry</option>
+      </select>
+      <button class="iv-chip" type="button" id="quiz-shuffle" aria-pressed="true"><svg class="icon icon-xs"><use href="#i-rotate"/></svg>Shuffle Q &amp; A</button>
+    </div>
+
     <div class="quiz-head">
       <span class="t-small t-muted" style="white-space:nowrap">Question <strong class="js-q-pos" style="color:var(--text)">1</strong> of <span class="js-q-total">4</span></span>
       <div class="progress"><span class="js-q-bar" style="width:25%"></span></div>
@@ -826,31 +892,105 @@ button{-webkit-tap-highlight-color:transparent}
 <section class="screen" id="screen-interview" data-screen="interview" aria-labelledby="t-iv">
   <header class="topbar">
     <h1 id="t-iv" tabindex="-1">Interview</h1>
+    <button class="iv-chip" type="button" id="iv-ai-status-btn" title="Configure 9Router AI in Settings">
+      <svg class="icon icon-xs"><use href="#i-sparkle"/></svg><span id="iv-ai-status-txt">9Router AI</span>
+    </button>
     <button class="icon-btn is-outline" data-go="pengaturan" aria-label="Settings"><svg class="icon"><use href="#i-settings"/></svg></button>
   </header>
 
   <div class="card stack section" id="iv-bank-card">
     <div class="row between wrap" style="gap:12px">
-      <span class="t-caption">Question bank</span>
-      <select class="iv-select" id="iv-filter" aria-label="Filter interview questions by role">
-        <option value="all">All roles</option>
-        <option value="General">General</option>
-        <option value="Storekeeper">Storekeeper</option>
-        <option value="Galley Steward">Galley Steward</option>
-        <option value="Laundry">Laundry</option>
-      </select>
+      <div class="stack stack-sm" style="gap:2px">
+        <div class="row row-sm wrap">
+          <span class="t-caption">Question bank &amp; voice simulator</span>
+          <span class="badge badge-success" id="iv-mastery-pill">0/11 Hire-Ready</span>
+        </div>
+        <p class="t-small t-muted" id="iv-count" style="margin:0">Showing 11 of 27 questions</p>
+      </div>
+      <div class="row wrap" style="gap:8px">
+        <button class="btn btn-primary btn-sm" type="button" id="iv-start-mock-btn"><svg class="icon icon-sm"><use href="#i-flag"/></svg><span>Start 5-Q Mock</span></button>
+        <select class="iv-select" id="iv-filter" aria-label="Filter interview questions by role">
+          <option value="my-role" id="iv-opt-myrole">My role (General + Galley Steward)</option>
+          <option value="all">All roles</option>
+          <option value="General">General only</option>
+          <option value="Storekeeper">Storekeeper</option>
+          <option value="Galley Steward">Galley Steward</option>
+          <option value="Laundry">Laundry</option>
+        </select>
+        <select class="iv-select" id="iv-voice" aria-label="Recruiter voice">
+          <option value="edge-tts/en-US-AndrewMultilingualNeural">Voice: US Male</option>
+          <option value="edge-tts/en-US-AvaNeural">Voice: US Female</option>
+          <option value="edge-tts/en-GB-RyanNeural">Voice: UK Male</option>
+          <option value="edge-tts/en-GB-SoniaNeural">Voice: UK Female</option>
+          <option value="edge-tts/en-AU-WilliamMultilingualNeural">Voice: AU Male</option>
+        </select>
+      </div>
     </div>
-    <p class="t-small t-muted" id="iv-count" style="margin:0">Showing 16 of 16 questions</p>
+    <div class="row wrap" style="gap:8px">
+      <button class="iv-chip" type="button" id="iv-autospeak" aria-pressed="false"><svg class="icon icon-xs"><use href="#i-volume"/></svg>Auto-speak question</button>
+      <button class="iv-chip" type="button" id="iv-blind" aria-pressed="false"><svg class="icon icon-xs"><use href="#i-eye-off"/></svg>Real mode (hide hints)</button>
+      <button class="iv-chip" type="button" id="iv-unmastered" aria-pressed="false"><svg class="icon icon-xs"><use href="#i-target"/></svg><span id="iv-unmastered-lbl">Needs practice only</span></button>
+      <button class="iv-chip" type="button" id="iv-shuffle-btn"><svg class="icon icon-xs"><use href="#i-rotate"/></svg>Shuffle</button>
+    </div>
   </div>
 
-  <div class="iv-cols">
+  <div class="card stack section mock-banner" id="iv-mock-banner" hidden>
+    <div class="row between wrap" style="gap:8px">
+      <div class="row row-sm wrap">
+        <span class="badge badge-primary"><svg class="icon"><use href="#i-mic"/></svg>Mock Interview</span>
+        <strong id="iv-mock-title">5-Question Agency Screening</strong>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button" id="iv-exit-mock-btn"><svg class="icon icon-sm"><use href="#i-x"/></svg>Exit mock</button>
+    </div>
+    <div class="mock-steps" id="iv-mock-steps"></div>
+  </div>
+
+  <div class="card card-lg stack section eval-card" id="iv-mock-report" hidden>
+    <div class="row between wrap" style="gap:8px">
+      <span class="badge badge-primary"><svg class="icon"><use href="#i-ship"/></svg>Final Mock Interview Report</span>
+      <span class="t-small t-muted" id="iv-mr-meta"></span>
+    </div>
+    <div class="eval-hero">
+      <div class="ring" id="iv-mr-ring" style="--p:0" data-label="0"></div>
+      <div class="stack stack-sm grow" style="gap:6px">
+        <div class="row wrap" style="gap:8px">
+          <span class="eval-verdict is-latihan" id="iv-mr-verdict">Perlu Latihan</span>
+        </div>
+        <p class="t-small" id="iv-mr-summary"></p>
+      </div>
+    </div>
+    <div class="stack stack-sm">
+      <div class="bar-row"><span class="t-small"><strong>Avg SOP &amp; Technical</strong></span><span class="t-small" id="iv-mr-sc-content">0/100</span><div class="progress"><span id="iv-mr-bar-content" style="width:0%"></span></div></div>
+      <div class="bar-row"><span class="t-small"><strong>Avg English &amp; Grammar</strong></span><span class="t-small" id="iv-mr-sc-english">0/100</span><div class="progress"><span id="iv-mr-bar-english" style="width:0%"></span></div></div>
+      <div class="bar-row"><span class="t-small"><strong>Avg Fluency &amp; Delivery</strong></span><span class="t-small" id="iv-mr-sc-delivery">0/100</span><div class="progress"><span id="iv-mr-bar-delivery" style="width:0%"></span></div></div>
+    </div>
+    <div class="stack stack-sm">
+      <span class="t-caption">5-Question Breakdown</span>
+      <div class="stack stack-sm" id="iv-mr-list"></div>
+    </div>
+    <div class="row between wrap" style="gap:8px">
+      <button class="btn btn-secondary btn-sm" type="button" id="iv-mr-back-btn">Back to Question Bank</button>
+      <button class="btn btn-primary btn-sm" type="button" id="iv-mr-retry-btn"><svg class="icon icon-sm"><use href="#i-rotate"/></svg>Start New 5-Q Mock</button>
+    </div>
+  </div>
+
+  <div class="iv-cols" id="iv-main-cols">
     <div class="stack">
       <div class="card card-lg stack">
-        <div class="row between wrap">
-          <span class="badge badge-primary js-iv-pos">Question 2 of 5</span>
-          <span class="badge badge-neutral js-iv-cat">Scenario · Guest Complaint</span>
+        <div class="row between wrap" style="gap:8px">
+          <div class="row row-sm wrap">
+            <span class="badge badge-primary js-iv-pos">Question 1 of 11</span>
+            <span class="badge badge-neutral" id="iv-q-mastery">New</span>
+          </div>
+          <span class="badge badge-neutral js-iv-cat">General · Introduction</span>
         </div>
-        <p class="prompt-q js-iv-q">A guest says the table is dirty and he is angry. What do you do?</p>
+        <div class="iv-q-box">
+          <p class="prompt-q js-iv-q">Tell me about yourself and why you want to work on a cruise ship.</p>
+          <div class="row between wrap" style="gap:8px">
+            <button class="btn btn-secondary btn-sm" type="button" id="iv-speak-btn"><svg class="icon icon-sm"><use href="#i-volume"/></svg><span>Listen to interviewer</span></button>
+            <span class="t-small t-muted" id="iv-tts-note">Recruiter TTS ready</span>
+          </div>
+        </div>
 
         <div class="timer">
           <div class="timer-ring" id="timer-ring">
@@ -864,37 +1004,155 @@ button{-webkit-tap-highlight-color:transparent}
             </div>
           </div>
           <span class="timer-state" id="timer-state"><svg class="icon icon-xs"><use href="#i-clock"/></svg>Ready to start</span>
+          <div class="rec-meter" id="iv-meter" aria-hidden="true" hidden>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p class="t-small t-muted t-center" id="iv-live-caption" style="max-width:440px" hidden></p>
         </div>
 
-        <div class="row" style="justify-content:center;gap:12px">
-          <button class="btn btn-secondary" id="timer-reset" aria-label="Reset timer"><svg class="icon icon-sm"><use href="#i-rotate"/></svg>Reset</button>
-          <button class="btn btn-primary" id="timer-toggle" style="min-width:160px"><svg class="icon icon-sm"><use href="#i-play"/></svg><span>Start answering</span></button>
+        <div class="row wrap" style="justify-content:center;gap:10px">
+          <button class="btn btn-secondary btn-sm" type="button" id="timer-reset" aria-label="Reset timer"><svg class="icon icon-sm"><use href="#i-rotate"/></svg>Reset</button>
+          <button class="btn btn-primary btn-rec" type="button" id="iv-rec-btn" style="min-width:190px"><svg class="icon icon-sm"><use href="#i-mic"/></svg><span>Record answer</span></button>
+          <button class="btn btn-ghost btn-sm" type="button" id="timer-toggle"><svg class="icon icon-sm"><use href="#i-play"/></svg><span>Timer only</span></button>
+        </div>
+
+        <div class="rec-box" id="iv-rec-box" hidden>
+          <div class="row between wrap" style="gap:8px">
+            <strong class="t-small">Your recorded answer</strong>
+            <span class="badge badge-primary" id="iv-rec-dur">00:00</span>
+          </div>
+          <audio id="iv-audio-player" controls preload="metadata"></audio>
+          <div class="row between wrap" style="gap:10px">
+            <button class="btn btn-secondary btn-sm" type="button" id="iv-rerecord-btn"><svg class="icon icon-sm"><use href="#i-rotate"/></svg>Re-record</button>
+            <button class="btn btn-primary" type="button" id="iv-eval-btn"><svg class="icon icon-sm"><use href="#i-sparkle"/></svg><span>Evaluate with AI</span></button>
+          </div>
+        </div>
+
+        <details id="iv-type-details">
+          <summary class="t-small t-muted" style="cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center">No microphone? Type your English answer instead</summary>
+          <div class="stack stack-sm" style="margin-top:8px">
+            <textarea class="iv-textarea" id="iv-type-input" placeholder="Type what you would say to the cruise interviewer in English..."></textarea>
+            <div class="row" style="justify-content:flex-end">
+              <button class="btn btn-secondary btn-sm" type="button" id="iv-eval-text-btn"><svg class="icon icon-sm"><use href="#i-sparkle"/></svg>Evaluate typed answer</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="card card-lg stack eval-card" id="iv-eval-card" aria-live="polite" hidden>
+        <div class="row" id="iv-eval-loading" style="gap:12px" hidden>
+          <span class="spin-dot" aria-hidden="true"></span>
+          <div>
+            <strong>9Router AI is evaluating your answer…</strong>
+            <p class="t-small t-muted">Checking shipboard SOP accuracy, English grammar, and hire readiness.</p>
+          </div>
+        </div>
+
+        <div class="stack stack-sm" id="iv-eval-error" hidden>
+          <div class="auth-error" id="iv-eval-error-txt"></div>
+          <div><button class="btn btn-secondary btn-sm" type="button" id="iv-eval-cfg-btn" hidden><svg class="icon icon-sm"><use href="#i-settings"/></svg>Open 9Router Settings</button></div>
+        </div>
+
+        <div class="stack" id="iv-eval-body" hidden>
+          <div class="eval-hero">
+            <div class="ring" id="iv-eval-ring" style="--p:0" data-label="0"></div>
+            <div class="stack stack-sm grow" style="gap:6px">
+              <div class="row wrap" style="gap:8px">
+                <span class="eval-verdict is-latihan" id="iv-eval-verdict">Perlu Latihan</span>
+                <span class="badge badge-neutral" id="iv-eval-model">9Router</span>
+              </div>
+              <p class="t-small" id="iv-eval-feedback"></p>
+            </div>
+          </div>
+
+          <div class="stack stack-sm">
+            <div class="bar-row"><span class="t-small"><strong>SOP &amp; Technical Content</strong></span><span class="t-small" id="iv-sc-content">0/100</span><div class="progress"><span id="iv-bar-content" style="width:0%"></span></div></div>
+            <div class="bar-row"><span class="t-small"><strong>English &amp; Grammar</strong></span><span class="t-small" id="iv-sc-english">0/100</span><div class="progress"><span id="iv-bar-english" style="width:0%"></span></div></div>
+            <div class="bar-row"><span class="t-small"><strong>Fluency &amp; Delivery</strong></span><span class="t-small" id="iv-sc-delivery">0/100</span><div class="progress"><span id="iv-bar-delivery" style="width:0%"></span></div></div>
+          </div>
+
+          <div class="stack stack-sm">
+            <span class="t-caption">What the interviewer heard (Transcript)</span>
+            <p class="eval-transcript" id="iv-eval-transcript">—</p>
+          </div>
+
+          <div class="stack stack-sm" id="iv-eval-points-wrap">
+            <span class="t-caption">SOP checklist</span>
+            <div class="stack stack-sm" id="iv-eval-points"></div>
+          </div>
+
+          <div class="stack stack-sm" id="iv-eval-fixes-wrap">
+            <span class="t-caption">English &amp; grammar corrections</span>
+            <div class="stack stack-sm" id="iv-eval-fixes"></div>
+          </div>
+
+          <div class="stack stack-sm" id="iv-eval-sample-wrap">
+            <div class="row between wrap" style="gap:8px">
+              <span class="t-caption">Model Hire-Ready Answer</span>
+              <button class="btn btn-ghost btn-sm" type="button" id="iv-speak-sample-btn"><svg class="icon icon-sm"><use href="#i-volume"/></svg><span>Listen</span></button>
+            </div>
+            <p class="eval-sample" id="iv-eval-sample"></p>
+          </div>
+
+          <div class="fu-box" id="iv-fu-wrap" hidden>
+            <div class="row between wrap" style="gap:8px">
+              <span class="badge badge-primary"><svg class="icon"><use href="#i-mic"/></svg>Recruiter Follow-Up Probe</span>
+              <button class="btn btn-ghost btn-sm" type="button" id="iv-fu-speak-btn"><svg class="icon icon-sm"><use href="#i-volume"/></svg><span>Listen</span></button>
+            </div>
+            <p style="font-weight:600;margin:0" id="iv-fu-q"></p>
+            <p class="t-small t-muted" style="margin:0" id="iv-fu-hint"></p>
+            <div class="row wrap" style="gap:8px">
+              <button class="btn btn-primary btn-sm btn-rec" type="button" id="iv-fu-rec-btn"><svg class="icon icon-sm"><use href="#i-mic"/></svg><span>Record follow-up</span></button>
+              <span class="t-small t-muted" id="iv-fu-status">Or type your follow-up reply below</span>
+            </div>
+            <div class="row wrap" style="gap:8px">
+              <input class="auth-input grow" type="text" id="iv-fu-input" placeholder="Type your English follow-up answer..." style="min-height:42px;font-size:14px">
+              <button class="btn btn-secondary btn-sm" type="button" id="iv-fu-send-btn"><svg class="icon icon-sm"><use href="#i-sparkle"/></svg><span>Evaluate follow-up</span></button>
+            </div>
+            <div class="card stack stack-sm" id="iv-fu-result" style="padding:12px" hidden></div>
+          </div>
+
+          <div id="iv-mock-next-wrap" hidden>
+            <button class="btn btn-primary btn-block" type="button" id="iv-mock-next-btn">Next Mock Question <svg class="icon icon-sm"><use href="#i-arrow-right"/></svg></button>
+          </div>
         </div>
       </div>
 
-      <div class="row between">
+      <div class="row between" id="iv-nav-row">
         <button class="btn btn-ghost btn-sm js-iv-prev"><svg class="icon icon-sm"><use href="#i-chev-left"/></svg>Previous</button>
         <button class="btn btn-ghost btn-sm js-iv-next">Next<svg class="icon icon-sm"><use href="#i-chev-right"/></svg></button>
       </div>
     </div>
 
-    <div class="stack section">
-      <div class="card stack">
-        <h2>Answer steps</h2>
-        <ol class="t-small js-iv-steps" style="padding-left:20px;display:flex;flex-direction:column;gap:4px;margin:0">
-          <li>Listen. Do not interrupt.</li>
-          <li>Apologize.</li>
-          <li>Act quickly.</li>
-          <li>Apologize again and check the guest is satisfied.</li>
-          <li>If not satisfied, call your supervisor.</li>
-        </ol>
+    <div class="stack section" id="iv-hints-col">
+      <div class="card stack" id="iv-hints-locked" hidden>
+        <div class="row row-sm"><svg class="icon icon-sm" style="color:var(--accent-text)"><use href="#i-eye-off"/></svg><h2>Real interview mode</h2></div>
+        <p class="t-small t-muted">Answer steps and sample phrases are hidden while you record so you practice answering independently — just like a real agency screening.</p>
+        <div><button class="btn btn-secondary btn-sm" type="button" id="iv-reveal-hints">Reveal hints</button></div>
       </div>
-      <div class="card stack">
-        <div class="row row-sm wrap"><h2>Useful phrases</h2><span class="badge badge-additional"><svg class="icon"><use href="#i-plus"/></svg>Additional</span></div>
-        <div class="stack stack-sm js-iv-phrases">
-          <p class="phrase">“I am sorry for the inconvenience.”</p>
-          <p class="phrase">“I will take care of it right away.”</p>
-          <p class="phrase">“Let me check with my supervisor.”</p>
+      <div class="stack" id="iv-hints-content">
+        <div class="card stack">
+          <h2>Answer steps</h2>
+          <ol class="t-small js-iv-steps" style="padding-left:20px;display:flex;flex-direction:column;gap:4px;margin:0"></ol>
+        </div>
+        <div class="card stack">
+          <div class="row between wrap" style="gap:8px">
+            <div class="row row-sm wrap"><h2>Useful phrases</h2><span class="badge badge-additional"><svg class="icon"><use href="#i-plus"/></svg>Audio</span></div>
+            <button class="btn btn-ghost btn-sm" type="button" id="iv-speak-all-phrases"><svg class="icon icon-sm"><use href="#i-volume"/></svg><span>Play all</span></button>
+          </div>
+          <div class="stack stack-sm js-iv-phrases"></div>
+        </div>
+      </div>
+      <div class="card stack" id="iv-history-card">
+        <div class="row between wrap" style="gap:8px">
+          <h2>Interview readiness</h2>
+          <span class="t-small t-muted" id="iv-hist-summary">0/11 Layak</span>
+        </div>
+        <div class="progress is-primary"><span id="iv-hist-bar" style="width:0%"></span></div>
+        <div class="stack stack-sm" id="iv-sessions-wrap">
+          <span class="t-caption">Recent 5-Q Mock Sessions</span>
+          <div id="iv-sessions-list" class="t-small t-muted">No 5-question mock sessions completed yet.</div>
         </div>
       </div>
     </div>
@@ -923,7 +1181,7 @@ button{-webkit-tap-highlight-color:transparent}
 
   <div class="result-cols js-exam-results" hidden>
     <div class="card card-lg result-hero section">
-      <span class="t-caption">Final exam · <span class="js-role-name">Galley Steward</span></span>
+      <span class="t-caption">Final exam · <span class="js-role-name js-exam-role-title">Galley Steward</span></span>
       <div class="ring ring-lg js-exam-ring" style="--p:0" data-label="0%" role="img" aria-label="Score 0 percent"></div>
       <span class="status-pass js-exam-status"><svg class="icon icon-sm"><use href="#i-check-circle"/></svg>Passed</span>
       <p class="t-muted js-exam-summary">0 of 0 correct · Passing score 70%</p>
@@ -937,7 +1195,7 @@ button{-webkit-tap-highlight-color:transparent}
       <section class="card stack section" aria-labelledby="t-per">
         <h2 id="t-per">Score by section</h2>
         <div class="bar-row"><span class="t-small"><strong>General</strong></span><span class="t-small js-exam-gen-score">0/0</span><div class="progress js-exam-gen-bar-wrap"><span class="js-exam-gen-bar" style="width:0%"></span></div></div>
-        <div class="bar-row"><span class="t-small"><strong class="js-role-name">Galley Steward</strong></span><span class="t-small js-exam-role-score">0/0</span><div class="progress js-exam-role-bar-wrap"><span class="js-exam-role-bar" style="width:0%"></span></div></div>
+        <div class="bar-row"><span class="t-small"><strong class="js-role-name js-exam-role-sec">Galley Steward</strong></span><span class="t-small js-exam-role-score">0/0</span><div class="progress js-exam-role-bar-wrap"><span class="js-exam-role-bar" style="width:0%"></span></div></div>
       </section>
 
       <section class="card section" aria-labelledby="t-review">
@@ -1017,6 +1275,48 @@ button{-webkit-tap-highlight-color:transparent}
           <span class="icon-tile" style="width:40px;height:40px"><svg class="icon icon-sm"><use href="#i-globe"/></svg></span>
           <div class="grow"><span>Menu language</span></div>
           <span class="t-small t-muted">English</span><svg class="icon icon-sm t-muted" aria-hidden="true"><use href="#i-chev-right"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-ai-set" id="ai-settings-section">
+      <h2 id="t-ai-set" style="margin-bottom:var(--s1)">AI Interview (9Router)</h2>
+      <div class="card stack">
+        <div class="row between wrap" style="gap:8px">
+          <p class="t-small t-muted">Connect your local or remote 9Router gateway for neural interviewer TTS and AI answer grading.</p>
+          <span class="badge badge-neutral" id="ai-cfg-badge">Checking…</span>
+        </div>
+        <div class="stack stack-sm">
+          <label class="auth-label" for="ai-cfg-url">9Router Base URL</label>
+          <input class="auth-input" id="ai-cfg-url" type="url" placeholder="http://127.0.0.1:20128" autocomplete="off">
+        </div>
+        <div class="stack stack-sm">
+          <label class="auth-label" for="ai-cfg-key">9Router API Key <span class="t-small t-muted" id="ai-cfg-key-hint">(from 9Router Dashboard → API Keys)</span></label>
+          <input class="auth-input" id="ai-cfg-key" type="password" placeholder="Paste sk-... (leave blank to keep saved key)" autocomplete="off">
+        </div>
+        <div class="grid-2" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">
+          <div class="stack stack-sm">
+            <label class="auth-label" for="ai-cfg-model">Evaluation Model / Combo</label>
+            <input class="auth-input" id="ai-cfg-model" type="text" list="ai-model-list" placeholder="9router" autocomplete="off">
+            <datalist id="ai-model-list">
+              <option value="9router"></option>
+            </datalist>
+          </div>
+          <div class="stack stack-sm">
+            <label class="auth-label" for="ai-cfg-voice">Recruiter Voice (Neural TTS)</label>
+            <select class="auth-input" id="ai-cfg-voice">
+              <option value="edge-tts/en-US-AndrewMultilingualNeural">US Male · Andrew (Recruiter)</option>
+              <option value="edge-tts/en-US-AvaNeural">US Female · Ava (HR Officer)</option>
+              <option value="edge-tts/en-GB-RyanNeural">UK Male · Ryan (Provision Master)</option>
+              <option value="edge-tts/en-GB-SoniaNeural">UK Female · Sonia (Hotel Director)</option>
+              <option value="edge-tts/en-AU-WilliamMultilingualNeural">AU Male · William (Captain's Table)</option>
+            </select>
+          </div>
+        </div>
+        <div class="note note-extra" id="ai-cfg-msg" hidden></div>
+        <div class="row wrap" style="gap:12px">
+          <button class="btn btn-primary" type="button" id="ai-cfg-save"><svg class="icon icon-sm"><use href="#i-check"/></svg>Save &amp; Test 9Router</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="ai-cfg-clear" hidden>Clear saved key</button>
         </div>
       </div>
     </section>
@@ -1103,7 +1403,7 @@ const Auth = (() => {
   const app = $('#app');
 
   /* --- 0. Progress store (per account, saved on the server via API) --- */
-  const blankProgress = () => ({ done:[], saved:[], fcKnown:[], attempts:[], best:null, streak:0, lastDay:null });
+  const blankProgress = () => ({ done:[], saved:[], fcKnown:[], attempts:[], best:null, streak:0, lastDay:null, ivScores:{}, ivSessions:[] });
   let prog = blankProgress();
 
   async function loadProgress() {
@@ -1196,7 +1496,8 @@ const Auth = (() => {
     // Guard: auth required, onboarding for new accounts
     if (name !== 'auth' && !Auth.currentUser()) { go('auth', false); return; }
     if (name !== 'auth' && needsOnboarding && name !== 'onboarding') { go('onboarding', false); return; }
-    if (currentScreen === 'interview' && name !== 'interview') pauseTimer();
+    if (currentScreen === 'interview' && name !== 'interview') { pauseTimer(); if (typeof stopIvMedia === 'function') stopIvMedia(); }
+    if ((name === 'interview' || name === 'pengaturan') && typeof refreshAiStatus === 'function') refreshAiStatus();
     currentScreen = name;
     $$('.screen').forEach(s => s.classList.toggle('is-active', s === target));
     app.classList.toggle('is-onboarding', name === 'auth' || name === 'onboarding');
@@ -1539,6 +1840,49 @@ const Auth = (() => {
           'Work area plan of 6 persons: 3 dishwash, 2 potwash, 1 kitchen cleaner.'
         ]],
         ['check','These two plans count people differently. Ask your trainer.']
+      ]},
+      { num:'3.12', title:'USPH Dishwash Logs and Heat-Sensitive Test Strips', extra:true, body:[
+        ['ul',[
+          'Critical temperatures: wash tank min 150-165 F (66-74 C), pumped rinse 160-180 F, and final sanitizing rinse at least 180 F (82 C) at the manifold (max 194 F / 90 C so water does not flash to steam).',
+          'Plate surface check: under USPH / VSP, dish surfaces must reach at least 160 F (71 C), verified with a heat-sensitive thermal strip (Temp-Tape turns white to black) or waterproof max-registering thermometer.',
+          'Logging: run the thermal strip test and record wash, rinse, and final-rinse temperatures in the Dishwash Log before each meal service (breakfast, lunch, dinner).',
+          'Out-of-spec action: if final rinse drops below 180 F or the test strip does not turn black, STOP using the machine immediately, notify the Chief Steward / Electro-Technical Officer, and re-wash items once fixed.'
+        ]]
+      ]},
+      { num:'3.13', title:'Buffet Support, Sneeze Guards and 4-Hour Time Control', extra:true, body:[
+        ['ul',[
+          'Danger zone: 41-135 F (5-57 C). Keep cold buffet wells at 41 F (5 C) or below and hot bain-maries at 135 F (57 C) or above.',
+          'Time as a Public Health Control (TPHC): items held on time control must carry a 4-hour discard time tag and be thrown away when the 4 hours expire - never re-chill or reheat.',
+          'Buffet hygiene: supply clean plates so guests use a fresh plate on every trip; keep serving utensil handles out of the food; keep sneeze guards clean and unbroken.'
+        ]]
+      ]},
+      { num:'3.14', title:'Night Cleaning, Deck Drains, Scuppers and Ice Machines', extra:true, body:[
+        ['ul',[
+          'Scuppers and deck drains: wear PPE, place wet-floor signs, lift gratings and strainer baskets, scrub biofilm/grease from inside drain walls, flush with hot water and sanitizer, and reinstall baskets.',
+          'Ice machines: never scoop ice with a glass, bowl, or bare hands; store the ice scoop handle-up in a clean, self-draining holder outside the ice bin; sanitize the bin gasket and chute regularly.',
+          'Storage rule: store clean pots, pans, gastronorm trays, and glasses inverted (upside down) on sanitized racks at least 15 cm (6 inches) off the deck - never stack wet pans while still damp.'
+        ]]
+      ]},
+      { num:'3.15', title:'Pulper Rules, Cutlery Traps and MARPOL Garbage Segregation', extra:true, body:[
+        ['ul',[
+          'Pulper safety: feed ONLY soft food waste into the pulper trough; check the magnetic cutlery trap so forks, spoons, and knives never enter the grinder.',
+          'Never put in pulper: large beef/pork bones, hard seafood shells, corn husks, pineapple crowns, plastic wrap, gloves, rags, glass, cans, or crockery - take these to the Garbage Room.',
+          'MARPOL Annex V: segregate food waste, plastics, paper/cardboard, metal cans, glass, and used cooking oil into designated ship bins; zero discharge of plastic or unauthorized waste overboard.'
+        ]]
+      ]},
+      { num:'3.16', title:'Allergen Cross-Contact and Chemical Discipline in the Galley', extra:true, body:[
+        ['ul',[
+          'Allergen tools: purple cutting boards, purple tongs, and allergen-free pans must be washed, rinsed, sanitized, and air-dried separately to prevent cross-contact with gluten, nuts, dairy, or shellfish.',
+          'Chemical separation: never place Three-Bucket pails, spray bottles, or green scouring pads on food prep counters; clearly label every spray bottle and lock chemicals in the galley chemical locker after use.',
+          'Sanitizer testing: check chlorine (100-110 ppm) with chlorine test strips every 2 hours or whenever water looks cloudy/greasy, because food soil neutralizes chlorine.'
+        ]]
+      ]},
+      { num:'3.17', title:'Galley Fire Safety, Hood Baffles and Rough-Seas Securing', extra:true, body:[
+        ['ul',[
+          'Hood baffle filters: remove and degrease galley exhaust hood filters on schedule so grease buildup cannot ignite above stoves and fryers.',
+          'Grease fire response: turn off heat/power if safe, pull fire alarm, and use a Class K/F wet-chemical extinguisher or fire blanket - NEVER throw water on burning cooking oil.',
+          'Heavy weather (sea-fastening): fit fiddle rails (sea-rails) on stoves, lock wheels on plate trolleys and dish racks, lower high stacks of china, and keep galley exits clear.'
+        ]]
       ]}
     ] },
     'Laundry': { label: 'Part 4 · Laundry', badge: 'Laundry', items: [
@@ -1633,6 +1977,48 @@ const Auth = (() => {
           'Keep clean linen and dirty linen apart.',
           'Clean the dryer lint filter to reduce fire risk.',
           'Report lost or damaged guest items at once.'
+        ]]
+      ]},
+      { num:'4.15', title:'GI Outbreak (Norovirus) and Biohazard Linen Protocol', extra:true, body:[
+        ['ul',[
+          'Water-soluble bags: linen from isolated GI (Norovirus) or medical cabins arrives in sealed red or yellow water-soluble (alginate) bags inside an outer color-coded bag.',
+          'Never open or shake: wear full PPE (gloves, disposable apron, mask) and load the sealed water-soluble bag directly into the washer - never open, sort, or shake infectious linen.',
+          'Thermal & chemical disinfection: run the dedicated biohazard cycle at minimum 71 C (160 F) for at least 25 minutes with approved disinfectant/bleach, then sanitize the laundry trolley and wash hands.'
+        ]]
+      ]},
+      { num:'4.16', title:'Clean vs Dirty Workflow Segregation (USPH)', extra:true, body:[
+        ['ul',[
+          'One-way flow: maintain strict separation between the dirty sorting area and the clean finishing/folding area so bacteria cannot transfer back onto clean sheets or napkins.',
+          'Dedicated trolleys: use clearly marked "SOILED" trolleys for dirty linen and sanitized "CLEAN" trolleys (with clean liners/covers) for washed linen - never swap them without full disinfection.',
+          'Hand & PPE hygiene: remove dirty-side gloves and rubber apron and wash hands for 20 seconds before moving to the clean mangler, folding, or packing stations.'
+        ]]
+      ]},
+      { num:'4.17', title:'International Care Label Symbols and Fabric Protection', extra:true, body:[
+        ['ul',[
+          'Washtub symbol: numbers or dots show max water temp (1 dot = 30 C cold, 2 dots = 40 C warm, 3 dots = 60 C hot); a hand in the tub means hand-wash only; a crossed-out tub means DO NOT wash with water.',
+          'Triangle (bleach): empty triangle = any bleach allowed; diagonal stripes = oxygen/non-chlorine bleach only; solid crossed-out triangle = no bleach.',
+          'Circle (dry clean) & Square (dryer): circle with P or F = professional dry clean; circle with X = do not dry clean; square with circle and X = do not tumble dry (hang or flat dry to prevent shrinking).'
+        ]]
+      ]},
+      { num:'4.18', title:'Dryer Fire Prevention, Lint Control and Oily Galley Rags', extra:true, body:[
+        ['ul',[
+          'SOLAS fire risk: ship laundries are high-risk fire zones; clean dryer lint screens before/after every cycle and vacuum lint ducts on schedule.',
+          'Spontaneous combustion: galley cloths, waiter towels, and spa towels contaminated with cooking oil or massage oil can self-ignite even after washing if piled hot.',
+          'Cool-down rule: wash oily rags on a heavy degreasing cycle, always let dryers complete the full cool-down cycle, unload immediately, and never leave damp/hot oily textiles stacked overnight in trolleys.'
+        ]]
+      ]},
+      { num:'4.19', title:'Mangler, Steam Press Safety and Lockout / Tagout', extra:true, body:[
+        ['ul',[
+          'Flatwork ironer (mangler): test the emergency finger-guard safety bar at the start of every shift; feed sheets with flat palms (never push fingers near rollers) and wear no loose jewelry or lanyards.',
+          'Steam press: use both two-hand safety buttons so hands are clear of the hot head, and watch steam vents to prevent burns.',
+          'Jammed linen: hit the Emergency Stop and apply Lockout / Tagout (LOTO) with the supervisor/engineer before reaching inside any washer, dryer, or mangler roller.'
+        ]]
+      ]},
+      { num:'4.20', title:'Guest Valet Inspection, Claims Prevention and VIP Turnaround', extra:true, body:[
+        ['ul',[
+          'Receiving check: verify cabin number, item count, service tier (Same-day / Express / Regular), pocket contents (pens, lipstick, tissues, cash, passports), and existing tears, missing buttons, or color-bleed risk.',
+          'Hold before washing: if a luxury garment has a "Dry Clean Only" label, pre-existing damage, or risky dye, DO NOT wash it yet - notify the Laundry Master and Stateroom Attendant to get guest confirmation.',
+          'Three-point QC: count and inspect at intake, before pressing, and at final packaging on hangers/tissue boxes so zero items go to the wrong cabin.'
         ]]
       ]}
     ] }
@@ -1784,12 +2170,25 @@ const Auth = (() => {
   }
 
   function setRole(role) {
+    const changed = activeRole !== role;
     activeRole = role;
     Auth.setProfile('role', role);
     $$('.role[data-role]').forEach(r => r.setAttribute('aria-checked', String(r.dataset.role === role)));
     $$('.js-role-name').forEach(el => el.textContent = role);
+    const fcOpt = $('#fc-opt-myrole');
+    if (fcOpt) fcOpt.textContent = `My role (General + ${role})`;
+    const qzOpt = $('#quiz-opt-myrole');
+    if (qzOpt) qzOpt.textContent = `My role Exam (General + ${role})`;
+    const ivOpt = $('#iv-opt-myrole');
+    if (ivOpt) ivOpt.textContent = `My role (General + ${role})`;
     showRolePanel(role);
     updateProgressUI();
+    if (changed && typeof clearJustFinishedExam === 'function') clearJustFinishedExam();
+    if (typeof rebuildFcView === 'function') rebuildFcView(false);
+    if (typeof buildQuizDeck === 'function') buildQuizDeck();
+    if (typeof applyIvFilter === 'function') applyIvFilter(ivFilter);
+    if (typeof renderExamUI === 'function') renderExamUI();
+    if (typeof renderHomeStats === 'function') renderHomeStats();
   }
   $$('.role[data-role]').forEach(btn => btn.addEventListener('click', () => setRole(btn.dataset.role)));
   $$('[data-pick-role]').forEach(btn => btn.addEventListener('click', () => showRolePanel(btn.dataset.pickRole)));
@@ -1933,39 +2332,117 @@ const Auth = (() => {
   if (searchInput) searchInput.addEventListener('input', filterMateri);
   $$('.js-clear-search').forEach(b => b.addEventListener('click', () => { searchInput.value = ''; filterMateri(); searchInput.focus(); }));
 
-  /* --- 4. Flashcards --- */
+  /* --- 4. Flashcards (Role-filtered + Unlearned mode) --- */
   const cards = [
-    { role: 'Storekeeper', term: 'FIFO', ans: 'First In, First Out. The item that came first goes out first.', badge: 'check' },
-    { role: 'General', term: 'Three-Bucket System', ans: 'Red = WASH (warm water + soap), Grey = RINSE (warm water), White = SANITIZE (warm water + chlorine).', badge: '' },
-    { role: 'General', term: 'PPE', ans: 'Personal Protective Equipment: goggles (eyes), gloves (hands), safety shoes (feet).', badge: '' },
-    { role: 'Galley Steward', term: 'Chlorine & Final Rinse', ans: 'Chlorine: 100–110 ppm. Dishwasher final rinse: 180 °F.', badge: 'check' },
-    { role: 'General', term: 'Handwashing', ans: 'Wet hands, add soap, scrub at least 20 seconds, rinse, dry with a paper towel.', badge: 'additional' },
-    { role: 'Storekeeper', term: 'MSDS', ans: 'Material Safety Data Sheet - the document for every chemical: hazards, first aid, spill control, and required PPE. Read it before using any chemical.', badge: '' },
-    { role: 'Storekeeper', term: 'Use by vs Best before', ans: 'Use by = safety limit, do not use after. Best before = quality only, often still safe but check first.', badge: '' },
-    { role: 'Storekeeper', term: 'Fire Classes', ans: 'A = solid (wood, paper). B = liquid (oil, paint). C = electrical. D = metal. K/F = cooking oil. Water only for Class A.', badge: 'check' },
-    { role: 'Storekeeper', term: '1 lb in grams', ans: '1 lb = 454 g. 1 oz = 28 g. 1 kg = 1000 g.', badge: '' },
-    { role: 'Storekeeper', term: 'Freezer in Fahrenheit', ans: '-18 C = about 0 F. Convert with F = (C x 9 / 5) + 32.', badge: 'check' },
-    { role: 'Storekeeper', term: 'Reject tag', ans: 'Label the rejected item and move it to the quarantine area. Record and report - never argue with the supplier.', badge: '' },
-    { role: 'Storekeeper', term: 'Storeroom Temperatures', ans: 'Freezer: -23 to -18 C (-10 to 0 F). Chiller: 0 to 4 C (32 to 40 F, USPH max 5 C / 41 F). Dry store: 10 to 15 C (up to 21 C / 70 F), dry and ventilated.', badge: 'check' },
-    { role: 'Storekeeper', term: 'USPH 6-Inch Rule', ans: 'Keep all food, pallets, and boxes at least 15 cm (6 inches) off the deck and away from walls for airflow, cleaning, and pest inspection.', badge: 'additional' },
+    // General (6)
+    { role: 'General', term: 'Three-Bucket System', ans: 'Red = WASH (warm water + soap), Grey = RINSE (warm water), White = SANITIZE (warm water + chlorine 100–110 ppm).', badge: '' },
+    { role: 'General', term: 'PPE', ans: 'Personal Protective Equipment: goggles (eyes), gloves (hands), safety shoes (feet), and apron/ear plugs as required by the task.', badge: '' },
+    { role: 'General', term: 'Handwashing (USPH)', ans: 'Wet hands with warm water, apply soap, scrub for at least 20 seconds, rinse thoroughly, and dry with a single-use paper towel.', badge: 'additional' },
+    { role: 'General', term: 'Temperature Danger Zone', ans: '41–135 °F (5–57 °C) — bacteria multiply rapidly here. Keep cold food at 41 °F (5 °C) or below and hot food at 135 °F (57 °C) or above.', badge: 'additional' },
+    { role: 'General', term: 'General Emergency Alarm', ans: '7 short blasts followed by 1 long blast. Stay calm, walk quickly (never run), and report to your assigned muster station.', badge: 'additional' },
+    { role: 'General', term: 'STCW', ans: 'Standards of Training, Certification and Watchkeeping — mandatory basic safety training for all seafarers (survival, fire fighting, first aid, personal safety).', badge: 'additional' },
+    // Storekeeper (14)
+    { role: 'Storekeeper', term: 'FIFO', ans: 'First In, First Out. The stock that arrived earliest goes out first.', badge: 'check' },
     { role: 'Storekeeper', term: 'FEFO vs FIFO', ans: 'FEFO = First Expired, First Out (earliest expiry used first). FIFO = First In, First Out (oldest delivery used first). Always check expiry dates.', badge: 'check' },
+    { role: 'Storekeeper', term: 'MSDS', ans: 'Material Safety Data Sheet — the safety sheet for every chemical: hazards, PPE, first aid, and spill control. Read it before using any chemical.', badge: '' },
+    { role: 'Storekeeper', term: 'Use by vs Best before', ans: 'Use by = food safety limit, never use after this date. Best before = quality date, inspect before use.', badge: '' },
+    { role: 'Storekeeper', term: 'Fire Classes', ans: 'A = solid (wood, paper). B = liquid (oil, paint). C = electrical. D = metal. K/F = cooking oil/fat. Water is only for Class A.', badge: 'check' },
+    { role: 'Storekeeper', term: '1 lb in grams', ans: '1 lb = 454 g. 1 oz = 28 g. 1 kg = 1000 g (2.2 lb).', badge: '' },
+    { role: 'Storekeeper', term: 'Freezer in Fahrenheit', ans: '−18 °C = about 0 °F. Convert with °F = (°C × 9 / 5) + 32.', badge: 'check' },
+    { role: 'Storekeeper', term: 'Reject Tag & Quarantine', ans: 'Attach a REJECTED / DO NOT USE tag, isolate in the quarantine area, record on the Discrepancy Report, and notify the Provision Master.', badge: '' },
+    { role: 'Storekeeper', term: 'Storeroom Temperatures', ans: 'Freezer: −23 to −18 °C (−10 to 0 °F). Chiller: 0 to 4 °C (32 to 40 °F, USPH max 5 °C / 41 °F). Dry store: 10 to 15 °C (up to 21 °C / 70 °F).', badge: 'check' },
+    { role: 'Storekeeper', term: 'USPH 6-Inch Rule', ans: 'Keep all food, pallets, and boxes at least 15 cm (6 inches) off the deck and away from walls for airflow, cleaning, and pest inspection.', badge: 'additional' },
     { role: 'Storekeeper', term: 'Safe Lifting Technique', ans: 'Max ~27 kg alone. Stand close, feet apart, bend knees, keep back straight, hold load close, lift with legs, pivot with feet (never twist).', badge: 'check' },
-    { role: 'Storekeeper', term: 'Bonded Stores', ans: 'High-duty alcohol, tobacco, and duty-free goods locked and sealed by Customs in port. Never break a customs seal; keep broken bottle necks for audit.', badge: 'additional' },
-    { role: 'Storekeeper', term: 'Thermometer Calibration', ans: 'Ice-point method: place probe in crushed ice and water; it must read 0 C (32 F). Log cold-room temperatures at least twice daily.', badge: 'additional' },
-    { role: 'Storekeeper', term: 'MARPOL Annex V', ans: 'Ship garbage regulation: segregate cardboard, plastic, food waste, glass, cans, and hazardous waste into color bins. Never throw anything overboard.', badge: 'additional' }
+    { role: 'Storekeeper', term: 'Bonded Stores', ans: 'High-duty alcohol, tobacco, and duty-free goods locked and sealed by Customs in port. Never break a customs seal; save broken bottle necks for audit.', badge: 'additional' },
+    { role: 'Storekeeper', term: 'Thermometer Calibration', ans: 'Ice-point method: place probe in crushed ice and water; it must read 0 °C (32 °F). Log cold-room temperatures at least twice daily.', badge: 'additional' },
+    { role: 'Storekeeper', term: 'MARPOL Annex V', ans: 'Ship garbage regulation: segregate cardboard, plastic, food waste, glass, cans, and hazardous waste into color bins. Never throw anything overboard.', badge: 'additional' },
+    // Galley Steward (12)
+    { role: 'Galley Steward', term: 'Chlorine & Final Rinse', ans: 'Potwash / 3-bucket chlorine sanitizer: 100–110 ppm. Dishwasher final sanitizing rinse: minimum 180 °F (82 °C).', badge: 'check' },
+    { role: 'Galley Steward', term: 'Dishwasher Temperatures', ans: 'Wash tank: 150–165 °F (target ~158 °F). Final sanitizing rinse: min 180 °F (82 °C); plate surface must reach at least 160 °F (71 °C).', badge: 'check' },
+    { role: 'Galley Steward', term: 'Potwash 3-Sink System', ans: 'Sink 1: WASH (warm soapy water ~110 °F). Sink 2: RINSE (warm clean water ~110 °F). Sink 3: SANITIZE (100–110 ppm chlorine or 171 °F hot water), then air dry.', badge: 'check' },
+    { role: 'Galley Steward', term: 'Heat-Sensitive Test Strip', ans: 'Thermal Temp-Tape placed on a plate/rack before running the dishwasher — turns white to black at 160 °F (71 °C) to prove USPH sanitization; log before each meal.', badge: 'additional' },
+    { role: 'Galley Steward', term: 'Cutting Board Colors', ans: 'Red = raw meat, Yellow = poultry, Blue = fish/seafood, Green = vegetables/fruit, Brown = cooked meat, White = dairy, Purple = allergen-free.', badge: 'check' },
+    { role: 'Galley Steward', term: 'Purple Allergen Tools', ans: 'Used strictly for allergen-free orders. Wash, rinse, sanitize, and air-dry separately to prevent cross-contact with nuts, gluten, dairy, or shellfish.', badge: 'additional' },
+    { role: 'Galley Steward', term: 'Three Galley Wash Methods', ans: 'Restaurant plates/glasses = Dishwash machine. Kitchen pans/utensils = 3-sink Potwash. Large fixed kitchen appliances = Three-bucket system.', badge: '' },
+    { role: 'Galley Steward', term: 'Pulper Rules', ans: 'Feed ONLY soft food scraps. Check the magnet cutlery trap; NEVER put bones, hard shells, corn husks, plastic, gloves, rags, or glass into the pulper.', badge: 'additional' },
+    { role: 'Galley Steward', term: 'Dry System (Air Dry)', ans: 'Always let sanitized dishes, pots, and cutting boards air dry inverted on clean racks 6 inches off the deck — never wipe them with a cloth towel.', badge: '' },
+    { role: 'Galley Steward', term: 'Top-to-Bottom Cleaning', ans: 'Clean high areas first so dirt falls down: Ceiling & exhaust hoods → walls → prep tables & equipment → deck and scupper drains last.', badge: '' },
+    { role: 'Galley Steward', term: 'Class K / F Grease Fire', ans: 'Cooking oil/fat fire: switch off heat if safe, raise alarm, use Class K/F wet-chemical extinguisher or fire blanket. NEVER use water on hot oil.', badge: 'additional' },
+    { role: 'Galley Steward', term: 'Broken Glass SOP', ans: 'Wear PPE gloves, put up caution sign, sweep large shards, wipe tiny splinters with damp paper towel, dispose in the dedicated Glass Bin — never bare hands.', badge: '' },
+    // Laundry (12)
+    { role: 'Laundry', term: 'Chlorine vs Oxygen Bleach', ans: 'Chlorine bleach = white cotton/linen items only. Oxygen (color-safe) bleach = colored fabrics to prevent fading.', badge: '' },
+    { role: 'Laundry', term: 'Water-Soluble Biohazard Bag', ans: 'Red/yellow alginate bag for GI (Norovirus) or medical cabin linen. Wear PPE and load the sealed bag directly into the washer — NEVER open or shake it.', badge: 'additional' },
+    { role: 'Laundry', term: 'Thermal Linen Disinfection', ans: 'Infectious/biohazard wash cycle: minimum 71 °C (160 °F) for at least 25 minutes with approved disinfectant, followed by trolley sanitization.', badge: 'additional' },
+    { role: 'Laundry', term: 'Spot Remover Codes', ans: 'Ink = ink stains, Rust = rust, Bon = blood, Yellow = yellow stains, Quick = oil/grease, Tar = paint and tar. Test and rinse on the vacuum spotting board.', badge: '' },
+    { role: 'Laundry', term: 'Three Laundry Sorting Rules', ans: 'Sort every load by 3 factors: Fabric type (terry, cotton, linen, polyester), Color (white, bright, dark), and Soil level (light, medium, heavy) + care label.', badge: '' },
+    { role: 'Laundry', term: 'Laundry Water Temperatures', ans: 'Low: 30–40 °C (delicates/darks). Medium: 40–60 °C (colored cotton/synthetics). High: 60–80 °C (white sheets, towels, heavy galley soil).', badge: 'check' },
+    { role: 'Laundry', term: 'Cabin & Roman Date Marking', ans: 'On guest laundry tags: normal numbers = Guest Cabin Number; Roman numerals (I, II, III, IV…) = Date/batch code. Check 3 times: intake, pre-press, final pack.', badge: '' },
+    { role: 'Laundry', term: 'Mangler Safety Guard', ans: 'Flatwork ironer for sheets/tablecloths: test the finger-guard trip bar every shift, feed linen with flat palms away from rollers, and use Lockout/Tagout for jams.', badge: 'additional' },
+    { role: 'Laundry', term: 'Dryer Spontaneous Combustion', ans: 'Clean lint filters every cycle, and NEVER leave hot oil- or grease-contaminated galley/spa towels piled up — always finish the cool-down cycle and unload at once.', badge: 'additional' },
+    { role: 'Laundry', term: 'Clean vs Dirty Trolleys', ans: 'Strict USPH one-way flow: never place clean washed linen into a soiled-linen trolley, and remove dirty-side gloves/apron + wash hands before folding.', badge: 'additional' },
+    { role: 'Laundry', term: 'Dry Cleaning Machine', ans: 'Solvent cleaning for water-sensitive garments (silk, wool suits, tuxedos, evening gowns) marked with a circle P/F or crossed-out water tub on the care label.', badge: '' },
+    { role: 'Laundry', term: 'Pre-Wash Valet Check', ans: 'Empty all pockets (pens, lipstick, tissues, passports) and hold any torn or "Dry Clean Only" guest garment — report to Laundry Master before washing.', badge: 'additional' }
   ];
+  function roleMatchesFilter(itemRole, filterVal) {
+    const r = itemRole || 'General';
+    if (filterVal === 'all') return true;
+    if (filterVal === 'my-role') return r === 'General' || r === activeRole;
+    return r === filterVal;
+  }
+
+  let fcFilter = 'my-role';
+  let fcUnknownOnly = false;
+  let fcView = [];
   let fcIdx = 0;
   const fcBtn = $('#flashcard');
 
+  function syncFcHomeTile() {
+    const rolePool = cards.filter(c => c.role === 'General' || c.role === activeRole);
+    const knownInRole = rolePool.filter(c => prog.fcKnown.includes(c.term)).length;
+    $$('.js-fc-tile').forEach(el => { el.textContent = `${rolePool.length} cards · ${knownInRole} known`; });
+  }
+
+  function rebuildFcView(keepIdx = false) {
+    const base = cards.filter(c => roleMatchesFilter(c.role, fcFilter));
+    const unlearnedCount = base.filter(c => !prog.fcKnown.includes(c.term)).length;
+    const lbl = $('#fc-unknown-lbl');
+    if (lbl) lbl.textContent = `Unlearned only (${unlearnedCount})`;
+    fcView = fcUnknownOnly ? base.filter(c => !prog.fcKnown.includes(c.term)) : base;
+    if (!keepIdx) fcIdx = 0;
+    else if (fcIdx >= fcView.length) fcIdx = 0;
+    syncFcHomeTile();
+    renderCard();
+  }
+
   function renderCard() {
-    const c = cards[fcIdx];
     fcBtn.classList.remove('is-flipped');
+    const againBtn = $('.js-fc-again'), gotBtn = $('.js-fc-got');
+    if (!fcView.length) {
+      fcBtn.setAttribute('aria-label', 'All flashcards in this filter are mastered');
+      $('.js-fc-term').textContent = 'All cards mastered!';
+      $('.js-fc-ans').textContent = 'Great job! Turn off "Unlearned only" or switch role filter to review the full deck again.';
+      $('.js-fc-pos').textContent = '0';
+      $('.js-fc-total').textContent = '0';
+      $('.js-fc-bar').style.width = '100%';
+      const roleEl = $('.js-fc-role');
+      if (roleEl) roleEl.textContent = fcFilter === 'my-role' ? activeRole : fcFilter;
+      $('.js-fc-badge').innerHTML = '';
+      const knownEl = $('.js-fc-known');
+      if (knownEl) { knownEl.hidden = false; knownEl.innerHTML = '<span class="badge badge-success"><svg class="icon"><use href="#i-check"/></svg>100% Known</span>'; }
+      if (againBtn) againBtn.disabled = true;
+      if (gotBtn) gotBtn.disabled = true;
+      syncFcHomeTile();
+      return;
+    }
+    if (againBtn) againBtn.disabled = false;
+    if (gotBtn) gotBtn.disabled = false;
+    const c = fcView[fcIdx];
     fcBtn.setAttribute('aria-label', `Card: ${c.term}. Tap to reveal answer`);
     $('.js-fc-term').textContent = c.term;
     $('.js-fc-ans').textContent = c.ans;
     $('.js-fc-pos').textContent = String(fcIdx + 1);
-    $('.js-fc-total').textContent = String(cards.length);
-    $('.js-fc-bar').style.width = `${((fcIdx + 1) / cards.length) * 100}%`;
+    $('.js-fc-total').textContent = String(fcView.length);
+    $('.js-fc-bar').style.width = `${((fcIdx + 1) / fcView.length) * 100}%`;
     const roleEl = $('.js-fc-role');
     if (roleEl) roleEl.textContent = c.role || 'General';
     const known = prog.fcKnown.includes(c.term);
@@ -1980,73 +2457,162 @@ const Auth = (() => {
       knownEl.hidden = !known;
       knownEl.innerHTML = known ? '<span class="badge badge-success"><svg class="icon"><use href="#i-check"/></svg>Known</span>' : '';
     }
-    $$('.js-fc-tile').forEach(el => { el.textContent = `${cards.length} cards · ${prog.fcKnown.length} known`; });
+    syncFcHomeTile();
   }
   fcBtn.addEventListener('click', () => {
     const flipped = fcBtn.classList.toggle('is-flipped');
     fcBtn.setAttribute('aria-label', flipped ? 'Answer shown. Tap to flip back to term' : 'Flashcard. Tap to reveal answer');
   });
-  function fcNext() { fcIdx = (fcIdx + 1) % cards.length; renderCard(); }
+  function fcNext() { if (!fcView.length) return; fcIdx = (fcIdx + 1) % fcView.length; renderCard(); }
   $('.js-fc-got').addEventListener('click', () => {
-    const term = cards[fcIdx].term;
+    if (!fcView.length) return;
+    const term = fcView[fcIdx].term;
     if (!prog.fcKnown.includes(term)) { prog.fcKnown.push(term); saveProgress(); }
-    fcNext();
+    if (fcUnknownOnly) rebuildFcView(true);
+    else fcNext();
   });
   $('.js-fc-again').addEventListener('click', () => {
-    const term = cards[fcIdx].term;
+    if (!fcView.length) return;
+    const term = fcView[fcIdx].term;
     const i = prog.fcKnown.indexOf(term);
     if (i >= 0) { prog.fcKnown.splice(i, 1); saveProgress(); }
-    fcNext();
+    if (fcUnknownOnly) rebuildFcView(true);
+    else fcNext();
   });
   $$('.js-fc-skip').forEach(b => b.addEventListener('click', fcNext));
-  $$('.js-fc-prev').forEach(b => b.addEventListener('click', () => { fcIdx = (fcIdx - 1 + cards.length) % cards.length; renderCard(); }));
-  renderCard();
+  $$('.js-fc-prev').forEach(b => b.addEventListener('click', () => {
+    if (!fcView.length) return;
+    fcIdx = (fcIdx - 1 + fcView.length) % fcView.length;
+    renderCard();
+  }));
+  $('#fc-filter')?.addEventListener('change', e => { fcFilter = e.target.value; rebuildFcView(false); });
+  $('#fc-unknown-only')?.addEventListener('click', () => {
+    fcUnknownOnly = !fcUnknownOnly;
+    $('#fc-unknown-only').setAttribute('aria-pressed', String(fcUnknownOnly));
+    rebuildFcView(false);
+  });
+  rebuildFcView(false);
 
-  /* --- 5. Quiz --- */
+  /* --- 5. Quiz (Role-filtered + Shuffle Q & A: 6 General + 16 per role = 54 total) --- */
   const quiz = [
-    { topic: '1.9 Three-Bucket System', q: 'Which bucket is used to SANITIZE in the three-bucket system?', opts: ['Red bucket', 'Grey bucket', 'White bucket', 'Blue bucket'], ans: 2, exp: 'White bucket uses warm water and chlorine to sanitize. Red is wash, Grey is rinse.' },
-    { topic: '1.8 PPE', q: 'Which PPE protects your eyes from chemicals and splashes?', opts: ['Safety shoes', 'Goggles', 'Gloves', 'Apron'], ans: 1, exp: 'Goggles protect eyes; gloves protect hands; safety shoes protect feet.' },
-    { topic: '1.13 Food Temperature Safety', q: 'What is the temperature DANGER ZONE where bacteria grow rapidly?', opts: ['0 to 4 C (32–40 F)', '5 to 57 C (41–135 F)', '-23 to -18 C (-10–0 F)', '74 to 100 C (165–212 F)'], ans: 1, exp: 'The USPH temperature danger zone is 41–135 °F (5–57 °C). Keep cold food at 41 °F (5 °C) or lower and hot food at 135 °F (57 °C) or higher.' },
-    { topic: '1.15 Ship Safety', q: 'What is the ship’s General Emergency Alarm signal?', opts: ['3 long blasts', 'Continuous ringing for 10 seconds', '7 short blasts followed by 1 long blast', '2 short blasts and 2 long blasts'], ans: 2, exp: '7 short blasts and 1 long blast signals the General Emergency Alarm — proceed calmly to your assigned muster station.' },
-    { topic: '3.5 Temperatures & Chlorine', q: 'What is the chlorine level in the potwash sink?', opts: ['50–60 ppm', '100–110 ppm', '200–250 ppm', '10–20 ppm'], ans: 1, exp: 'Chlorine level is 100–110 ppm. Always check company standard on board.' },
-    { topic: '3.9 Cutting Boards', q: 'Which cutting board color is used for fish and seafood?', opts: ['Red', 'Green', 'Blue', 'Yellow'], ans: 2, exp: 'Blue is for fish and seafood. Red is raw meat; Green is vegetables and fruit.' },
-    { topic: '2.5 Storeroom Temperatures', q: 'What are the standard temperatures for Freezer, Dairy Chiller, and Dry Room?', opts: ['Freezer -5 C, Dairy 10 C, Dry 25 C', 'Freezer -23 to -18 C, Dairy 2 to 4 C, Dry 10 to 15 C', 'Freezer 0 C, Dairy 8 C, Dry 30 C', 'Freezer -10 C, Dairy -2 C, Dry 5 C'], ans: 1, exp: 'Freezer runs at -23 to -18 °C (-10 to 0 °F), Dairy chiller at 2 to 4 °C (all high-risk cold food ≤ 5 °C / 41 °F), and Dry store at 10 to 15 °C (up to 21 °C).' },
-    { topic: '2.6 Receiving Goods', q: 'You receive a pallet of flour infested with insects during loading. What is your FIRST action?', opts: ['Accept it and wash the bags', 'Store it in the dry room and tell the chef later', 'Isolate it in the quarantine area, reject the lot, tag it, and report to the Provision Master', 'Throw it overboard immediately'], ans: 2, exp: 'Immediately isolate insect-infested goods away from clean stock, reject and tag the lot, record on the Discrepancy Report, and notify the Provision Master.' },
-    { topic: '2.9 Stock Rotation', q: 'Milk A arrived Monday (expires 20 May). Milk B arrived Tuesday (expires 15 May). Under FEFO, which do you issue first?', opts: ['Milk A', 'Milk B', 'Either one', 'Mix both together'], ans: 1, exp: 'FEFO (First Expired, First Out) issues Milk B first because 15 May expires earlier than 20 May.' },
-    { topic: '2.16 Safe Lifting', q: 'Which technique is CORRECT when lifting and packing heavy boxes in a ship storeroom?', opts: ['Bend your waist with straight legs and twist onto the shelf', 'Bend knees, keep back straight, hold box close, lift with legs, and store heavy boxes on bottom shelves', 'Carry 45 kg alone to save time on loading day', 'Stack the heaviest boxes on the top shelf'], ans: 1, exp: 'Bend your knees, keep your back straight, lift with your leg muscles, pivot with your feet (never twist), use a pallet truck/partner over 27 kg, and place heavy items on low shelves.' },
-    { topic: '2.21 MSDS', q: 'Where can you find the MSDS for a chemical?', opts: ['In the chemical room or from your supervisor', 'Inside the food freezer', 'On the guest deck', 'In the cabin bathroom'], ans: 0, exp: 'MSDS sheets are kept in the chemical room or from your supervisor. Read them before using any chemical.' },
-    { topic: '2.22 Reject Checklist', q: 'Which delivery should you REJECT?', opts: ['A can that is clean and sealed', 'A can that is swollen and badly dented', 'A box with a clear label', 'A cold delivery at 4 C'], ans: 1, exp: 'Swollen, rusty, or badly dented cans can mean a botulism risk. Always reject, record, and report.' },
-    { topic: '2.23 Fire Safety', q: 'Which extinguisher is safe for an ELECTRICAL fire (Class C)?', opts: ['Water jet', 'CO2 or dry powder', 'Fire blanket only', 'Foam with water'], ans: 1, exp: 'CO2 and dry powder are safe for electrical fires. Water conducts electricity and must never be used.' },
-    { topic: '2.23 Fire Safety', q: 'A cooking oil fire in the galley is which class?', opts: ['Class A', 'Class B', 'Class K/F', 'Class D'], ans: 2, exp: 'Cooking oil and fat fires are Class K/F. Never use water - it causes a violent flare-up.' },
-    { topic: '2.24 Expiry Dates', q: 'What does USE BY mean?', opts: ['Best quality until this date', 'A safety limit - do not use after this date', 'Only for shop display', 'Same as Best Before'], ans: 1, exp: 'Use by is a safety limit. Best before is only about quality.' },
-    { topic: '2.25 Unit of Measure', q: 'How many grams is 1 pound (lb)?', opts: ['100 g', '28 g', '454 g', '1000 g'], ans: 2, exp: '1 lb = 454 g. 1 oz = 28 g. 1 kg = 1000 g.' },
-    { topic: '2.25 Unit of Measure', q: 'Convert -18 C to Fahrenheit.', opts: ['About 0 F', 'About 10 F', 'About 32 F', 'About 45 F'], ans: 0, exp: 'F = (C x 9 / 5) + 32 = (-18 x 9 / 5) + 32 = about 0 F. That is the freezer standard.' },
-    { topic: '2.26 Recipe Measures', q: 'How many tablespoons are in 1/4 cup?', opts: ['2', '4', '8', '16'], ans: 1, exp: '4 tablespoons = 1/4 cup. Also: 3 teaspoons = 1 tablespoon, 16 oz = 1 pound.' },
-    { topic: '2.27 USPH & VSP Compliance', q: 'Under USPH / VSP rules, what is the minimum clearance off the deck for stored food?', opts: ['2 cm (1 inch)', '5 cm (2 inches)', '15 cm (6 inches)', '50 cm (20 inches)'], ans: 2, exp: 'All food, boxes, and pallets must be kept at least 15 cm (6 inches) off the deck and away from walls for airflow, cleaning, and pest inspection.' },
-    { topic: '2.28 Provisioning & Discrepancies', q: 'During turnaround loading, in what order should deliveries be put away into storerooms?', opts: ['Dry goods first, then produce, then frozen', 'Frozen first, then chilled/dairy/meat, then produce, then dry goods', 'Chemicals first, then dry goods, then frozen', 'Any order is fine'], ans: 1, exp: 'Protect the cold chain: put away Frozen items first, Chilled/Dairy/Meat second, Fresh Produce third, and Dry/Hotel stores last.' },
-    { topic: '2.29 Bonded Stores', q: 'What must you do if a bottle of liquor accidentally breaks inside the Bonded Store?', opts: ['Sweep it into the bin and say nothing', 'Drink or discard it without paperwork', 'Keep the sealed bottle neck/cap, record it in the breakage log, and report to the Provision Master', 'Break the port customs seal to replace it'], ans: 2, exp: 'Bonded stores are strictly audited by Customs and Finance. Always save the sealed bottle neck/cap as physical proof and log the breakage.' },
-    { topic: '2.30 Allergens & Chemical Storage', q: 'How should liquid chemicals and dry powder chemicals be arranged inside the chemical locker?', opts: ['Liquids on top shelves above dry powders', 'Mixed together with dry food', 'Liquids on bottom shelves with spill trays, dry powders above, and acids separated from alkalis', 'Stored on the floor blocking the eyewash'], ans: 2, exp: 'Store liquids on low shelves with secondary spill containment so leaks cannot drip onto dry chemicals, and always separate acids from chlorine/alkalis.' }
+    // General (6)
+    { role: 'General', topic: '1.9 Three-Bucket System', q: 'Which bucket is used to SANITIZE in the three-bucket system?', opts: ['Red bucket', 'Grey bucket', 'White bucket', 'Blue bucket'], ans: 2, exp: 'White bucket uses warm water and chlorine (100–110 ppm) to sanitize. Red is wash, Grey is rinse.' },
+    { role: 'General', topic: '1.8 PPE', q: 'Which PPE protects your eyes from chemicals and splashes?', opts: ['Safety shoes', 'Goggles', 'Gloves', 'Apron'], ans: 1, exp: 'Goggles protect eyes; gloves protect hands; safety shoes protect feet.' },
+    { role: 'General', topic: '1.3 Handwashing', q: 'Under USPH hygiene standards, what is the minimum time you must scrub your hands with soap?', opts: ['5 seconds', '10 seconds', 'At least 20 seconds', 'Only rinse with cold water'], ans: 2, exp: 'Wet hands with warm water, apply soap, scrub for at least 20 seconds (palms, backs, between fingers, thumbs, nails), rinse, and dry with a single-use paper towel.' },
+    { role: 'General', topic: '1.13 Food Temperature Safety', q: 'What is the temperature DANGER ZONE where bacteria grow rapidly?', opts: ['0 to 4 C (32–40 F)', '5 to 57 C (41–135 F)', '-23 to -18 C (-10–0 F)', '74 to 100 C (165–212 F)'], ans: 1, exp: 'The USPH temperature danger zone is 41–135 °F (5–57 °C). Keep cold food at 41 °F (5 °C) or lower and hot food at 135 °F (57 °C) or higher.' },
+    { role: 'General', topic: '1.14 Norovirus & Illness', q: 'You wake up before your shift with vomiting and diarrhea (possible Norovirus). What MUST you do?', opts: ['Take medicine quietly and report to your work station', 'Use alcohol hand gel only and keep working', 'Do NOT report to work — inform your supervisor and report to the ship Medical Center immediately', 'Wait until the end of your shift to tell someone'], ans: 2, exp: 'Norovirus spreads rapidly on ships. Never work with GI symptoms — report to the Medical Center immediately, and wash hands with soap and water (hand gel alone is not enough).' },
+    { role: 'General', topic: '1.15 Ship Safety', q: 'What is the ship’s General Emergency Alarm signal?', opts: ['3 long blasts', 'Continuous ringing for 10 seconds', '7 short blasts followed by 1 long blast', '2 short blasts and 2 long blasts'], ans: 2, exp: '7 short blasts and 1 long blast signals the General Emergency Alarm — proceed calmly to your assigned muster station.' },
+    // Storekeeper (16)
+    { role: 'Storekeeper', topic: '2.5 Storeroom Temperatures', q: 'What are the standard temperatures for Freezer, Dairy Chiller, and Dry Room?', opts: ['Freezer -5 C, Dairy 10 C, Dry 25 C', 'Freezer -23 to -18 C, Dairy 2 to 4 C, Dry 10 to 15 C', 'Freezer 0 C, Dairy 8 C, Dry 30 C', 'Freezer -10 C, Dairy -2 C, Dry 5 C'], ans: 1, exp: 'Freezer runs at -23 to -18 °C (-10 to 0 °F), Dairy chiller at 2 to 4 °C (all high-risk cold food ≤ 5 °C / 41 °F), and Dry store at 10 to 15 °C (up to 21 °C).' },
+    { role: 'Storekeeper', topic: '2.6 Receiving Goods', q: 'You receive a pallet of flour infested with insects during loading. What is your FIRST action?', opts: ['Accept it and wash the bags', 'Store it in the dry room and tell the chef later', 'Isolate it in the quarantine area, reject the lot, tag it, and report to the Provision Master', 'Throw it overboard immediately'], ans: 2, exp: 'Immediately isolate insect-infested goods away from clean stock, reject and tag the lot, record on the Discrepancy Report, and notify the Provision Master.' },
+    { role: 'Storekeeper', topic: '2.9 Stock Rotation', q: 'Milk A arrived Monday (expires 20 May). Milk B arrived Tuesday (expires 15 May). Under FEFO, which do you issue first?', opts: ['Milk A', 'Milk B', 'Either one', 'Mix both together'], ans: 1, exp: 'FEFO (First Expired, First Out) issues Milk B first because 15 May expires earlier than 20 May.' },
+    { role: 'Storekeeper', topic: '2.16 Safe Lifting', q: 'Which technique is CORRECT when lifting and packing heavy boxes in a ship storeroom?', opts: ['Bend your waist with straight legs and twist onto the shelf', 'Bend knees, keep back straight, hold box close, lift with legs, and store heavy boxes on bottom shelves', 'Carry 45 kg alone to save time on loading day', 'Stack the heaviest boxes on the top shelf'], ans: 1, exp: 'Bend your knees, keep your back straight, lift with your leg muscles, pivot with your feet (never twist), use a pallet truck/partner over 27 kg, and place heavy items on low shelves.' },
+    { role: 'Storekeeper', topic: '2.21 MSDS', q: 'Where can you find the MSDS for a chemical?', opts: ['In the chemical room or from your supervisor', 'Inside the food freezer', 'On the guest deck', 'In the cabin bathroom'], ans: 0, exp: 'MSDS sheets are kept in the chemical room or from your supervisor. Read them before using any chemical.' },
+    { role: 'Storekeeper', topic: '2.22 Reject Checklist', q: 'Which delivery should you REJECT?', opts: ['A can that is clean and sealed', 'A can that is swollen and badly dented', 'A box with a clear label', 'A cold delivery at 4 C'], ans: 1, exp: 'Swollen, rusty, or badly dented cans can mean a botulism risk. Always reject, record, and report.' },
+    { role: 'Storekeeper', topic: '2.23 Fire Safety', q: 'Which extinguisher is safe for an ELECTRICAL fire (Class C)?', opts: ['Water jet', 'CO2 or dry powder', 'Fire blanket only', 'Water bucket'], ans: 1, exp: 'CO2 and dry powder are safe for live electrical fires. Water conducts electricity and must never be used.' },
+    { role: 'Storekeeper', topic: '2.23 Fire Safety', q: 'A cooking oil fire in the galley belongs to which fire class?', opts: ['Class A', 'Class B', 'Class K/F', 'Class D'], ans: 2, exp: 'Cooking oil and fat fires are Class K/F. Never use water — it causes an explosive steam flare-up.' },
+    { role: 'Storekeeper', topic: '2.24 Expiry Dates', q: 'What does a USE BY date mean on food packaging?', opts: ['Best quality until this date, still safe after', 'A strict food safety limit — never use after this date', 'Only for supermarket display', 'Same as packing date'], ans: 1, exp: 'Use by is a food safety deadline. Best before refers to peak quality only.' },
+    { role: 'Storekeeper', topic: '2.25 Unit of Measure', q: 'How many grams are in 1 pound (lb)?', opts: ['100 g', '28 g', '454 g', '1000 g'], ans: 2, exp: '1 lb = 454 g. 1 oz = 28 g. 1 kg = 1000 g (2.2 lb).' },
+    { role: 'Storekeeper', topic: '2.25 Unit of Measure', q: 'Convert −18 °C (standard ship freezer) to Fahrenheit.', opts: ['About 0 °F', 'About 10 °F', 'About 32 °F', 'About 45 °F'], ans: 0, exp: '°F = (°C × 9 / 5) + 32 = (−18 × 9 / 5) + 32 = −0.4 °F (about 0 °F).' },
+    { role: 'Storekeeper', topic: '2.26 Recipe Measures', q: 'How many tablespoons are in 1/4 cup?', opts: ['2', '4', '8', '16'], ans: 1, exp: '4 tablespoons = 1/4 cup. Also: 3 teaspoons = 1 tablespoon, 16 oz = 1 pound.' },
+    { role: 'Storekeeper', topic: '2.27 USPH & VSP Compliance', q: 'Under USPH / VSP rules, what is the minimum clearance off the deck for stored food?', opts: ['2 cm (1 inch)', '5 cm (2 inches)', '15 cm (6 inches)', '50 cm (20 inches)'], ans: 2, exp: 'All food, boxes, and pallets must sit at least 15 cm (6 inches) off the deck and away from walls.' },
+    { role: 'Storekeeper', topic: '2.28 Provisioning & Discrepancies', q: 'During turnaround loading, in what order should deliveries be put away into storerooms?', opts: ['Dry goods first, then produce, then frozen', 'Frozen first, then chilled/dairy/meat, then produce, then dry goods', 'Chemicals first, then dry goods, then frozen', 'Any order is fine'], ans: 1, exp: 'Protect the cold chain: Frozen first, Chilled/Dairy/Meat second, Fresh Produce third, and Dry/Hotel stores last.' },
+    { role: 'Storekeeper', topic: '2.29 Bonded Stores', q: 'What must you do if a bottle of liquor accidentally breaks inside the Bonded Store?', opts: ['Sweep it into the bin and say nothing', 'Discard it without paperwork', 'Keep the sealed bottle neck/cap, record it in the breakage log, and report to the Provision Master', 'Break the port customs seal to replace it'], ans: 2, exp: 'Bonded stores are audited by Customs and Finance. Always save the sealed bottle neck/cap as physical proof and log it.' },
+    { role: 'Storekeeper', topic: '2.30 Allergens & Chemical Storage', q: 'How should liquid chemicals and dry powder chemicals be arranged inside the chemical locker?', opts: ['Liquids on top shelves above dry powders', 'Mixed together with dry food', 'Liquids on bottom shelves with spill trays, dry powders above, and acids separated from alkalis', 'Stored on the floor blocking the eyewash'], ans: 2, exp: 'Store liquids low on spill trays so leaks cannot drip onto powders, and separate acids from chlorine/alkalis.' },
+    // Galley Steward (16)
+    { role: 'Galley Steward', topic: '3.2 Which Method?', q: 'Which cleaning method is used for large fixed kitchen equipment (stoves, ovens, prep counters)?', opts: ['Dishwash machine', 'Three-sink potwash', 'Three-bucket system', 'Dry cleaning machine'], ans: 2, exp: 'Restaurant plates/glasses go to the Dishwash machine, kitchen pans/tools go to the 3-sink Potwash, and large fixed kitchen appliances use the Three-Bucket System.' },
+    { role: 'Galley Steward', topic: '3.4 Potwash (Three Sinks)', q: 'What is the correct order of the three-sink potwash system?', opts: ['Sink 1 Rinse, Sink 2 Wash, Sink 3 Towel dry', 'Sink 1 Wash (warm soapy water), Sink 2 Rinse (warm clean water), Sink 3 Sanitize (chlorine or 171 °F hot water), then air dry', 'Sink 1 Chlorine, Sink 2 Soap, Sink 3 Cold water', 'Wash in any sink and dry with a cloth rag'], ans: 1, exp: 'Pre-scrape first, then Sink 1 Wash (~110 °F + soap), Sink 2 Rinse (~110 °F clean water), Sink 3 Sanitize (100–110 ppm chlorine or 171 °F hot water), and air dry on a clean rack.' },
+    { role: 'Galley Steward', topic: '3.5 Temperatures & Chlorine', q: 'What is the standard chlorine sanitizer concentration in the potwash sink and white bucket?', opts: ['10–20 ppm', '50–60 ppm', '100–110 ppm', '500 ppm'], ans: 2, exp: 'Chlorine sanitizer is kept at 100–110 ppm and verified with chlorine test strips (always confirm your ship’s exact USPH chart).' },
+    { role: 'Galley Steward', topic: '3.5 Temperatures & Chlorine', q: 'What is the minimum final sanitizing rinse temperature in a high-temp galley dishwash machine?', opts: ['110 °F (43 °C)', '140 °F (60 °C)', '180 °F (82 °C)', '212 °F (100 °C)'], ans: 2, exp: 'Final sanitizing rinse manifold temperature must be at least 180 °F (82 °C) (max 194 °F / 90 °C), achieving at least 160 °F (71 °C) on the dish surface.' },
+    { role: 'Galley Steward', topic: '3.7 Cleaning Equipment', q: 'Before cleaning a deep fryer or electric galley appliance, what MUST you do first?', opts: ['Spray cold water over the hot oil', 'Wear PPE, switch off power, and let hot surfaces/oil cool to a safe temperature', 'Climb onto the stove while it is switched on', 'Pour chlorine directly into hot cooking oil'], ans: 1, exp: 'Always wear PPE, switch off electrical power, and allow hot equipment or fryer oil to cool safely before draining and cleaning.' },
+    { role: 'Galley Steward', topic: '3.8 Cleaning Areas', q: 'In what order should you clean a galley section, and how must washed utensils be dried?', opts: ['Floor first, ceiling last, and wipe dishes with a cloth towel', 'Top to bottom (ceiling/exhaust → walls → tables → deck/drains), and let utensils air dry without towels', 'Tables only, skip drains, and dry with paper napkins', 'Bottom to top using cold water only'], ans: 1, exp: 'Clean top to bottom so dust/grease falls downward before washing the deck last, and always air dry sanitized items (towels re-contaminate surfaces).' },
+    { role: 'Galley Steward', topic: '3.9 Cutting Boards', q: 'Which cutting board color is used for fish and seafood?', opts: ['Red', 'Green', 'Blue', 'Yellow'], ans: 2, exp: 'Blue = fish and seafood, Red = raw meat, Yellow = poultry, Green = vegetables/fruit, Brown = cooked meat, White = dairy, Purple = allergen-free.' },
+    { role: 'Galley Steward', topic: '3.10 Broken Glass', q: 'A glass breaks in the dishwash area. What is the safe procedure?', opts: ['Pick up shards quickly with bare hands and throw in the food pulper', 'Wear PPE gloves, place a caution sign, sweep large shards, wipe tiny splinters, and dispose in the dedicated Glass Bin', 'Kick the pieces under the dish rack until after service', 'Wash broken glass down the deck scupper drain'], ans: 1, exp: 'Wear cut-safe PPE, put up a caution sign, sweep and wipe all splinters carefully, place in the Glass Bin (never the pulper or plastic bag), then remove the sign.' },
+    { role: 'Galley Steward', topic: '3.12 USPH Dishwash Logs', q: 'During your pre-meal test, the dishwash machine final rinse reads 162 °F and the Temp-Tape strip stays white. What must you do?', opts: ['Keep washing plates fast so the dining room has enough china', 'Color the test strip black with a marker', 'STOP using the machine immediately, report to the Chief Steward / technical team, and re-wash items once fixed', 'Add extra hand soap into the dishwasher tank'], ans: 2, exp: 'If final rinse drops below 180 °F or the 160 °F thermal strip fails to turn black, plates are NOT sanitized — stop immediately, report, and re-wash after repair.' },
+    { role: 'Galley Steward', topic: '3.13 Buffet 4-Hour Time Control', q: 'Under USPH 4-Hour Time as a Public Health Control (TPHC) on the buffet, what happens when the 4-hour tag expires?', opts: ['Put the food back in the chiller for dinner', 'Reheat the food to 165 °F and serve again', 'Discard (throw away) the food immediately — never re-chill or reheat', 'Add fresh food on top of the old pan'], ans: 2, exp: 'Food held under 4-hour TPHC must carry a discard time tag and be thrown away immediately once 4 hours expire.' },
+    { role: 'Galley Steward', topic: '3.14 Ice Machine Hygiene', q: 'How must the ice scoop be handled and stored at a galley ice machine?', opts: ['Leave the scoop buried inside the ice bin for quick access', 'Scoop ice using a drinking glass or bowl', 'Store the clean ice scoop handle-up in a sanitized, self-draining holder outside the ice bin', 'Scoop ice with bare hands if washed'], ans: 2, exp: 'Never use a glass, bowl, or hands in ice, and never leave the scoop inside the ice — store it handle-up in a clean holder outside the bin.' },
+    { role: 'Galley Steward', topic: '3.14 Night Cleaning & Storage', q: 'How should clean pots, gastronorm pans, and glasses be stored on galley racks?', opts: ['Face-up on the floor while still wet', 'Inverted (upside down) on sanitized racks at least 15 cm (6 inches) off the deck after air-drying', 'Stacked tightly while wet with a damp cloth inside', 'Stored inside cardboard delivery boxes'], ans: 1, exp: 'Store clean cookware and glasses inverted (upside down) on clean racks at least 15 cm (6 inches) off the deck, and never wet-nest damp pans.' },
+    { role: 'Galley Steward', topic: '3.15 Pulper & MARPOL', q: 'Which items are ALLOWED to go into the galley food waste pulper?', opts: ['Soft food scraps only (after checking the magnetic cutlery trap)', 'Large beef bones, lobster shells, and corn husks', 'Plastic wrap, disposable gloves, and broken plates', 'Silverware, cans, and cleaning rags'], ans: 0, exp: 'Only soft food waste goes into the pulper. Bones, hard shells, husks, plastic, gloves, glass, and metal jam the grinder and must be segregated in the Garbage Room under MARPOL Annex V.' },
+    { role: 'Galley Steward', topic: '3.16 Allergen Cross-Contact', q: 'How must purple allergen-free cutting boards, pans, and tongs be washed?', opts: ['Soaked together with regular seafood and bakery pans', 'Wiped quickly with a shared grey apron', 'Washed, rinsed, sanitized, and air-dried separately so zero allergen residue transfers', 'Rinsed with cold water only'], ans: 2, exp: 'Purple allergen-free tools must be washed, rinsed, sanitized, and air-dried separately to prevent life-threatening allergen cross-contact.' },
+    { role: 'Galley Steward', topic: '3.16 Chemical Discipline', q: 'How often should you re-check chlorine sanitizer in your Three-Bucket or Potwash station during service?', opts: ['Only once per week', 'Every 2 hours with test strips, or sooner whenever water becomes cloudy or greasy', 'Never, just smell the water', 'Only when changing cruises'], ans: 1, exp: 'Food soil and grease neutralize chlorine rapidly — test sanitizer (100–110 ppm) every 2 hours and replace whenever cloudy.' },
+    { role: 'Galley Steward', topic: '3.17 Galley Fire & Rough Seas', q: 'Oil in a galley frying pan catches fire. What must you NEVER do, and what SHOULD you use?', opts: ['Throw a bucket of water on it', 'NEVER use water; turn off heat if safe, raise the alarm, and use a Class K/F wet-chemical extinguisher or fire blanket', 'Carry the burning pan across the galley', 'Turn on the exhaust fan to blow air on it'], ans: 1, exp: 'Water on burning oil causes a violent steam explosion. Switch off heat if safe, pull the alarm, and smother with a Class K/F wet-chemical extinguisher or fire blanket.' },
+    // Laundry (16)
+    { role: 'Laundry', topic: '4.4 Laundry Machines', q: 'Which machine presses and folds large flat linen such as bed sheets and tablecloths?', opts: ['Vacuum spotting board', 'Dry cleaning machine', 'Mangler (flatwork ironer)', 'Soft underwear washer'], ans: 2, exp: 'The mangler (flatwork ironer) presses and folds large flat sheets and tablecloths; keep fingers flat and clear of the rollers.' },
+    { role: 'Laundry', topic: '4.4 Dry Cleaning', q: 'A guest sends a silk evening dress with a "Dry Clean Only" care label (crossed-out water tub). How do you process it?', opts: ['Wash in hot water at 70 °C with chlorine bleach', 'Process in the dry cleaning machine using solvent according to the care label', 'Soak in the galley potwash sink', 'Tumble dry on maximum heat'], ans: 1, exp: 'Silk, wool tuxedos, and water-sensitive garments with a crossed-out tub or circle P/F symbol must be dry cleaned without water.' },
+    { role: 'Laundry', topic: '4.6 Sorting Linen', q: 'What are the THREE main factors used to sort laundry before washing?', opts: ['Cabin deck, guest nationality, and hanger color', 'Fabric type, Color (white/bright/dark), and Soil level (light/medium/heavy)', 'Brand name, price, and pocket size', 'Only weight on the scale'], ans: 1, exp: 'Always sort laundry by Fabric (terry, cotton, linen, polyester), Color (white, bright, dark), and Soil degree (light, medium, heavy), plus care label instructions.' },
+    { role: 'Laundry', topic: '4.8 Spot Remover Codes', q: 'In the ship laundry spotting notes, which spot remover is used for BLOOD stains and which for OIL stains?', opts: ['Ink for blood, Rust for oil', 'Bon for blood stains, Quick for oil stains', 'Tar for blood, Yellow for oil', 'Chlorine bleach on all colored fabrics'], ans: 1, exp: 'Spot codes: Bon = blood, Quick = oil/grease, Ink = ink, Rust = rust, Yellow = yellow stains, Tar = paint and tar.' },
+    { role: 'Laundry', topic: '4.9 Washing Chemicals', q: 'What is the correct rule for using Chlorine Bleach versus Oxygen Bleach?', opts: ['Chlorine bleach for colored clothes; oxygen bleach for white sheets only', 'Chlorine bleach for white items; oxygen (color-safe) bleach for colored items', 'Mix chlorine bleach and acid rust remover together', 'Use chlorine bleach on dark silk suits'], ans: 1, exp: 'Chlorine bleach is strictly for white cotton/linen; oxygen bleach is safe for colored fabrics so colors do not fade.' },
+    { role: 'Laundry', topic: '4.10 Laundry Temperatures', q: 'Which water temperature range is used for HIGH-temperature washing of white sheets, towels, and heavy soil?', opts: ['10–20 °C', '30–40 °C', '40–60 °C', '60–80 °C'], ans: 3, exp: 'Low temperature = 30–40 °C, Medium = 40–60 °C, and High = 60–80 °C (confirm exact program per ship chemical dispenser).' },
+    { role: 'Laundry', topic: '4.12 Order & Marking Codes', q: 'On guest laundry marking tags, what do NORMAL numbers and ROMAN numerals represent?', opts: ['Normal = weight in kg; Roman = deck number', 'Normal numbers = Cabin Number; Roman numerals = Date / batch', 'Normal = price; Roman = washer number', 'Both mean item count'], ans: 1, exp: 'Normal digits record the guest’s Cabin Number, while Roman numerals (I, II, III, IV…) indicate the date/batch.' },
+    { role: 'Laundry', topic: '4.12 Three-Point Checking', q: 'At which three stages must guest laundry orders be counted and checked?', opts: ['Only after delivery to the cabin', 'At the start (intake), before ironing/pressing, and at final packing', 'Only inside the dryer', 'Once a week during stocktaking'], ans: 1, exp: 'Three-point QC — check at intake, before pressing, and at final packing — prevents lost items and wrong-cabin deliveries.' },
+    { role: 'Laundry', topic: '4.15 Biohazard / Norovirus Linen', q: 'Housekeeping delivers linen from a Norovirus (GI isolation) cabin in a sealed water-soluble alginate bag. How MUST you handle it?', opts: ['Open the bag on the sorting table, shake out every sheet, and count by hand', 'Wear full PPE and load the sealed water-soluble bag directly into the washer WITHOUT opening or shaking it', 'Mix it into the regular guest valet wash at 30 °C', 'Leave it open next to clean folded towels'], ans: 1, exp: 'Never open, sort, or shake infectious GI/medical bags — wear full PPE, place the sealed water-soluble bag straight into the washer, and sanitize the trolley.' },
+    { role: 'Laundry', topic: '4.15 Thermal Disinfection', q: 'What is the minimum USPH thermal disinfection cycle for infectious / biohazard ship linen?', opts: ['30 °C for 5 minutes', '45 °C for 10 minutes', 'At least 71 °C (160 °F) for a minimum of 25 minutes with approved disinfectant', 'Cold rinse only'], ans: 2, exp: 'Infectious linen requires thermal disinfection at minimum 71 °C (160 °F) for at least 25 minutes plus approved chemical disinfection.' },
+    { role: 'Laundry', topic: '4.16 Clean vs Dirty Workflow', q: 'Under USPH laundry rules, what must you do before moving from dirty linen sorting to clean linen folding?', opts: ['Keep wearing the same soiled rubber apron and dirty gloves', 'Use the soiled-linen trolley to carry clean folded sheets', 'Remove dirty-side gloves and apron, wash hands for 20 seconds, and use only sanitized CLEAN trolleys', 'Nothing, heat already killed everything'], ans: 2, exp: 'Maintain strict one-way dirty-to-clean segregation: never put clean linen in a soiled trolley, and remove dirty PPE + wash hands before handling clean textiles.' },
+    { role: 'Laundry', topic: '4.17 Care Label Symbols', q: 'On an international garment care label, what does a TRIANGLE with diagonal stripes mean?', opts: ['Any chlorine bleach allowed', 'Oxygen / non-chlorine bleach ONLY', 'Do not wash with water', 'Iron at maximum heat'], ans: 1, exp: 'Empty triangle = any bleach; triangle with diagonal stripes = oxygen/non-chlorine bleach only; solid crossed-out triangle = do not bleach.' },
+    { role: 'Laundry', topic: '4.18 Dryer Fire Prevention', q: 'Why are hot galley rags and spa towels contaminated with cooking or massage oil a major fire hazard in ship laundry?', opts: ['They shrink slightly', 'Residual oil in hot piled textiles can self-heat and cause spontaneous combustion even after washing', 'They stain stainless steel', 'They cool down too fast'], ans: 1, exp: 'Oily textiles can spontaneously ignite if piled hot. Wash on heavy degrease, clean lint filters every cycle, complete the full dryer cool-down cycle, and unload immediately.' },
+    { role: 'Laundry', topic: '4.19 Mangler Safety & LOTO', q: 'A bed sheet jams inside the hot rollers of the flatwork mangler. What MUST you do?', opts: ['Reach between the moving rollers quickly to pull it free', 'Hit the Emergency Stop and apply Lockout / Tagout (LOTO) with the supervisor/engineer before clearing the jam', 'Push it deeper with a metal hanger while running', 'Ask another crew member to hold the roller by hand'], ans: 1, exp: 'Never reach near moving rollers. Hit Emergency Stop immediately and follow Lockout / Tagout (LOTO) before clearing any jam.' },
+    { role: 'Laundry', topic: '4.14 Pocket Check', q: 'Why must you check every pocket of guest clothes and crew uniforms before loading the washer?', opts: ['To change the garment size', 'Forgotten pens, lipstick, tissues, coins, or passports can ruin an entire wash load or damage guest property', 'So clothes dry slower', 'Only jackets have pockets'], ans: 1, exp: 'A single ink pen or lipstick left in a pocket can stain an entire load in hot dryers, and valuables/passports must be returned immediately via the Laundry Master.' },
+    { role: 'Laundry', topic: '4.20 Guest Valet Claims Prevention', q: 'During intake inspection, you notice a luxury guest shirt already has a torn cuff and missing button before washing. What do you do?', opts: ['Wash it right away and hope the guest does not notice', 'Throw it away', 'Hold the garment BEFORE washing, record the existing damage, and notify the Laundry Master / Stateroom Attendant for guest confirmation', 'Sew a different colored button without telling anyone'], ans: 2, exp: 'Always hold damaged or risky luxury items before washing and document/report via the Laundry Master so the ship is protected from damage claims.' }
   ];
   const letters = ['A', 'B', 'C', 'D'];
+  let quizFilter = 'my-role';
+  let quizShuffle = true;
+  let quizView = [];
   let qIdx = 0, qSel = -1, qChecked = false;
-  let qAnswers = []; // {picked, correct} per question
+  let qAnswers = [];
   const qOpts = $('.js-options'), qFb = $('.js-feedback'), qCheck = $('.js-q-check');
 
-  function startExam() {
+  function shuffleArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function syncQuizHomeTile() {
+    const roleCount = quiz.filter(q => q.role === 'General' || q.role === activeRole).length;
+    $$('.js-quiz-tile').forEach(el => { el.textContent = `${roleCount} questions`; });
+  }
+
+  function buildQuizDeck() {
+    const raw = quiz.filter(q => roleMatchesFilter(q.role, quizFilter));
+    const ordered = quizShuffle ? shuffleArr(raw) : raw.slice();
+    quizView = ordered.map(item => {
+      if (!quizShuffle) return { ...item, opts: item.opts.slice() };
+      const tagged = shuffleArr(item.opts.map((txt, idx) => ({ txt, ok: idx === item.ans })));
+      return { ...item, opts: tagged.map(o => o.txt), ans: tagged.findIndex(o => o.ok) };
+    });
     qIdx = 0;
     qAnswers = [];
-    go('kuis');
+    syncQuizHomeTile();
     renderQuiz();
   }
+
+  function startExam() {
+    quizFilter = 'my-role';
+    const sel = $('#quiz-filter');
+    if (sel) sel.value = 'my-role';
+    buildQuizDeck();
+    go('kuis');
+  }
   $$('.js-exam-start').forEach(b => b.addEventListener('click', startExam));
+  $('#quiz-filter')?.addEventListener('change', e => { quizFilter = e.target.value; buildQuizDeck(); });
+  $('#quiz-shuffle')?.addEventListener('click', () => {
+    quizShuffle = !quizShuffle;
+    $('#quiz-shuffle').setAttribute('aria-pressed', String(quizShuffle));
+    buildQuizDeck();
+  });
 
   function renderQuiz() {
-    const item = quiz[qIdx];
+    if (!quizView.length) return;
+    const item = quizView[qIdx];
     qSel = -1; qChecked = false;
     $('.js-q-pos').textContent = String(qIdx + 1);
-    $('.js-q-total').textContent = String(quiz.length);
-    $('.js-q-bar').style.width = `${((qIdx + 1) / quiz.length) * 100}%`;
-    $('.js-q-topic').textContent = item.topic;
+    $('.js-q-total').textContent = String(quizView.length);
+    $('.js-q-bar').style.width = `${((qIdx + 1) / quizView.length) * 100}%`;
+    $('.js-q-topic').textContent = `${item.role} · ${item.topic}`;
     $('.js-q-text').textContent = item.q;
     qFb.hidden = true; qFb.className = 'feedback js-feedback'; qFb.innerHTML = '';
     qCheck.disabled = true; qCheck.textContent = 'Check answer';
@@ -2062,12 +2628,13 @@ const Auth = (() => {
     qCheck.disabled = false;
   });
   qCheck.addEventListener('click', () => {
+    if (!quizView.length) return;
     if (!qChecked) {
       if (qSel < 0) return;
       qChecked = true;
-      const item = quiz[qIdx];
+      const item = quizView[qIdx];
       const ok = qSel === item.ans;
-      qAnswers.push({ topic: item.topic, q: item.q, picked: item.opts[qSel], correct: item.opts[item.ans], ok });
+      qAnswers.push({ role: item.role, topic: item.topic, q: item.q, picked: item.opts[qSel], correct: item.opts[item.ans], ok });
       $$('.option', qOpts).forEach((o, i) => {
         o.disabled = true;
         o.classList.remove('is-selected');
@@ -2084,31 +2651,58 @@ const Auth = (() => {
       qFb.classList.add(ok ? 'is-correct' : 'is-wrong');
       qFb.innerHTML = `<svg class="icon icon-sm" style="color:${ok ? 'var(--success-text)' : 'var(--error-text)'}"><use href="#i-${ok ? 'check-circle' : 'x-circle'}"/></svg><div><p class="fb-title">${ok ? 'Correct answer' : 'Not quite right'}</p><p class="t-small">${item.exp}</p></div>`;
       qFb.hidden = false;
-      qCheck.textContent = qIdx === quiz.length - 1 ? 'View exam results' : 'Next question';
-    } else if (qIdx === quiz.length - 1) {
+      qCheck.textContent = qIdx === quizView.length - 1 ? 'View exam results' : 'Next question';
+    } else if (qIdx === quizView.length - 1) {
       finishExam();
-      renderQuiz();
+      buildQuizDeck();
       go('ujian');
     } else {
       qIdx++; renderQuiz();
     }
   });
-  $('.js-q-skip').addEventListener('click', () => { qIdx = (qIdx + 1) % quiz.length; renderQuiz(); });
+  $('.js-q-skip').addEventListener('click', () => {
+    if (!quizView.length) return;
+    if (!qChecked && qIdx < quizView.length - 1) {
+      const skipped = quizView.splice(qIdx, 1)[0];
+      quizView.push(skipped);
+      renderQuiz();
+    } else if (qChecked && qIdx < quizView.length - 1) {
+      qIdx++; renderQuiz();
+    }
+  });
 
-  /* --- 5b. Exam results (real, from quiz answers) --- */
+  /* --- 5b. Exam results (real, role-aware, from quiz answers) --- */
+  let justFinishedAttempt = null;
+  function clearJustFinishedExam() { justFinishedAttempt = null; }
+
+  function bestScoreForActiveRole() {
+    const attempts = prog.attempts || [];
+    const roleAtts = attempts.filter(a => !a.role || a.role === activeRole || a.role === 'All roles');
+    if (roleAtts.length) {
+      return Math.max(...roleAtts.map(a => a.total ? Math.round((a.correct / a.total) * 100) : 0));
+    }
+    return attempts.some(a => Boolean(a.role)) ? null : prog.best;
+  }
+
   function renderExamUI() {
     const empty = $('.js-exam-empty'), results = $('.js-exam-results');
     if (!empty || !results) return;
     const attempts = prog.attempts || [];
-    if (!attempts.length) {
+    const roleAttempts = attempts.filter(a => !a.role || a.role === activeRole || a.role === 'All roles');
+    const latest = justFinishedAttempt || roleAttempts[0] || null;
+    if (!latest) {
       empty.hidden = false;
       results.hidden = true;
       return;
     }
     empty.hidden = true;
     results.hidden = false;
-    const latest = attempts[0];
-    const pct = Math.round((latest.correct / latest.total) * 100);
+    const dispRole = latest.role || activeRole;
+    const titleEl = $('.js-exam-role-title');
+    if (titleEl) titleEl.textContent = dispRole;
+    const secEl = $('.js-exam-role-sec');
+    if (secEl) secEl.textContent = dispRole === 'General' ? 'Role Topics' : (dispRole === 'All roles' ? 'Role Topics (All)' : dispRole);
+    const pct = latest.total ? Math.round((latest.correct / latest.total) * 100) : 0;
     const ring = $('.js-exam-ring');
     ring.style.setProperty('--p', String(pct));
     ring.setAttribute('data-label', `${pct}%`);
@@ -2123,14 +2717,14 @@ const Auth = (() => {
     status.style.color = passed ? 'var(--success-text)' : 'var(--error-text)';
     $('.js-exam-summary').textContent = `${latest.correct} of ${latest.total} correct · Passing score 70%`;
     // Score by section
-    const gen = latest.answers.filter(a => /^1\./.test(a.topic));
-    const role = latest.answers.filter(a => !/^1\./.test(a.topic));
+    const gen = latest.answers.filter(a => a.role ? a.role === 'General' : /^1\./.test(a.topic));
+    const roleAns = latest.answers.filter(a => a.role ? a.role !== 'General' : !/^1\./.test(a.topic));
     const genPct = gen.length ? Math.round((gen.filter(a => a.ok).length / gen.length) * 100) : 0;
-    const rolePct = role.length ? Math.round((role.filter(a => a.ok).length / role.length) * 100) : 0;
+    const rolePct = roleAns.length ? Math.round((roleAns.filter(a => a.ok).length / roleAns.length) * 100) : 0;
     $('.js-exam-gen-score').textContent = `${gen.filter(a => a.ok).length}/${gen.length}`;
     $('.js-exam-gen-bar').style.width = `${genPct}%`;
     $('.js-exam-gen-bar').style.background = genPct >= 70 ? 'var(--success)' : 'var(--warning)';
-    $('.js-exam-role-score').textContent = `${role.filter(a => a.ok).length}/${role.length}`;
+    $('.js-exam-role-score').textContent = `${roleAns.filter(a => a.ok).length}/${roleAns.length}`;
     $('.js-exam-role-bar').style.width = `${rolePct}%`;
     $('.js-exam-role-bar').style.background = rolePct >= 70 ? 'var(--success)' : 'var(--warning)';
     // Review answers
@@ -2140,18 +2734,19 @@ const Auth = (() => {
       <div class="review-item">
         <span class="icon-tile ${a.ok ? 'is-success' : 'is-error'}"><svg class="icon"><use href="#i-${a.ok ? 'check' : 'x'}"/></svg></span>
         <div class="grow">
-          <p><strong>${a.q}</strong></p>
+          <p><strong>${esc(a.q)}</strong></p>
           ${a.ok
-            ? `<p class="t-small"><span style="color:var(--success-text);font-weight:600">Correct:</span> ${a.correct}</p>`
-            : `<p class="t-small"><span style="color:var(--error-text);font-weight:600">Your answer:</span> ${a.picked}</p>
-               <p class="t-small"><span style="color:var(--success-text);font-weight:600">Correct:</span> ${a.correct}</p>`}
+            ? `<p class="t-small"><span style="color:var(--success-text);font-weight:600">Correct:</span> ${esc(a.correct)}</p>`
+            : `<p class="t-small"><span style="color:var(--error-text);font-weight:600">Your answer:</span> ${esc(a.picked)}</p>
+               <p class="t-small"><span style="color:var(--success-text);font-weight:600">Correct:</span> ${esc(a.correct)}</p>`}
         </div>
       </div>`).join('');
     // Attempt history
     const hist = $('.js-exam-history');
-    hist.innerHTML = attempts.slice(0, 5).map(a => {
-      const p = Math.round((a.correct / a.total) * 100);
-      return `<div class="row between"><span class="t-small t-muted">${a.date}</span><span class="badge ${p >= 70 ? 'badge-success' : 'badge-error'}">${a.correct}/${a.total} · ${p}%</span></div>`;
+    hist.innerHTML = attempts.slice(0, 6).map(a => {
+      const p = a.total ? Math.round((a.correct / a.total) * 100) : 0;
+      const rTag = a.role ? ` · ${esc(a.role)}` : '';
+      return `<div class="row between"><span class="t-small t-muted">${esc(a.date)}${rTag}</span><span class="badge ${p >= 70 ? 'badge-success' : 'badge-error'}">${a.correct}/${a.total} · ${p}%</span></div>`;
     }).join('');
     $('.js-exam-nohist').hidden = attempts.length > 0;
   }
@@ -2163,14 +2758,17 @@ const Auth = (() => {
     const now = new Date();
     const date = now.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' }) + ' ' +
       now.toLocaleTimeString('en-US', { hour:'2-digit', minute:'2-digit' });
-    prog.attempts.unshift({ date, total, correct, answers:qAnswers.slice() });
+    const examRole = quizFilter === 'my-role' ? activeRole : (quizFilter === 'all' ? 'All roles' : quizFilter);
+    const attempt = { date, role: examRole, total, correct, answers: qAnswers.slice() };
+    prog.attempts.unshift(attempt);
     prog.attempts = prog.attempts.slice(0, 10);
+    justFinishedAttempt = attempt;
     if (prog.best === null || pct > prog.best) prog.best = pct;
     saveProgress();
     renderHomeStats();
     renderExamUI();
   }
-  renderQuiz();
+  buildQuizDeck();
 
   /* --- 6. Interview timer & prompts --- */
   const prompts = [
@@ -2187,82 +2785,980 @@ const Auth = (() => {
     { role:'Storekeeper', cat:'Inventory · Stocktaking', q:'During month-end stocktaking, your physical count does not match the computer system. What do you do?', steps:['Recount the shelf carefully and check secondary locations, thaw rooms, or overflow racks.','Review recent receiving reports, store requisitions, bin cards, and spoilage/breakage logs for unposted entries.','Never change numbers to hide a shortage — record the exact variance and report it to the Provision Master.'], phrases:['“I recount carefully, check pending requisitions and spoilage logs, and report the exact variance to the Provision Master.”'] },
     { role:'Storekeeper', cat:'USPH · Sanitation', q:'How do you keep your provision storerooms ready for a surprise USPH / VSP inspection?', steps:['Keep all food and boxes at least 15 cm (6 inches) off the deck and away from bulkheads on clean plastic or metal racks.','Ensure every item is labeled with product name, received date, and expiry date, and rotated strictly by FIFO/FEFO.','Verify calibrated thermometers and up-to-date temperature logs in every cold room, and keep chemicals locked separately.'], phrases:['“Every item is stored six inches off the deck, clearly dated, and rotated by FEFO.”','“We maintain USPH standards on every shift — clean decks, calibrated thermometers, and zero expired items.”'] },
     { role:'Storekeeper', cat:'STCW · Safety', q:'What is STCW and why is it important for your job?', steps:['Explain: Standards of Training, Certification and Watchkeeping — the international seafarer standard.','Mention the basic safety training: personal survival, fire prevention, elementary first aid, personal safety.','Connect it to your job: safety and hygiene rules protect food, linen, crew and guests.'], phrases:['“STCW is the international standard for every seafarer on board.”','“My basic safety training keeps me, my crewmates and our guests safe.”'] },
-    // --- Galley Steward ---
-    { role:'Galley Steward', cat:'Scenario · Guest Complaint', q:'A guest says the table is dirty and he is angry. What do you do?', steps:['Listen. Do not interrupt.','Apologize.','Act quickly.','Apologize again and check the guest is satisfied.','If not satisfied, call your supervisor.'], phrases:['“I am sorry for the inconvenience.”','“I will take care of it right away.”','“Let me check with my supervisor.”'] },
-    { role:'Galley Steward', cat:'Safety · Hygiene', q:'How do you prevent cross contamination during your shift?', steps:['Explain what cross contamination means.','Mention PPE and handwashing.','Give a concrete example (cutting boards / clean vs dirty tools).'], phrases:['“I always separate clean and dirty equipment.”','“I follow color-coded cutting board standards.”'] },
-    { role:'Galley Steward', cat:'Emergency · Safety', q:'You see a small grease fire in the galley. What steps do you take?', steps:['Stay calm and raise the alarm.','Never use water on a grease fire.','Use the right extinguisher with P.A.S.S. if trained, or call supervisor.'], phrases:['“Safety comes first on board.”','“I follow P.A.S.S.: Pull, Aim, Squeeze, Sweep.”'] },
-    // --- Laundry ---
-    { role:'Laundry', cat:'Linen · Service', q:'A guest reports a stain on fresh linen in the cabin. What do you do?', steps:['Apologize and replace the linen immediately.','Send the stained item to the laundry for re-wash.','Report the issue so the wash process can be checked.'], phrases:['“I am sorry — I will change it right away.”','“I will make sure the laundry process is checked.”'] },
-    { role:'Laundry', cat:'Chemicals · Safety', q:'How do you handle laundry chemicals safely?', steps:['Follow the dilution ratio on the label exactly.','Wear gloves and PPE when dosing.','Never mix chemicals — some combinations create toxic gas.'], phrases:['“I follow the dilution chart for every chemical.”','“I never mix chemicals — safety first.”'] }
+    // --- Galley Steward (8) ---
+    { role:'Galley Steward', cat:'Dishwash · USPH Logs', q:'Walk me through how you operate a galley dishwash machine and verify USPH temperatures before meal service.', steps:['Wear PPE, inspect wash arms, curtains, and filters, and fill clean tanks.','Verify wash tank (150–165 °F) and final sanitizing rinse (at least 180 °F / 82 °C at the manifold).','Run a 160 °F (71 °C) thermal Temp-Tape strip and record temperatures in the Dishwash Log before breakfast, lunch, and dinner.','If final rinse drops below 180 °F or the strip stays white, STOP immediately, report to the Chief Steward, and always air-dry without towels.'], phrases:['“Before every meal service, I run a 160-degree thermal strip and log our wash and 180-degree final rinse temperatures.”','“If the strip stays white, I stop the machine immediately and notify the Chief Steward.”'] },
+    { role:'Galley Steward', cat:'Potwash · Three-Bucket', q:'Explain the difference between the Three-Sink Potwash and the Three-Bucket System, including chlorine ppm.', steps:['3-sink Potwash is for kitchen pots, pans, and tools; Three-Bucket (Red, Grey, White) is for large fixed appliances and prep tables.','Follow 3 steps: Wash with warm soapy water (~110 °F), Rinse with clean warm water, and Sanitize at 100–110 ppm chlorine (or 171 °F hot water in Sink 3).','Re-check chlorine every 2 hours (or when cloudy) with test strips, and let items air-dry inverted 6 inches off the deck.'], phrases:['“Red is wash, Grey is rinse, and White is sanitize at 100 to 110 ppm chlorine, tested with a chlorine strip.”','“I never wipe sanitized cookware with a cloth towel — everything air dries inverted on clean racks.”'] },
+    { role:'Galley Steward', cat:'Safety · Hygiene', q:'How do you prevent cross contamination and allergen cross-contact in the galley?', steps:['Wear PPE, scrub hands with soap for at least 20 seconds, and keep dirty and sanitized equipment strictly separated.','Follow cutting board color codes: Red raw meat, Yellow poultry, Blue seafood, Green produce, Brown cooked meat, White dairy, Purple allergen-free.','Wash, rinse, sanitize, and air-dry purple allergen-free boards, pans, and tongs separately, and keep chemicals off food counters.'], phrases:['“I always separate dirty and sanitized tools and wash purple allergen equipment separately.”','“I follow USPH color-coded cutting board standards on every shift.”'] },
+    { role:'Galley Steward', cat:'Pulper · MARPOL Waste', q:'How do you safely operate the food waste pulper and segregate galley garbage under MARPOL?', steps:['Feed ONLY soft food scraps into the pulper and check the magnetic cutlery trap so silverware never enters the grinder.','Never put bones, hard shells, corn husks, plastic, gloves, rags, cans, or glass in the pulper — take them to the Garbage Room.','Segregate plastics, food waste, cans, paper, cooking oil, and broken glass (in the dedicated Glass Bin with PPE and caution sign) with zero overboard dumping.'], phrases:['“Only soft food waste goes into the pulper, and I always check the magnet cutlery trap.”','“Under MARPOL Annex V, I segregate plastic, glass, metal, and hard bones into designated ship bins.”'] },
+    { role:'Galley Steward', cat:'Night Cleaning · Ice & Drains', q:'During night cleaning, how do you clean galley areas, deck scupper drains, and ice machines?', steps:['Clean top to bottom: hood baffles and ceiling first, then walls, cooled appliances and prep tables, and deck/scuppers last.','For scuppers: place wet-floor signs, wear PPE, lift gratings and strainer baskets, scrub biofilm/grease inside drain walls, and flush with hot water and sanitizer.','For ice machines: never scoop ice with a glass or hands, keep the clean scoop handle-up in an outside holder, and sanitize bin gaskets.'], phrases:['“I clean strictly top to bottom — exhaust hoods and walls first, prep counters next, and deck scuppers last.”','“I store the ice scoop handle-up in a sanitized outside holder, never buried in the ice.”'] },
+    { role:'Galley Steward', cat:'Scenario · Guest Complaint', q:'In the buffet area, a guest says the table is dirty and looks angry. What do you do?', steps:['Listen calmly without interrupting.','Apologize sincerely right away.','Clean and sanitize the table immediately with the proper Three-Bucket procedure.','Confirm the guest is satisfied, and call your supervisor if further help is needed.'], phrases:['“I sincerely apologize for the inconvenience — allow me to clean and sanitize this table right away.”','“Is everything clean and comfortable for you now, Sir/Madam?”'] },
+    { role:'Galley Steward', cat:'Buffet · Temperature & TPHC', q:'How do you support food safety on the buffet line during busy meal service?', steps:['Keep cold wells at 41 °F (5 °C) or below and hot bain-maries at 135 °F (57 °C) or above (outside the 41–135 °F danger zone).','Monitor 4-hour Time as a Public Health Control (TPHC) tags and discard expired pans immediately — never re-chill or reheat.','Keep fresh guest plates stocked, utensil handles out of food, and sneeze guards spotless.'], phrases:['“Items on four-hour time control are discarded as soon as the tag expires — never reheated or re-chilled.”','“I keep clean plates stocked so guests use a fresh plate on every visit.”'] },
+    { role:'Galley Steward', cat:'Emergency · Grease Fire', q:'You see a grease fire start in a galley deep fryer or pan. What steps do you take?', steps:['Stay calm, raise the fire alarm immediately, and switch off heat/power if safe.','NEVER throw water on burning cooking oil.','Use a Class K/F wet-chemical extinguisher (P.A.S.S.: Pull, Aim, Squeeze, Sweep) or fire blanket if trained, and follow supervisor/muster orders.'], phrases:['“I never use water on an oil fire — I raise the alarm, cut power if safe, and use a Class K wet-chemical extinguisher.”','“I follow P.A.S.S.: Pull, Aim, Squeeze, Sweep.”'] },
+    // --- Laundry (8) ---
+    { role:'Laundry', cat:'Sorting · Care Labels', q:'How do you sort ship laundry and check care labels before loading a washing machine?', steps:['Sort every batch by three rules: Fabric (terry, cotton, linen, polyester), Color (white, bright, dark), and Soil level (light, medium, heavy).','Inspect international care labels (washtub temp dots, bleach triangle, dry-clean circle P/F, dryer square) to separate water-sensitive silk/wool for dry cleaning.','Empty all pockets (pens, lipstick, tissues, passports) and weigh the load on a scale to prevent overloading.'], phrases:['“I sort every load by fabric type, color, and soil level, and I always check the care label and empty all pockets first.”','“Delicate silk or wool tuxedos marked Dry Clean Only go to the dry cleaning machine, never water wash.”'] },
+    { role:'Laundry', cat:'Biohazard · Norovirus Linen', q:'How do you handle contaminated linen from a Norovirus (GI isolation) or medical cabin?', steps:['Wear full PPE (gloves, disposable apron, mask) before touching the outer color-coded bag.','Load the inner sealed water-soluble (alginate) bag directly into the dedicated washer — NEVER open, sort, or shake infectious linen.','Run the thermal and chemical disinfection cycle at minimum 71 °C (160 °F) for at least 25 minutes, then sanitize the trolley and wash hands for 20 seconds.'], phrases:['“I never open or shake a water-soluble biohazard bag — I wear full PPE and load it straight into the washer.”','“We disinfect GI linen at a minimum of 71 Celsius for at least 25 minutes and sanitize the trolley right after.”'] },
+    { role:'Laundry', cat:'USPH · Clean vs Dirty Flow', q:'How do you prevent re-contamination between soiled linen and clean linen in the ship laundry?', steps:['Maintain strict one-way USPH workflow from the dirty sorting zone to the clean pressing, folding, and packing zone.','Use dedicated labeled SOILED trolleys for dirty linen and sanitized CLEAN trolleys (with clean covers) for washed linen — never swap them.','Remove dirty-side gloves and rubber apron and wash hands for 20 seconds before handling clean sheets, towels, or napkins.'], phrases:['“We keep a strict one-way flow from dirty sorting to clean finishing and never put clean linen into a soiled trolley.”','“I remove dirty PPE and wash my hands before moving to the clean folding area.”'] },
+    { role:'Laundry', cat:'Chemicals · Spotting & Bleach', q:'How do you handle laundry chemicals, bleach types, and pre-wash stain spotting safely?', steps:['Read the MSDS and wear PPE (gloves, goggles/mask, apron); never mix chemicals because dangerous gas can form.','Use Chlorine bleach ONLY on white cotton/linen and Oxygen (color-safe) bleach on colored items.','On the vacuum spotting board, match the chemical to the stain (Bon = blood, Quick = oil, Ink = ink, Rust = rust, Yellow = yellow, Tar = paint/tar) and flush before washing.'], phrases:['“I use chlorine bleach only on whites and oxygen bleach on colored fabrics, following the MSDS and dilution chart.”','“On the vacuum spotting board, I treat blood with Bon and oil stains with Quick before washing.”'] },
+    { role:'Laundry', cat:'Fire Safety · Dryers & Oily Rags', q:'Ship laundries are high-risk fire areas under SOLAS. How do you prevent dryer fires?', steps:['Clean dryer lint filters before and after every cycle and report lint buildup in exhaust ducts.','Wash galley rags and spa towels contaminated with cooking or massage oil on a heavy degreasing program.','Always let dryers finish the full cool-down cycle, unload immediately, and NEVER leave hot damp oily textiles piled overnight (spontaneous combustion risk).'], phrases:['“I clean the lint screen after every cycle and never leave hot oily galley or spa towels piled in a trolley.”','“Finishing the full cool-down cycle prevents spontaneous combustion.”'] },
+    { role:'Laundry', cat:'Machinery · Mangler & LOTO', q:'What safety checks do you follow when operating the flatwork mangler and steam press?', steps:['Test the mangler finger-guard emergency bar at the start of the shift, tie back loose items/lanyards, and feed sheets with flat palms away from rollers.','On the steam press, use both two-hand safety buttons so hands stay clear of the hot head and steam vents.','If linen jams, hit Emergency Stop immediately and follow Lockout / Tagout (LOTO) with the supervisor/engineer — never reach into moving rollers.'], phrases:['“I feed the mangler with flat palms, test the finger-guard bar every shift, and use Lockout/Tagout if a sheet ever jams.”'] },
+    { role:'Laundry', cat:'Guest Valet · Claims Prevention', q:'When receiving VIP guest valet laundry, you see a shirt already has a tear or risky dye. What do you do?', steps:['Verify cabin number (normal digits), Roman numeral date tag, item count, service tier (Same-day / Express / Regular), and empty every pocket.','DO NOT wash a pre-damaged or unconfirmed Dry-Clean-Only garment yet — hold it and notify the Laundry Master and Stateroom Attendant for guest confirmation.','Perform 3-point quality checks at intake, before pressing, and at final packing so zero items go to the wrong cabin.'], phrases:['“If a guest garment arrives with existing damage, I hold it before washing, record it, and inform the Laundry Master immediately.”','“I check cabin tags three times — at intake, before pressing, and at final packing.”'] },
+    { role:'Laundry', cat:'Linen · Service Recovery', q:'A stateroom attendant reports a stain on fresh cabin linen delivered from laundry. What do you do?', steps:['Apologize professionally and issue crisp replacement linen immediately so the guest cabin is never delayed.','Tag and return the stained piece to the spotting/re-wash station rather than mixing it back into clean stock.','Inform the Laundry Master so washer dosing, water quality, or mangler belts can be inspected.'], phrases:['“I replace the linen immediately for the cabin steward and send the stained item back for spotting and re-wash.”','“I report repeat stains to the Laundry Master so we check the wash cycle right away.”'] }
   ];
   let ivIdx = 0;
-  let ivFilter = 'all';
-  let ivView = prompts.slice();
+  let ivFilter = 'my-role';
+  let ivUnmasteredOnly = false;
+  let ivView = [];
+  let ivMock = { active:false, role:'', deck:[], step:0, results:[] };
   let totalSec = Number(Auth.getProfile('ivDur', 120)) || 120;
   let leftSec = totalSec, timerId = null;
   const CIRC = 326.73;
   const tRing = $('#timer-ring'), tVal = $('#timer-val'), tText = $('#timer-text'), tState = $('#timer-state'), tToggle = $('#timer-toggle');
+
+  function ivKey(p) { return `${p.role}::${String(p.q || '').slice(0, 120)}`; }
+  function getIvRecord(p) { return (prog.ivScores && p) ? (prog.ivScores[ivKey(p)] || null) : null; }
+  function isIvMastered(p) {
+    const r = getIvRecord(p);
+    return Boolean(r && (r.verdict === 'LAYAK' || Number(r.best) >= 75));
+  }
+  function ivRoleStats(role = activeRole) {
+    const pool = prompts.filter(p => p.role === 'General' || p.role === role);
+    const mastered = pool.filter(isIvMastered).length;
+    const practiced = pool.filter(p => Boolean(getIvRecord(p))).length;
+    const sessions = (Array.isArray(prog.ivSessions) ? prog.ivSessions : []).filter(s => !s.role || s.role === role);
+    const bestMock = sessions.length ? Math.max(...sessions.map(s => Number(s.avgScore) || 0)) : null;
+    const pct = pool.length ? Math.round((mastered / pool.length) * 100) : 0;
+    return { total: pool.length, mastered, practiced, unmastered: Math.max(0, pool.length - mastered), pct, sessions, bestMock };
+  }
+  function recordIvQuestionScore(p, ev) {
+    if (!p || !ev) return;
+    if (!prog.ivScores || typeof prog.ivScores !== 'object') prog.ivScores = {};
+    const k = ivKey(p);
+    const prev = prog.ivScores[k];
+    const sc = Math.max(0, Math.min(100, Math.round(Number(ev.overallScore) || 0)));
+    const best = prev ? Math.max(Number(prev.best) || 0, sc) : sc;
+    const verdict = best >= 75 ? 'LAYAK' : (best >= 55 ? 'PERLU_LATIHAN' : 'BELUM_LAYAK');
+    prog.ivScores[k] = { best, last: sc, verdict, tries: (Number(prev?.tries) || 0) + 1, role: p.role };
+    const today = new Date().toDateString();
+    if (prog.lastDay !== today) {
+      const yest = new Date(Date.now() - 86400000).toDateString();
+      prog.streak = prog.lastDay === yest ? (Number(prog.streak) || 0) + 1 : 1;
+      prog.lastDay = today;
+    }
+    saveProgress();
+    paintQuestionMasteryBadge(p);
+    syncIvTile();
+    if (typeof renderHomeStats === 'function') renderHomeStats();
+  }
+  function paintQuestionMasteryBadge(p) {
+    const b = $('#iv-q-mastery');
+    if (!b || !p) return;
+    const r = getIvRecord(p);
+    if (!r) { b.className = 'badge badge-neutral'; b.textContent = 'Not practiced'; return; }
+    if (r.best >= 75) { b.className = 'badge badge-success'; b.textContent = `Layak · Best ${r.best}%`; }
+    else if (r.best >= 55) { b.className = 'badge badge-check'; b.textContent = `Perlu Latihan · Best ${r.best}%`; }
+    else { b.className = 'badge badge-error'; b.textContent = `Belum Layak · Best ${r.best}%`; }
+  }
   function syncIvTile() {
+    const st = ivRoleStats(activeRole);
     const tile = $('.js-iv-tile');
-    if (tile) tile.textContent = `${totalSec / 60}-min simulation`;
+    if (tile) tile.textContent = `${totalSec / 60}-min · ${st.mastered}/${st.total} hire-ready`;
+    const pill = $('#iv-mastery-pill');
+    if (pill) {
+      pill.textContent = `${st.mastered}/${st.total} Hire-Ready${st.bestMock !== null ? ` · Mock ${st.bestMock}%` : ''}`;
+      pill.className = `badge ${st.mastered >= Math.ceil(st.total * 0.7) ? 'badge-success' : 'badge-primary'}`;
+    }
+    const unLbl = $('#iv-unmastered-lbl');
+    if (unLbl) unLbl.textContent = `Needs practice (${st.unmastered})`;
+    const hSum = $('#iv-hist-summary'), hBar = $('#iv-hist-bar'), sList = $('#iv-sessions-list');
+    if (hSum) hSum.textContent = `${st.mastered}/${st.total} Layak (≥75%)`;
+    if (hBar) hBar.style.width = `${st.pct}%`;
+    if (sList) {
+      sList.innerHTML = !st.sessions.length
+        ? 'No 5-question mock sessions completed for this role yet.'
+        : st.sessions.slice(0, 4).map(s => {
+            const cls = s.avgScore >= 75 ? 'badge-success' : (s.avgScore >= 55 ? 'badge-check' : 'badge-error');
+            const lbl = s.avgScore >= 75 ? 'Layak' : (s.avgScore >= 55 ? 'Latihan' : 'Belum');
+            return `<div class="iv-hist-row"><span><strong>${escHtml(s.role || activeRole)}</strong> · <span class="t-muted">${escHtml(s.date || '')}</span></span><span class="badge ${cls}">${s.avgScore}% · ${lbl}</span></div>`;
+          }).join('');
+    }
   }
   syncIvTile();
 
   function fmt(sec) { return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }
+  function escHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  }
   function paintTimer() {
     tText.textContent = fmt(leftSec);
     tVal.style.strokeDashoffset = String(CIRC * (1 - leftSec / totalSec));
     tRing.classList.toggle('is-low', leftSec <= 30);
   }
+
+  /* --- 6b. Realistic Interview: Neural TTS, Mic Recorder & 9Router AI Grading --- */
+  let ivAutoSpeak = false, ivBlind = false, ivHintsRevealed = false;
+  let ttsAudio = null, ttsUrl = null, ttsActiveBtn = null;
+  let mediaRec = null, micStream = null, audioCtx = null, analyser = null, meterRaf = null;
+  let speechRec = null, liveTranscript = '', fuLiveTranscript = '';
+  let recChunks = [], recBlob = null, fuBlob = null, recUrl = null, recMime = 'audio/webm', recStartMs = 0, recDurationSec = 0, fuDurationSec = 0;
+  let isRecording = false, recTarget = 'main', lastSampleAnswer = '', lastFollowUpQ = '', lastFollowUpSample = '';
+
+  const ivSpeakBtn = $('#iv-speak-btn'), ivSpeakSampleBtn = $('#iv-speak-sample-btn'), ivTtsNote = $('#iv-tts-note');
+  const ivVoiceSel = $('#iv-voice'), ivAutoSpeakBtn = $('#iv-autospeak'), ivBlindBtn = $('#iv-blind');
+  const ivRecBtn = $('#iv-rec-btn'), ivRecBox = $('#iv-rec-box'), ivAudioPlayer = $('#iv-audio-player');
+  const ivMeter = $('#iv-meter'), ivMeterBars = $$('#iv-meter span'), ivLiveCap = $('#iv-live-caption');
+  const ivEvalCard = $('#iv-eval-card'), ivEvalLoading = $('#iv-eval-loading'), ivEvalErr = $('#iv-eval-error'), ivEvalBody = $('#iv-eval-body');
+
+  function syncHintsVisibility() {
+    const locked = $('#iv-hints-locked'), content = $('#iv-hints-content');
+    const hideNow = ivBlind && !ivHintsRevealed;
+    if (locked) locked.hidden = !hideNow;
+    if (content) content.hidden = hideNow;
+  }
+
+  function resetSpeakBtn(btn) {
+    if (!btn) return;
+    btn.classList.remove('is-playing');
+    if (btn.dataset.origHtml) { btn.innerHTML = btn.dataset.origHtml; return; }
+    const isSample = btn === ivSpeakSampleBtn;
+    btn.innerHTML = `<svg class="icon icon-sm"><use href="#i-volume"/></svg><span>${isSample ? 'Listen' : 'Listen to interviewer'}</span>`;
+  }
+
+  function stopSpeaking() {
+    if (ttsAudio) { try { ttsAudio.pause(); } catch {} ttsAudio = null; }
+    if (ttsUrl) { URL.revokeObjectURL(ttsUrl); ttsUrl = null; }
+    if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch {} }
+    if (ttsActiveBtn) { resetSpeakBtn(ttsActiveBtn); ttsActiveBtn = null; }
+  }
+
+  function speakViaBrowser(text, btn, voiceId) {
+    if (!('speechSynthesis' in window)) {
+      if (ivTtsNote) ivTtsNote.textContent = 'TTS not supported on this browser';
+      resetSpeakBtn(btn); ttsActiveBtn = null;
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const wantUk = /en-GB/i.test(voiceId), wantAu = /en-AU/i.test(voiceId), wantFem = /Ava|Sonia/i.test(voiceId);
+    const voices = window.speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+    const pick = voices.find(v => (wantUk ? /GB|UK/i.test(v.lang + v.name) : wantAu ? /AU/i.test(v.lang + v.name) : /US/i.test(v.lang + v.name)) && (wantFem ? /female|zira|aria|ava|sonia|samantha|google uk english female/i.test(v.name) : true)) || voices[0];
+    if (pick) u.voice = pick;
+    u.lang = wantUk ? 'en-GB' : (wantAu ? 'en-AU' : 'en-US');
+    u.rate = 0.96;
+    u.onend = u.onerror = () => { if (ttsActiveBtn === btn) { resetSpeakBtn(btn); ttsActiveBtn = null; } };
+    if (ivTtsNote) ivTtsNote.textContent = 'Browser Voice (set 9Router key for Neural TTS)';
+    window.speechSynthesis.speak(u);
+  }
+
+  async function speakText(text, btn) {
+    const cleanTxt = String(text || '').replace(/[“”"]/g, '').trim();
+    if (!cleanTxt) return;
+    if (ttsActiveBtn === btn) { stopSpeaking(); return; }
+    stopSpeaking();
+    ttsActiveBtn = btn;
+    if (btn) {
+      if (!btn.dataset.origHtml) btn.dataset.origHtml = btn.innerHTML;
+      if (btn.classList.contains('phrase-speak')) {
+        btn.classList.add('is-playing');
+        btn.innerHTML = '<svg class="icon icon-xs"><use href="#i-stop"/></svg>';
+      } else {
+        btn.innerHTML = '<svg class="icon icon-sm"><use href="#i-stop"/></svg><span>Stop</span>';
+      }
+    }
+    const voice = ivVoiceSel ? ivVoiceSel.value : 'edge-tts/en-US-AndrewMultilingualNeural';
+    try {
+      const res = await fetch('/api/interview/tts', {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json' },
+        body:JSON.stringify({ text: cleanTxt, voice })
+      });
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      if (!res.ok || !ct.startsWith('audio/')) throw new Error('fallback');
+      const blob = await res.blob();
+      if (ttsActiveBtn !== btn) return;
+      ttsUrl = URL.createObjectURL(blob);
+      ttsAudio = new Audio(ttsUrl);
+      if (ivTtsNote) ivTtsNote.textContent = 'Neural TTS · 9Router';
+      ttsAudio.onended = ttsAudio.onerror = () => { if (ttsActiveBtn === btn) stopSpeaking(); };
+      await ttsAudio.play();
+    } catch {
+      if (ttsActiveBtn === btn) speakViaBrowser(cleanTxt, btn, voice);
+    }
+  }
+  function releaseMicResources() {
+    if (meterRaf) { cancelAnimationFrame(meterRaf); meterRaf = null; }
+    ivMeterBars.forEach(b => { b.style.height = '6px'; });
+    if (ivMeter) ivMeter.hidden = true;
+    if (speechRec) { try { speechRec.onend = null; speechRec.stop(); } catch {} speechRec = null; }
+    if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
+    if (audioCtx) { try { audioCtx.close(); } catch {} audioCtx = null; analyser = null; }
+  }
+
+  function clearRecordingState() {
+    if (isRecording && mediaRec && mediaRec.state !== 'inactive') {
+      try { mediaRec.ondataavailable = null; mediaRec.onstop = null; mediaRec.stop(); } catch {}
+    }
+    isRecording = false; mediaRec = null; recTarget = 'main';
+    releaseMicResources();
+    recChunks = []; recBlob = null; fuBlob = null; recDurationSec = 0; fuDurationSec = 0; liveTranscript = ''; fuLiveTranscript = '';
+    if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; }
+    if (ivAudioPlayer) ivAudioPlayer.removeAttribute('src');
+    if (ivRecBox) ivRecBox.hidden = true;
+    if (ivLiveCap) { ivLiveCap.textContent = ''; ivLiveCap.hidden = true; }
+    if (ivRecBtn) {
+      ivRecBtn.classList.remove('is-recording');
+      ivRecBtn.innerHTML = '<svg class="icon icon-sm"><use href="#i-mic"/></svg><span>Record answer</span>';
+    }
+    const fuRecBtn = $('#iv-fu-rec-btn');
+    if (fuRecBtn) {
+      fuRecBtn.classList.remove('is-recording');
+      fuRecBtn.innerHTML = '<svg class="icon icon-sm"><use href="#i-mic"/></svg><span>Record follow-up</span>';
+    }
+    if (ivEvalCard) ivEvalCard.hidden = true;
+  }
+
+  function stopIvMedia() {
+    stopSpeaking();
+    if (isRecording) stopRecording();
+    else releaseMicResources();
+  }
+
   function pauseTimer() {
     if (!timerId) return;
     clearInterval(timerId); timerId = null;
-    tToggle.innerHTML = '<svg class="icon icon-sm"><use href="#i-play"/></svg><span>Resume</span>';
-    tState.innerHTML = '<svg class="icon icon-xs"><use href="#i-pause"/></svg>Paused';
+    tToggle.innerHTML = '<svg class="icon icon-sm"><use href="#i-play"/></svg><span>Resume timer</span>';
+    if (!isRecording) tState.innerHTML = '<svg class="icon icon-xs"><use href="#i-pause"/></svg>Paused';
   }
   function resetTimer() {
     clearInterval(timerId); timerId = null; leftSec = totalSec; paintTimer();
-    tToggle.innerHTML = '<svg class="icon icon-sm"><use href="#i-play"/></svg><span>Start answering</span>';
-    tState.innerHTML = '<svg class="icon icon-xs"><use href="#i-clock"/></svg>Ready to start';
+    tToggle.innerHTML = '<svg class="icon icon-sm"><use href="#i-play"/></svg><span>Timer only</span>';
+    if (!isRecording) tState.innerHTML = '<svg class="icon icon-xs"><use href="#i-clock"/></svg>Ready to start';
   }
-  tToggle.addEventListener('click', () => {
-    if (timerId) { pauseTimer(); return; }
-    if (leftSec === 0) leftSec = totalSec;
+  function startCountdown(fromRecorder = false) {
+    clearInterval(timerId);
+    if (leftSec === 0 || fromRecorder) leftSec = totalSec;
     paintTimer();
-    tToggle.innerHTML = '<svg class="icon icon-sm"><use href="#i-pause"/></svg><span>Pause</span>';
-    tState.innerHTML = '<span class="rec-dot" aria-hidden="true"></span>Answering';
+    if (!fromRecorder) {
+      tToggle.innerHTML = '<svg class="icon icon-sm"><use href="#i-pause"/></svg><span>Pause timer</span>';
+      tState.innerHTML = '<span class="rec-dot" aria-hidden="true"></span>Answering (timer only)';
+    }
     timerId = setInterval(() => {
       leftSec = Math.max(0, leftSec - 1);
       paintTimer();
       if (leftSec === 0) {
         clearInterval(timerId); timerId = null;
-        tToggle.innerHTML = '<svg class="icon icon-sm"><use href="#i-rotate"/></svg><span>Restart</span>';
+        tToggle.innerHTML = '<svg class="icon icon-sm"><use href="#i-rotate"/></svg><span>Restart timer</span>';
         tState.innerHTML = '<svg class="icon icon-xs"><use href="#i-alert"/></svg>Time is up';
+        if (isRecording) stopRecording();
       }
     }, 1000);
+  }
+  tToggle.addEventListener('click', () => {
+    if (isRecording) return;
+    if (timerId) pauseTimer(); else startCountdown(false);
   });
-  $('#timer-reset').addEventListener('click', resetTimer);
+  $('#timer-reset').addEventListener('click', () => { clearRecordingState(); resetTimer(); });
+  function startLevelMeter(stream) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      const src = audioCtx.createMediaStreamSource(stream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 64;
+      src.connect(analyser);
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      if (ivMeter) ivMeter.hidden = false;
+      const tick = () => {
+        if (!analyser || !isRecording) return;
+        analyser.getByteFrequencyData(data);
+        ivMeterBars.forEach((bar, i) => {
+          const v = data[Math.min(data.length - 1, i + 1)] || 0;
+          bar.style.height = `${Math.max(5, Math.round((v / 255) * 24))}px`;
+        });
+        meterRaf = requestAnimationFrame(tick);
+      };
+      tick();
+    } catch {}
+  }
 
-  function renderPrompt() {
+  function startBackupSpeechRec(target = 'main') {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return;
+    try {
+      speechRec = new SR();
+      speechRec.lang = 'en-US';
+      speechRec.continuous = true;
+      speechRec.interimResults = true;
+      let finalTxt = '';
+      speechRec.onresult = ev => {
+        let interim = '';
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const t = ev.results[i][0].transcript;
+          if (ev.results[i].isFinal) finalTxt += t + ' ';
+          else interim += t;
+        }
+        const combined = (finalTxt + interim).trim();
+        if (target === 'followup') {
+          fuLiveTranscript = combined;
+          const st = $('#iv-fu-status');
+          if (st && combined) st.textContent = '“' + combined.slice(-110) + '”';
+        } else {
+          liveTranscript = combined;
+          if (ivLiveCap && liveTranscript) {
+            ivLiveCap.hidden = false;
+            ivLiveCap.textContent = '“' + liveTranscript.slice(-140) + '”';
+          }
+        }
+      };
+      speechRec.onerror = () => {};
+      speechRec.onend = () => { if (isRecording && speechRec) { try { speechRec.start(); } catch {} } };
+      speechRec.start();
+    } catch { speechRec = null; }
+  }
+
+  async function startRecording(target = 'main') {
+    stopSpeaking();
+    if (target === 'main') {
+      clearRecordingState();
+    } else {
+      if (isRecording) stopRecording();
+      releaseMicResources();
+      fuBlob = null; fuLiveTranscript = ''; fuDurationSec = 0;
+    }
+    recTarget = target;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+      if (target === 'followup') {
+        const st = $('#iv-fu-status'); if (st) st.textContent = 'Mic unavailable — type follow-up below.';
+        $('#iv-fu-input')?.focus();
+      } else {
+        if (ivEvalCard) {
+          ivEvalCard.hidden = false;
+          ivEvalLoading.hidden = true; ivEvalBody.hidden = true; ivEvalErr.hidden = false;
+          $('#iv-eval-error-txt').textContent = 'Microphone recording is not available in this browser/context. Use HTTPS / localhost, or expand "Type your English answer instead" below.';
+        }
+        const det = $('#iv-type-details'); if (det) det.open = true;
+      }
+      return;
+    }
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({
+        audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true }
+      });
+    } catch (err) {
+      if (target === 'followup') {
+        const st = $('#iv-fu-status'); if (st) st.textContent = `Mic blocked (${err.message || 'denied'}) — type below.`;
+        $('#iv-fu-input')?.focus();
+      } else {
+        if (ivEvalCard) {
+          ivEvalCard.hidden = false;
+          ivEvalLoading.hidden = true; ivEvalBody.hidden = true; ivEvalErr.hidden = false;
+          $('#iv-eval-error-txt').textContent = `Microphone permission denied or no mic found (${err.message || 'blocked'}). Allow microphone access or type your answer below.`;
+        }
+        const det = $('#iv-type-details'); if (det) det.open = true;
+      }
+      return;
+    }
+    const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus', 'audio/mp4', ''];
+    recMime = candidates.find(m => !m || (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m))) || '';
+    recChunks = [];
+    mediaRec = new MediaRecorder(micStream, recMime ? { mimeType:recMime, audioBitsPerSecond:48000 } : { audioBitsPerSecond:48000 });
+    recMime = mediaRec.mimeType || recMime || 'audio/webm';
+    isRecording = true;
+    recStartMs = Date.now();
+
+    mediaRec.ondataavailable = e => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
+    mediaRec.onstop = () => {
+      releaseMicResources();
+      if (!recChunks.length) return;
+      if (recTarget === 'followup') {
+        fuBlob = new Blob(recChunks, { type:recMime });
+        evaluateFollowUp(false);
+        return;
+      }
+      recBlob = new Blob(recChunks, { type:recMime });
+      if (recUrl) URL.revokeObjectURL(recUrl);
+      recUrl = URL.createObjectURL(recBlob);
+      if (ivAudioPlayer) ivAudioPlayer.src = recUrl;
+      $('#iv-rec-dur').textContent = fmt(recDurationSec);
+      if (ivRecBox) {
+        ivRecBox.hidden = false;
+        ivRecBox.scrollIntoView({ behavior:'smooth', block:'nearest' });
+      }
+    };
+
+    mediaRec.start(250);
+    startBackupSpeechRec(target);
+    if (target === 'followup') {
+      const fuBtn = $('#iv-fu-rec-btn'), st = $('#iv-fu-status');
+      if (fuBtn) {
+        fuBtn.classList.add('is-recording');
+        fuBtn.innerHTML = '<svg class="icon icon-sm"><use href="#i-stop"/></svg><span>Stop &amp; evaluate</span>';
+      }
+      if (st) st.textContent = 'Listening to your follow-up answer…';
+    } else {
+      startLevelMeter(micStream);
+      startCountdown(true);
+      ivRecBtn.classList.add('is-recording');
+      ivRecBtn.innerHTML = '<svg class="icon icon-sm"><use href="#i-stop"/></svg><span>Stop &amp; finish</span>';
+      tState.innerHTML = '<span class="rec-dot is-pulse" aria-hidden="true"></span>Recording your answer…';
+    }
+  }
+
+  function stopRecording() {
+    if (!isRecording) return;
+    isRecording = false;
+    const dur = Math.max(1, Math.round((Date.now() - recStartMs) / 1000));
+    if (recTarget === 'followup') {
+      fuDurationSec = dur;
+      const fuBtn = $('#iv-fu-rec-btn'), st = $('#iv-fu-status');
+      if (fuBtn) {
+        fuBtn.classList.remove('is-recording');
+        fuBtn.innerHTML = '<svg class="icon icon-sm"><use href="#i-mic"/></svg><span>Record follow-up</span>';
+      }
+      if (st) st.textContent = 'Evaluating follow-up answer…';
+    } else {
+      recDurationSec = dur;
+      clearInterval(timerId); timerId = null;
+      if (ivRecBtn) {
+        ivRecBtn.classList.remove('is-recording');
+        ivRecBtn.innerHTML = '<svg class="icon icon-sm"><use href="#i-mic"/></svg><span>Record answer</span>';
+      }
+      tState.innerHTML = '<svg class="icon icon-xs"><use href="#i-check-circle"/></svg>Answer recorded · Ready for AI evaluation';
+    }
+    if (mediaRec && mediaRec.state !== 'inactive') {
+      try { mediaRec.stop(); } catch { releaseMicResources(); }
+    } else {
+      releaseMicResources();
+    }
+  }
+  function blobToBase64(blob) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result || '').replace(/^data:[^;]+;base64,/, ''));
+      r.onerror = () => reject(new Error('Failed to read recorded audio.'));
+      r.readAsDataURL(blob);
+    });
+  }
+
+  function paintSubScore(idNum, idBar, val) {
+    const v = Math.max(0, Math.min(100, Math.round(Number(val) || 0)));
+    $(`#iv-sc-${idNum}`).textContent = `${v}/100`;
+    const bar = $(`#iv-bar-${idBar}`);
+    bar.style.width = `${v}%`;
+    bar.style.background = v >= 75 ? 'var(--success)' : (v >= 55 ? 'var(--warning)' : 'var(--error)');
+  }
+
+  function renderEvalResult(data) {
+    const ev = data.evaluation;
     const p = ivView[ivIdx];
-    $('.js-iv-pos').textContent = `Question ${ivIdx + 1} of ${ivView.length}`;
+    ivEvalLoading.hidden = true;
+    ivEvalErr.hidden = true;
+    ivEvalBody.hidden = false;
+
+    const ring = $('#iv-eval-ring');
+    ring.style.setProperty('--p', String(ev.overallScore));
+    ring.setAttribute('data-label', `${ev.overallScore}`);
+    ring.style.background = `conic-gradient(${ev.overallScore >= 75 ? 'var(--success)' : ev.overallScore >= 55 ? 'var(--warning)' : 'var(--error)'} calc(${ev.overallScore}*1%), var(--track) 0)`;
+
+    const verd = $('#iv-eval-verdict');
+    const cls = ev.verdict === 'LAYAK' ? 'is-layak' : (ev.verdict === 'BELUM_LAYAK' ? 'is-belum' : 'is-latihan');
+    const ico = ev.verdict === 'LAYAK' ? 'check-circle' : (ev.verdict === 'BELUM_LAYAK' ? 'x-circle' : 'alert');
+    verd.className = `eval-verdict ${cls}`;
+    verd.innerHTML = `<svg class="icon icon-xs"><use href="#i-${ico}"/></svg>${escHtml(ev.verdictLabel)}`;
+    $('#iv-eval-model').textContent = data.mode === 'local-coach' ? 'Offline SOP Coach' : `9Router · ${data.model || 'AI'}`;
+    $('#iv-eval-feedback').textContent = ev.coachFeedbackId || '';
+
+    paintSubScore('content', 'content', ev.scores?.content);
+    paintSubScore('english', 'english', ev.scores?.english);
+    paintSubScore('delivery', 'delivery', ev.scores?.delivery);
+
+    $('#iv-eval-transcript').textContent = ev.transcript || '(No clear spoken English detected in recording)';
+
+    const pts = [
+      ...(ev.coveredPoints || []).map(s => `<div class="row row-sm" style="align-items:flex-start"><svg class="icon icon-sm" style="color:var(--success-text);margin-top:2px"><use href="#i-check-circle"/></svg><span class="t-small">${escHtml(s)}</span></div>`),
+      ...(ev.missingPoints || []).map(s => `<div class="row row-sm" style="align-items:flex-start"><svg class="icon icon-sm" style="color:var(--warning-text);margin-top:2px"><use href="#i-alert"/></svg><span class="t-small">${escHtml(s)}</span></div>`)
+    ];
+    $('#iv-eval-points-wrap').hidden = !pts.length;
+    $('#iv-eval-points').innerHTML = pts.join('');
+
+    const fixes = ev.grammarFixes || [];
+    $('#iv-eval-fixes-wrap').hidden = false;
+    $('#iv-eval-fixes').innerHTML = fixes.length
+      ? fixes.map(f => `<div class="eval-fix">${f.said ? `<span class="eval-said">“${escHtml(f.said)}”</span>` : ''}${f.better ? `<span class="eval-better">→ “${escHtml(f.better)}”</span>` : ''}${f.reason ? `<span class="t-small t-muted">${escHtml(f.reason)}</span>` : ''}</div>`).join('')
+      : '<div class="note" style="background:var(--success-tint);color:var(--success-text)"><svg class="icon icon-sm"><use href="#i-check-circle"/></svg><span>Grammar dan pilihan kata sudah jelas dan natural untuk interview kapal pesiar.</span></div>';
+
+    lastSampleAnswer = ev.sampleAnswerEn || '';
+    $('#iv-eval-sample-wrap').hidden = !lastSampleAnswer;
+    $('#iv-eval-sample').textContent = lastSampleAnswer;
+
+    if (p) recordIvQuestionScore(p, ev);
+
+    lastFollowUpQ = ev.followUpQuestionEn || (p ? `Can you give a concrete shipboard example of how you apply that SOP under pressure as a ${p.role}?` : '');
+    const fuWrap = $('#iv-fu-wrap');
+    if (fuWrap) {
+      fuWrap.hidden = !lastFollowUpQ;
+      $('#iv-fu-q').textContent = lastFollowUpQ;
+      $('#iv-fu-hint').textContent = ev.followUpHintId || 'Jawab singkat & jelas (2–3 kalimat) untuk memperdalam poin SOP di atas.';
+      $('#iv-fu-input').value = '';
+      $('#iv-fu-status').textContent = 'Record a quick spoken reply or type below';
+      $('#iv-fu-result').hidden = true;
+      $('#iv-fu-result').innerHTML = '';
+    }
+
+    const mockNextWrap = $('#iv-mock-next-wrap');
+    if (ivMock.active && p) {
+      ivMock.results[ivMock.step] = {
+        q: p.q, role: p.role, cat: p.cat,
+        score: ev.overallScore, verdict: ev.verdict, verdictLabel: ev.verdictLabel,
+        scores: { content: Number(ev.scores?.content) || ev.overallScore, english: Number(ev.scores?.english) || ev.overallScore, delivery: Number(ev.scores?.delivery) || ev.overallScore }
+      };
+      paintMockSteps();
+      if (mockNextWrap) {
+        mockNextWrap.hidden = false;
+        const isLast = ivMock.step >= ivMock.deck.length - 1;
+        $('#iv-mock-next-btn').innerHTML = isLast
+          ? 'Finish &amp; View Final Mock Report <svg class="icon icon-sm"><use href="#i-flag"/></svg>'
+          : `Next Mock Question (${ivMock.step + 2} of ${ivMock.deck.length}) <svg class="icon icon-sm"><use href="#i-arrow-right"/></svg>`;
+      }
+    } else if (mockNextWrap) {
+      mockNextWrap.hidden = true;
+    }
+
+    if (ivBlind) { ivHintsRevealed = true; syncHintsVisibility(); }
+    ivEvalCard.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  }
+  async function evaluateFollowUp(useTyped = false) {
+    const p = ivView[ivIdx];
+    if (!p || !lastFollowUpQ) return;
+    const typed = ($('#iv-fu-input')?.value || '').trim();
+    if (useTyped && !typed) { $('#iv-fu-input')?.focus(); return; }
+    if (!useTyped && !fuBlob && !fuLiveTranscript) return;
+
+    stopSpeaking();
+    const resBox = $('#iv-fu-result'), sendBtn = $('#iv-fu-send-btn'), st = $('#iv-fu-status');
+    resBox.hidden = false;
+    resBox.innerHTML = '<div class="row row-sm"><span class="spin-dot"></span><span class="t-small">Evaluating follow-up reply…</span></div>';
+    if (sendBtn) sendBtn.disabled = true;
+
+    try {
+      const audioBase64 = (!useTyped && fuBlob) ? await blobToBase64(fuBlob) : '';
+      const res = await fetch('/api/interview/evaluate', {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json' },
+        body:JSON.stringify({
+          question: lastFollowUpQ, parentQuestion: p.q, isFollowUp: true,
+          role: p.role, category: p.cat, expectedSteps: p.steps, usefulPhrases: p.phrases,
+          audioBase64, mimeType: recMime,
+          durationSec: useTyped ? 0 : fuDurationSec,
+          clientTranscript: useTyped ? typed : fuLiveTranscript
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        resBox.innerHTML = `<div class="t-small" style="color:var(--error-text)">${escHtml(data.error || 'Could not evaluate follow-up.')}</div>`;
+        return;
+      }
+      const fev = data.evaluation;
+      lastFollowUpSample = fev.sampleAnswerEn || '';
+      const cls = fev.verdict === 'LAYAK' ? 'badge-success' : (fev.verdict === 'BELUM_LAYAK' ? 'badge-error' : 'badge-check');
+      let bonusTxt = '';
+      if (fev.overallScore >= 75) {
+        const curRec = getIvRecord(p);
+        if (curRec && curRec.best < 100) {
+          const boosted = Math.min(100, curRec.best + 3);
+          recordIvQuestionScore(p, { overallScore: boosted });
+          bonusTxt = ' · +3 Bonus';
+        }
+        if (ivMock.active && ivMock.results[ivMock.step]) {
+          ivMock.results[ivMock.step].score = Math.min(100, ivMock.results[ivMock.step].score + 3);
+          paintMockSteps();
+        }
+      }
+      if (st) st.textContent = 'Follow-up evaluated';
+      resBox.innerHTML = `<div class="row between wrap" style="gap:6px"><span class="badge ${cls}">Follow-Up: ${fev.overallScore}/100 · ${escHtml(fev.verdictLabel)}${bonusTxt}</span>${lastFollowUpSample ? '<button class="btn btn-ghost btn-sm" type="button" id="iv-fu-sample-speak"><svg class="icon icon-sm"><use href="#i-volume"/></svg><span>Listen model</span></button>' : ''}</div>` +
+        (fev.transcript ? `<p class="t-small t-muted" style="margin:0;font-style:italic">“${escHtml(fev.transcript)}”</p>` : '') +
+        `<p class="t-small" style="margin:0">${escHtml(fev.coachFeedbackId || '')}</p>` +
+        (lastFollowUpSample ? `<p class="eval-sample" style="margin:0;font-size:14px">${escHtml(lastFollowUpSample)}</p>` : '');
+      $('#iv-fu-sample-speak')?.addEventListener('click', e => speakText(lastFollowUpSample, e.currentTarget));
+    } catch (err) {
+      resBox.innerHTML = `<div class="t-small" style="color:var(--error-text)">Network error: ${escHtml(err.message || 'failed')}</div>`;
+    } finally {
+      if (sendBtn) sendBtn.disabled = false;
+    }
+  }
+
+  async function evaluateAnswer(useTyped = false) {
+    const p = ivView[ivIdx];
+    if (!p) return;
+    const typed = ($('#iv-type-input')?.value || '').trim();
+    if (useTyped && !typed) { $('#iv-type-input')?.focus(); return; }
+    if (!useTyped && !recBlob) return;
+
+    stopSpeaking();
+    ivEvalCard.hidden = false;
+    ivEvalLoading.hidden = false;
+    ivEvalErr.hidden = true;
+    ivEvalBody.hidden = true;
+    $('#iv-eval-btn').disabled = true;
+    $('#iv-eval-text-btn').disabled = true;
+    ivEvalCard.scrollIntoView({ behavior:'smooth', block:'nearest' });
+
+    try {
+      const audioBase64 = useTyped ? '' : await blobToBase64(recBlob);
+      const res = await fetch('/api/interview/evaluate', {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json' },
+        body:JSON.stringify({
+          question: p.q, role: p.role, category: p.cat,
+          expectedSteps: p.steps, usefulPhrases: p.phrases,
+          audioBase64, mimeType: recMime,
+          durationSec: useTyped ? 0 : recDurationSec,
+          clientTranscript: useTyped ? typed : liveTranscript
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        ivEvalLoading.hidden = true;
+        ivEvalErr.hidden = false;
+        $('#iv-eval-error-txt').textContent = data.error || `Evaluation failed (HTTP ${res.status}).`;
+        $('#iv-eval-cfg-btn').hidden = !data.needKey && res.status !== 401 && res.status !== 502;
+        return;
+      }
+      renderEvalResult(data);
+    } catch (err) {
+      ivEvalLoading.hidden = true;
+      ivEvalErr.hidden = false;
+      $('#iv-eval-error-txt').textContent = `Network error: ${err.message || 'Could not reach server.'}`;
+      $('#iv-eval-cfg-btn').hidden = false;
+    } finally {
+      $('#iv-eval-btn').disabled = false;
+      $('#iv-eval-text-btn').disabled = false;
+    }
+  }
+
+  function openAiSettings() {
+    go('pengaturan');
+    setTimeout(() => {
+      const sec = $('#ai-settings-section');
+      if (sec) sec.scrollIntoView({ behavior:'smooth', block:'start' });
+      $('#ai-cfg-key')?.focus();
+    }, 80);
+  }
+
+  ivSpeakBtn.addEventListener('click', () => { const p = ivView[ivIdx]; if (p) speakText(p.q, ivSpeakBtn); });
+  ivSpeakSampleBtn.addEventListener('click', () => { if (lastSampleAnswer) speakText(lastSampleAnswer, ivSpeakSampleBtn); });
+  $('#iv-fu-speak-btn')?.addEventListener('click', e => { if (lastFollowUpQ) speakText(lastFollowUpQ, e.currentTarget); });
+  $('#iv-fu-rec-btn')?.addEventListener('click', () => {
+    if (isRecording && recTarget === 'followup') stopRecording();
+    else startRecording('followup');
+  });
+  $('#iv-fu-send-btn')?.addEventListener('click', () => evaluateFollowUp(true));
+  $('#iv-fu-input')?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); evaluateFollowUp(true); } });
+  $('#iv-speak-all-phrases')?.addEventListener('click', e => {
+    const p = ivView[ivIdx];
+    if (p && p.phrases?.length) speakText(p.phrases.join(' '), e.currentTarget);
+  });
+  $('.js-iv-phrases')?.addEventListener('click', e => {
+    const btn = e.target.closest('[data-phrase-idx]');
+    if (!btn) return;
+    const p = ivView[ivIdx];
+    const txt = p?.phrases?.[Number(btn.dataset.phraseIdx)];
+    if (txt) speakText(txt, btn);
+  });
+  ivRecBtn.addEventListener('click', () => { if (isRecording) stopRecording(); else startRecording('main'); });
+  $('#iv-rerecord-btn').addEventListener('click', () => startRecording('main'));
+  $('#iv-eval-btn').addEventListener('click', () => evaluateAnswer(false));
+  $('#iv-eval-text-btn').addEventListener('click', () => evaluateAnswer(true));
+  $('#iv-ai-status-btn').addEventListener('click', openAiSettings);
+  $('#iv-eval-cfg-btn').addEventListener('click', openAiSettings);
+  $('#iv-reveal-hints').addEventListener('click', () => { ivHintsRevealed = true; syncHintsVisibility(); });
+  ivAutoSpeakBtn.addEventListener('click', () => {
+    ivAutoSpeak = !ivAutoSpeak;
+    ivAutoSpeakBtn.setAttribute('aria-pressed', String(ivAutoSpeak));
+    if (ivAutoSpeak && ivView[ivIdx]) speakText(ivView[ivIdx].q, ivSpeakBtn);
+  });
+
+  function shufArr(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function buildMockDeck(role) {
+    const picked = new Set();
+    const take = list => {
+      for (const item of list) {
+        if (!picked.has(item.q)) { picked.add(item.q); return item; }
+      }
+      return null;
+    };
+    const intros = shufArr(prompts.filter(p => p.role === 'General' && /Intro|Motivation/i.test(p.cat)));
+    const roleAll = prompts.filter(p => p.role === role);
+    const rolePrioritized = [...shufArr(roleAll.filter(p => !isIvMastered(p))), ...shufArr(roleAll.filter(isIvMastered))];
+    const closers = shufArr(prompts.filter(p => (p.role === 'General' || p.role === role) && /Emergency|Teamwork|Fire|Biohazard|Safety|Complaint|Recovery/i.test(p.cat)));
+
+    const deck = [];
+    const q1 = take(intros) || take(shufArr(prompts.filter(p => p.role === 'General')));
+    if (q1) deck.push(q1);
+    while (deck.length < 4) {
+      const nxt = take(rolePrioritized);
+      if (!nxt) break;
+      deck.push(nxt);
+    }
+    const q5 = take(closers) || take(rolePrioritized) || take(shufArr(prompts.filter(p => p.role === 'General')));
+    if (q5 && deck.length < 5) deck.push(q5);
+    return deck.slice(0, 5);
+  }
+  function paintMockSteps() {
+    const box = $('#iv-mock-steps');
+    if (!box || !ivMock.active) return;
+    box.innerHTML = ivMock.deck.map((_, i) => {
+      const r = ivMock.results[i];
+      const active = i === ivMock.step;
+      const cls = active ? 'is-active' : (r ? (r.score >= 75 ? 'is-done' : 'is-warn') : '');
+      return `<button type="button" class="mock-step ${cls}" data-mock-step="${i}">Q${i + 1}${r ? ` · ${r.score}%` : ''}</button>`;
+    }).join('');
+  }
+  $('#iv-mock-steps')?.addEventListener('click', e => {
+    const btn = e.target.closest('[data-mock-step]');
+    if (!btn || !ivMock.active) return;
+    const idx = Number(btn.dataset.mockStep);
+    if (idx === ivMock.step || ivMock.results[idx] || idx === 0 || ivMock.results[idx - 1]) {
+      ivMock.step = idx; ivIdx = idx;
+      paintMockSteps();
+      renderPrompt(true);
+    }
+  });
+  ivBlindBtn.addEventListener('click', () => {
+    ivBlind = !ivBlind;
+    ivHintsRevealed = false;
+    ivBlindBtn.setAttribute('aria-pressed', String(ivBlind));
+    syncHintsVisibility();
+  });
+
+  function startMockInterview() {
+    const deck = buildMockDeck(activeRole);
+    ivMock = { active:true, role:activeRole, deck, step:0, results:Array(deck.length).fill(null) };
+    ivView = deck.slice();
+    ivIdx = 0;
+    ivBlind = true;
+    ivBlindBtn.setAttribute('aria-pressed', 'true');
+    $('#iv-mock-title').textContent = `5-Q Agency Screening · ${activeRole}`;
+    $('#iv-mock-banner').hidden = false;
+    $('#iv-mock-report').hidden = true;
+    $('#iv-main-cols').hidden = false;
+    $('#iv-nav-row').hidden = true;
+    paintMockSteps();
+    renderPrompt(true);
+  }
+  function finishMockInterview() {
+    const done = ivMock.results.map((r, i) => r || { q: ivMock.deck[i]?.q || '', cat: ivMock.deck[i]?.cat || '', score: 0, verdict: 'BELUM_LAYAK', scores:{ content:0, english:0, delivery:0 } });
+    const n = done.length || 1;
+    const avg = k => Math.round(done.reduce((a, r) => a + (Number(k ? r.scores?.[k] : r.score) || 0), 0) / n);
+    const avgScore = avg(''), contentAvg = avg('content'), englishAvg = avg('english'), deliveryAvg = avg('delivery');
+    const verdict = avgScore >= 75 ? 'LAYAK' : (avgScore >= 55 ? 'PERLU_LATIHAN' : 'BELUM_LAYAK');
+    const verdictLabel = verdict === 'LAYAK' ? 'Layak · Hire Ready' : (verdict === 'PERLU_LATIHAN' ? 'Perlu Latihan · Almost Ready' : 'Belum Layak · Needs Practice');
+    const dateStr = new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short' });
+
+    if (!Array.isArray(prog.ivSessions)) prog.ivSessions = [];
+    prog.ivSessions.unshift({ date: dateStr, role: ivMock.role, avgScore, contentAvg, englishAvg, deliveryAvg, verdict, verdictLabel });
+    prog.ivSessions = prog.ivSessions.slice(0, 10);
+    saveProgress();
+    syncIvTile();
+    if (typeof renderHomeStats === 'function') renderHomeStats();
+
+    stopSpeaking();
+    $('#iv-main-cols').hidden = true;
+    $('#iv-mock-banner').hidden = true;
+    const rep = $('#iv-mock-report');
+    rep.hidden = false;
+    $('#iv-mr-meta').textContent = `${ivMock.role} · ${dateStr}`;
+    const ring = $('#iv-mr-ring');
+    ring.style.setProperty('--p', String(avgScore));
+    ring.setAttribute('data-label', `${avgScore}`);
+    ring.style.background = `conic-gradient(${avgScore >= 75 ? 'var(--success)' : avgScore >= 55 ? 'var(--warning)' : 'var(--error)'} calc(${avgScore}*1%), var(--track) 0)`;
+
+    const vEl = $('#iv-mr-verdict');
+    vEl.className = `eval-verdict ${verdict === 'LAYAK' ? 'is-layak' : (verdict === 'BELUM_LAYAK' ? 'is-belum' : 'is-latihan')}`;
+    vEl.textContent = verdictLabel;
+    $('#iv-mr-summary').textContent = verdict === 'LAYAK'
+      ? `Selamat! Rata-rata 5 soal simulasi posisi ${ivMock.role} mencapai ${avgScore}% (Layak untuk lanjut ke principal interview).`
+      : `Skor simulasi 5 soal posisi ${ivMock.role}: ${avgScore}%. Fokus latih kembali pertanyaan di bawah yang skornya masih di bawah 75%.`;
+
+    const paintMrBar = (k, v) => {
+      $(`#iv-mr-sc-${k}`).textContent = `${v}/100`;
+      const b = $(`#iv-mr-bar-${k}`); b.style.width = `${v}%`;
+      b.style.background = v >= 75 ? 'var(--success)' : (v >= 55 ? 'var(--warning)' : 'var(--error)');
+    };
+    paintMrBar('content', contentAvg); paintMrBar('english', englishAvg); paintMrBar('delivery', deliveryAvg);
+    $('#iv-mr-list').innerHTML = done.map((r, i) => {
+      const bCls = r.score >= 75 ? 'badge-success' : (r.score >= 55 ? 'badge-check' : 'badge-error');
+      return `<div class="iv-hist-row"><span style="min-width:0"><strong>Q${i + 1}.</strong> ${escHtml(r.q)}</span><span class="badge ${bCls}" style="flex:none">${r.score}%</span></div>`;
+    }).join('');
+    rep.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+  function exitMockInterview(rerender = true) {
+    ivMock = { active:false, role:'', deck:[], step:0, results:[] };
+    $('#iv-mock-banner').hidden = true;
+    $('#iv-mock-report').hidden = true;
+    $('#iv-main-cols').hidden = false;
+    $('#iv-nav-row').hidden = false;
+    if ($('#iv-mock-next-wrap')) $('#iv-mock-next-wrap').hidden = true;
+    if (rerender) applyIvFilter(ivFilter);
+  }
+  $('#iv-start-mock-btn')?.addEventListener('click', startMockInterview);
+  $('#iv-exit-mock-btn')?.addEventListener('click', () => exitMockInterview(true));
+  $('#iv-mr-back-btn')?.addEventListener('click', () => exitMockInterview(true));
+  $('#iv-mr-retry-btn')?.addEventListener('click', startMockInterview);
+  $('#iv-mock-next-btn')?.addEventListener('click', () => {
+    if (!ivMock.active) return;
+    if (ivMock.step < ivMock.deck.length - 1) {
+      ivMock.step++; ivIdx = ivMock.step;
+      paintMockSteps();
+      renderPrompt(true);
+    } else {
+      finishMockInterview();
+    }
+  });
+
+  function renderPrompt(autoSpeakNow = false) {
+    const p = ivView[ivIdx];
+    if (!p) return;
+    stopSpeaking();
+    clearRecordingState();
+    if ($('#iv-type-input')) $('#iv-type-input').value = '';
+    if ($('#iv-mock-next-wrap')) $('#iv-mock-next-wrap').hidden = !(ivMock.active && ivMock.results[ivMock.step]);
+    ivHintsRevealed = false;
+    syncHintsVisibility();
+    $('.js-iv-pos').textContent = ivMock.active
+      ? `Mock Q${ivMock.step + 1} of ${ivMock.deck.length}`
+      : `Question ${ivIdx + 1} of ${ivView.length}`;
+    paintQuestionMasteryBadge(p);
     $('.js-iv-cat').textContent = `${p.role} · ${p.cat}`;
     $('.js-iv-q').textContent = p.q;
     $('.js-iv-steps').innerHTML = p.steps.map(s => `<li>${s}</li>`).join('');
-    $('.js-iv-phrases').innerHTML = p.phrases.map(s => `<p class="phrase">${s}</p>`).join('');
+    $('.js-iv-phrases').innerHTML = p.phrases.map((s, idx) =>
+      `<div class="phrase-row"><span>${s}</span><button class="phrase-speak" type="button" data-phrase-idx="${idx}" aria-label="Listen to phrase" title="Listen to pronunciation"><svg class="icon icon-xs"><use href="#i-volume"/></svg></button></div>`
+    ).join('');
     resetTimer();
+    if (autoSpeakNow && ivAutoSpeak && currentScreen === 'interview') speakText(p.q, ivSpeakBtn);
   }
-  function applyIvFilter(val) {
-    ivFilter = val;
-    ivView = val === 'all' ? prompts.slice() : prompts.filter(p => p.role === val);
+  function applyIvFilter(val, doShuffle = false) {
+    if (ivMock.active) exitMockInterview(false);
+    ivFilter = val || 'my-role';
+    const sel = $('#iv-filter');
+    if (sel && sel.value !== ivFilter) sel.value = ivFilter;
+    const rolePool = prompts.filter(p => roleMatchesFilter(p.role, ivFilter));
+    let filtered = ivUnmasteredOnly ? rolePool.filter(p => !isIvMastered(p)) : rolePool.slice();
+    let note = '';
+    if (ivUnmasteredOnly && !filtered.length && rolePool.length) {
+      filtered = rolePool.slice();
+      note = ' · All mastered!';
+    }
+    if (!filtered.length) filtered = prompts.slice();
+    if (doShuffle) filtered = shufArr(filtered);
+    ivView = filtered;
     ivIdx = 0;
-    $('#iv-count').textContent = `Showing ${ivView.length} of ${prompts.length} questions`;
-    renderPrompt();
+    $('#iv-count').textContent = `Showing ${ivView.length} of ${rolePool.length} questions (${prompts.length} total)${note}`;
+    syncIvTile();
+    renderPrompt(false);
   }
   $('#iv-filter').addEventListener('change', e => applyIvFilter(e.target.value));
-  $('.js-iv-prev').addEventListener('click', () => { ivIdx = (ivIdx - 1 + ivView.length) % ivView.length; renderPrompt(); });
-  $('.js-iv-next').addEventListener('click', () => { ivIdx = (ivIdx + 1) % ivView.length; renderPrompt(); });
+  $('#iv-unmastered')?.addEventListener('click', e => {
+    ivUnmasteredOnly = !ivUnmasteredOnly;
+    e.currentTarget.setAttribute('aria-pressed', String(ivUnmasteredOnly));
+    applyIvFilter(ivFilter);
+  });
+  $('#iv-shuffle-btn')?.addEventListener('click', () => applyIvFilter(ivFilter, true));
+  $('.js-iv-prev').addEventListener('click', () => { ivIdx = (ivIdx - 1 + ivView.length) % ivView.length; renderPrompt(true); });
+  $('.js-iv-next').addEventListener('click', () => { ivIdx = (ivIdx + 1) % ivView.length; renderPrompt(true); });
   applyIvFilter(ivFilter);
+  /* --- 6c. 9Router Settings & Live Connection Status --- */
+  async function refreshAiStatus() {
+    if (!Auth.currentUser()) return;
+    try {
+      const [cfgRes, stRes] = await Promise.all([fetch('/api/ai/config'), fetch('/api/ai/status')]);
+      const cfg = await cfgRes.json().catch(() => ({}));
+      const st = await stRes.json().catch(() => ({}));
+      if (cfg.ok) {
+        if ($('#ai-cfg-url') && !$('#ai-cfg-url').matches(':focus')) $('#ai-cfg-url').value = cfg.baseUrl || '';
+        if ($('#ai-cfg-model') && !$('#ai-cfg-model').matches(':focus')) $('#ai-cfg-model').value = cfg.model || '9router';
+        if ($('#ai-cfg-voice') && cfg.ttsVoice) $('#ai-cfg-voice').value = cfg.ttsVoice;
+        if (ivVoiceSel && cfg.ttsVoice && !ivVoiceSel.dataset.touched) ivVoiceSel.value = cfg.ttsVoice;
+        const hint = $('#ai-cfg-key-hint');
+        if (hint) hint.textContent = cfg.hasKey ? `(Active: ${cfg.maskedKey} · ${cfg.keySource})` : '(No API key saved yet)';
+        const clr = $('#ai-cfg-clear');
+        if (clr) clr.hidden = cfg.keySource !== 'saved';
+      }
+      if (st.ok && st.status) {
+        paintAiStatusBadges(st.status);
+        const dl = $('#ai-model-list');
+        if (dl) {
+          const mods = [...new Set(['9router', ...(st.status.comboModels || []), ...(st.status.audioModels || [])])];
+          dl.innerHTML = mods.map(m => `<option value="${escHtml(m)}"></option>`).join('');
+        }
+      }
+    } catch {}
+  }
+
+  function paintAiStatusBadges(s) {
+    const topTxt = $('#iv-ai-status-txt'), setBadge = $('#ai-cfg-badge');
+    if (s.reachable && s.authOk) {
+      if (topTxt) topTxt.textContent = '9Router Ready';
+      if (setBadge) { setBadge.className = 'badge badge-success'; setBadge.textContent = `Connected · ${s.modelsCount} models`; }
+    } else if (s.reachable && !s.authOk) {
+      if (topTxt) topTxt.textContent = '9Router · Set Key';
+      if (setBadge) { setBadge.className = 'badge badge-check'; setBadge.textContent = 'Key Required'; }
+    } else {
+      if (topTxt) topTxt.textContent = '9Router Offline';
+      if (setBadge) { setBadge.className = 'badge badge-error'; setBadge.textContent = 'Offline'; }
+    }
+  }
+
+  ivVoiceSel.addEventListener('change', () => { ivVoiceSel.dataset.touched = '1'; });
+  $('#ai-cfg-save')?.addEventListener('click', async () => {
+    const btn = $('#ai-cfg-save'), msg = $('#ai-cfg-msg');
+    btn.disabled = true;
+    msg.hidden = true;
+    try {
+      const res = await fetch('/api/ai/config', {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json' },
+        body:JSON.stringify({
+          baseUrl: $('#ai-cfg-url').value.trim(),
+          apiKey: $('#ai-cfg-key').value.trim(),
+          model: $('#ai-cfg-model').value.trim() || '9router',
+          ttsVoice: $('#ai-cfg-voice').value
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Failed to save config.');
+      $('#ai-cfg-key').value = '';
+      if (data.ttsVoice && ivVoiceSel) ivVoiceSel.value = data.ttsVoice;
+      paintAiStatusBadges(data.status || {});
+      const okAll = data.status?.reachable && data.status?.authOk;
+      msg.className = `note ${okAll ? 'note-extra' : 'note-check'}`;
+      msg.textContent = okAll
+        ? `9Router connected (${data.status.modelsCount} models available, model "${data.model}" ready for Neural TTS & AI grading).`
+        : (data.status?.error || 'Saved, but 9Router returned a warning.');
+      msg.hidden = false;
+      await refreshAiStatus();
+    } catch (err) {
+      msg.className = 'note note-check';
+      msg.textContent = err.message || 'Could not save 9Router config.';
+      msg.hidden = false;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+  $('#ai-cfg-clear')?.addEventListener('click', async () => {
+    await fetch('/api/ai/config', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ clearKey:true }) });
+    const msg = $('#ai-cfg-msg');
+    if (msg) { msg.className = 'note note-check'; msg.textContent = 'Saved API key cleared.'; msg.hidden = false; }
+    await refreshAiStatus();
+  });
 
   /* --- 7. Settings: dark mode, switches, text size, reset --- */
   const darkToggle = $('#dark-toggle');
@@ -2331,10 +3827,13 @@ const Auth = (() => {
         prog = blankProgress();
         doneSet.clear();
         savedSet.clear();
+        clearJustFinishedExam();
         prog.lastDay = new Date().toDateString();
         saveProgress();
         renderAllMateri();
-        renderCard();
+        rebuildFcView(false);
+        buildQuizDeck();
+        applyIvFilter(ivFilter);
         renderHomeStats();
         renderExamUI();
         resetBtn.innerHTML = '<svg class="icon icon-sm"><use href="#i-check"/></svg>Progress reset';
@@ -2360,13 +3859,21 @@ const Auth = (() => {
     $$('.js-greeting').forEach(el => { el.textContent = first ? `Welcome back, ${first}` : 'Welcome back'; });
     $$('.js-profile-name').forEach(el => { el.textContent = user ? (user.name || user.username) : 'Guest'; });
     $$('.js-avatar').forEach(el => { el.textContent = user ? (user.name || user.username).slice(0, 2).toUpperCase() : '?'; });
-    $$('.js-stat-done').forEach(el => { el.textContent = String(doneSet.size); });
-    $$('.js-stat-quiz').forEach(el => { el.textContent = prog.best === null ? '—' : `${prog.best}%`; });
+    const roleDone = visibleItems('general').filter(t => doneSet.has(t.num)).length +
+      visibleItems(activeRole).filter(t => doneSet.has(t.num)).length;
+    $$('.js-stat-done').forEach(el => { el.textContent = String(roleDone); });
+    const roleBest = bestScoreForActiveRole();
+    $$('.js-stat-quiz').forEach(el => { el.textContent = roleBest === null ? '—' : `${roleBest}%`; });
     $$('.js-stat-streak').forEach(el => { el.textContent = String(prog.streak || 0); });
     const examBar = $('.js-exam-bar');
     const examStat = $('.js-exam-stat');
-    if (examBar) examBar.style.width = prog.best === null ? '0%' : `${prog.best}%`;
-    if (examStat) examStat.textContent = prog.best === null ? 'Not taken' : `Best ${prog.best}%`;
+    if (examBar) examBar.style.width = roleBest === null ? '0%' : `${roleBest}%`;
+    if (examStat) examStat.textContent = roleBest === null ? 'Not taken' : `Best ${roleBest}%`;
+    const ivSt = ivRoleStats(activeRole);
+    const ivBar = $('.js-iv-bar');
+    const ivStat = $('.js-iv-stat');
+    if (ivBar) ivBar.style.width = `${ivSt.pct}%`;
+    if (ivStat) ivStat.textContent = `${ivSt.mastered}/${ivSt.total} hire-ready${ivSt.bestMock !== null ? ` · Mock ${ivSt.bestMock}%` : ''}`;
   }
 
   /* --- 9. Apply saved profile & session at startup --- */
@@ -2412,37 +3919,32 @@ const Auth = (() => {
     applyProfile();
     setRole(activeRole);
     renderAllMateri();
-    renderCard();
-    renderExamUI();
-    renderHomeStats();
     syncStaticTiles();
     resetTimer();
-    syncIvTile();
+    refreshAiStatus();
     go(isNew ? 'onboarding' : 'home');
   }
 
-  /* Restore session on page load */
+  /* Sync role-filtered practice & interview tiles on Home */
   function syncStaticTiles() {
-    $$('.js-fc-tile').forEach(el => { el.textContent = `${cards.length} cards · ${prog.fcKnown.length} known`; });
-    $$('.js-fc-total').forEach(el => { el.textContent = String(cards.length); });
-    $$('.js-quiz-tile').forEach(el => { el.textContent = `${quiz.length} questions`; });
-    $$('.js-q-total').forEach(el => { el.textContent = String(quiz.length); });
+    syncFcHomeTile();
+    syncQuizHomeTile();
+    syncIvTile();
   }
   async function init() {
     const user = await Auth.refresh();
     if (user) {
       await loadProgress();
       hydrateFromProgress();
+      activeRole = Auth.getProfile('role', 'Galley Steward');
+      viewedRole = activeRole;
       needsOnboarding = false;
       applyProfile();
       setRole(activeRole);
       renderAllMateri();
-      renderCard();
-      renderExamUI();
-      renderHomeStats();
       syncStaticTiles();
       resetTimer();
-      syncIvTile();
+      refreshAiStatus();
       const params = new URLSearchParams(location.search);
       if (params.get('theme') === 'dark') setTheme(true, false);
       const hash = location.hash.replace('#', '');
