@@ -1019,10 +1019,17 @@ button{-webkit-tap-highlight-color:transparent}
 
         <div class="rec-box" id="iv-rec-box" hidden>
           <div class="row between wrap" style="gap:8px">
-            <strong class="t-small">Your recorded answer</strong>
+            <div class="row row-sm wrap">
+              <strong class="t-small">Your recorded answer</strong>
+              <span class="badge badge-neutral" id="iv-rec-signal" hidden>Mic OK</span>
+            </div>
             <span class="badge badge-primary" id="iv-rec-dur">00:00</span>
           </div>
           <audio id="iv-audio-player" controls preload="metadata"></audio>
+          <div class="stack stack-sm" style="gap:4px">
+            <label class="t-small t-muted" for="iv-rec-transcript">Speech transcript <span id="iv-rec-tr-hint">(captured live or auto-transcribed when you click Evaluate — editable)</span></label>
+            <textarea class="iv-textarea" id="iv-rec-transcript" rows="2" style="min-height:62px" placeholder="Spoken English will appear here automatically, or you can edit/refine before evaluating..."></textarea>
+          </div>
           <div class="row between wrap" style="gap:10px">
             <button class="btn btn-secondary btn-sm" type="button" id="iv-rerecord-btn"><svg class="icon icon-sm"><use href="#i-rotate"/></svg>Re-record</button>
             <button class="btn btn-primary" type="button" id="iv-eval-btn"><svg class="icon icon-sm"><use href="#i-sparkle"/></svg><span>Evaluate with AI</span></button>
@@ -1044,8 +1051,8 @@ button{-webkit-tap-highlight-color:transparent}
         <div class="row" id="iv-eval-loading" style="gap:12px" hidden>
           <span class="spin-dot" aria-hidden="true"></span>
           <div>
-            <strong>9Router AI is evaluating your answer…</strong>
-            <p class="t-small t-muted">Checking shipboard SOP accuracy, English grammar, and hire readiness.</p>
+            <strong id="iv-eval-loading-title">9Router AI is evaluating your answer…</strong>
+            <p class="t-small t-muted" id="iv-eval-loading-sub">Checking shipboard SOP accuracy, English grammar, and hire readiness.</p>
           </div>
         </div>
 
@@ -1294,12 +1301,21 @@ button{-webkit-tap-highlight-color:transparent}
           <label class="auth-label" for="ai-cfg-key">9Router API Key <span class="t-small t-muted" id="ai-cfg-key-hint">(from 9Router Dashboard → API Keys)</span></label>
           <input class="auth-input" id="ai-cfg-key" type="password" placeholder="Paste sk-... (leave blank to keep saved key)" autocomplete="off">
         </div>
-        <div class="grid-2" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">
+        <div class="grid-2" style="grid-template-columns:repeat(auto-fit,minmax(195px,1fr))">
           <div class="stack stack-sm">
             <label class="auth-label" for="ai-cfg-model">Evaluation Model / Combo</label>
             <input class="auth-input" id="ai-cfg-model" type="text" list="ai-model-list" placeholder="9router" autocomplete="off">
             <datalist id="ai-model-list">
               <option value="9router"></option>
+            </datalist>
+          </div>
+          <div class="stack stack-sm">
+            <label class="auth-label" for="ai-cfg-stt">Speech-to-Text Model</label>
+            <input class="auth-input" id="ai-cfg-stt" type="text" list="ai-stt-list" placeholder="cx/transcribe" autocomplete="off">
+            <datalist id="ai-stt-list">
+              <option value="cx/transcribe"></option>
+              <option value="whisper-1"></option>
+              <option value="groq/whisper-large-v3-turbo"></option>
             </datalist>
           </div>
           <div class="stack stack-sm">
@@ -2898,7 +2914,7 @@ const Auth = (() => {
   let ivAutoSpeak = false, ivBlind = false, ivHintsRevealed = false;
   let ttsAudio = null, ttsUrl = null, ttsActiveBtn = null;
   let mediaRec = null, micStream = null, audioCtx = null, analyser = null, meterRaf = null;
-  let speechRec = null, liveTranscript = '', fuLiveTranscript = '';
+  let speechRec = null, liveTranscript = '', fuLiveTranscript = '', recPeak = 0, speechRecErr = '';
   let recChunks = [], recBlob = null, fuBlob = null, recUrl = null, recMime = 'audio/webm', recStartMs = 0, recDurationSec = 0, fuDurationSec = 0;
   let isRecording = false, recTarget = 'main', lastSampleAnswer = '', lastFollowUpQ = '', lastFollowUpSample = '';
 
@@ -2988,7 +3004,12 @@ const Auth = (() => {
     if (meterRaf) { cancelAnimationFrame(meterRaf); meterRaf = null; }
     ivMeterBars.forEach(b => { b.style.height = '6px'; });
     if (ivMeter) ivMeter.hidden = true;
-    if (speechRec) { try { speechRec.onend = null; speechRec.stop(); } catch {} speechRec = null; }
+    if (speechRec) {
+      // Let the browser flush its last "final" speech result before shutting recognition down
+      const sr = speechRec; speechRec = null;
+      try { sr.onend = null; sr.stop(); } catch {}
+      setTimeout(() => { try { sr.onresult = null; sr.abort(); } catch {} }, 1500);
+    }
     if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
     if (audioCtx) { try { audioCtx.close(); } catch {} audioCtx = null; analyser = null; }
   }
@@ -2999,7 +3020,10 @@ const Auth = (() => {
     }
     isRecording = false; mediaRec = null; recTarget = 'main';
     releaseMicResources();
-    recChunks = []; recBlob = null; fuBlob = null; recDurationSec = 0; fuDurationSec = 0; liveTranscript = ''; fuLiveTranscript = '';
+    recChunks = []; recBlob = null; fuBlob = null; recDurationSec = 0; fuDurationSec = 0; liveTranscript = ''; fuLiveTranscript = ''; recPeak = 0; speechRecErr = '';
+    const trBox = $('#iv-rec-transcript');
+    if (trBox) { trBox.value = ''; delete trBox.dataset.edited; }
+    const sig = $('#iv-rec-signal'); if (sig) sig.hidden = true;
     if (recUrl) { URL.revokeObjectURL(recUrl); recUrl = null; }
     if (ivAudioPlayer) ivAudioPlayer.removeAttribute('src');
     if (ivRecBox) ivRecBox.hidden = true;
@@ -3071,6 +3095,9 @@ const Auth = (() => {
       const tick = () => {
         if (!analyser || !isRecording) return;
         analyser.getByteFrequencyData(data);
+        let frameMax = 0;
+        for (let k = 1; k < data.length; k++) if (data[k] > frameMax) frameMax = data[k];
+        if (frameMax > recPeak) recPeak = frameMax;
         ivMeterBars.forEach((bar, i) => {
           const v = data[Math.min(data.length - 1, i + 1)] || 0;
           bar.style.height = `${Math.max(5, Math.round((v / 255) * 24))}px`;
@@ -3108,9 +3135,16 @@ const Auth = (() => {
             ivLiveCap.hidden = false;
             ivLiveCap.textContent = '“' + liveTranscript.slice(-140) + '”';
           }
+          const trBox = $('#iv-rec-transcript');
+          if (trBox && !trBox.dataset.edited) trBox.value = liveTranscript;
         }
       };
-      speechRec.onerror = () => {};
+      speechRec.onerror = ev => {
+        speechRecErr = ev && ev.error ? ev.error : 'error';
+        if (speechRecErr === 'not-allowed' || speechRecErr === 'service-not-allowed' || speechRecErr === 'network') {
+          if (speechRec) speechRec.onend = null;
+        }
+      };
       speechRec.onend = () => { if (isRecording && speechRec) { try { speechRec.start(); } catch {} } };
       speechRec.start();
     } catch { speechRec = null; }
@@ -3168,11 +3202,12 @@ const Auth = (() => {
 
     mediaRec.ondataavailable = e => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
     mediaRec.onstop = () => {
+      const peakSnap = recPeak;
       releaseMicResources();
       if (!recChunks.length) return;
       if (recTarget === 'followup') {
         fuBlob = new Blob(recChunks, { type:recMime });
-        evaluateFollowUp(false);
+        setTimeout(() => evaluateFollowUp(false), 360);
         return;
       }
       recBlob = new Blob(recChunks, { type:recMime });
@@ -3180,6 +3215,21 @@ const Auth = (() => {
       recUrl = URL.createObjectURL(recBlob);
       if (ivAudioPlayer) ivAudioPlayer.src = recUrl;
       $('#iv-rec-dur').textContent = fmt(recDurationSec);
+      const sig = $('#iv-rec-signal');
+      if (sig) {
+        sig.hidden = false;
+        if (peakSnap < 8) {
+          sig.className = 'badge badge-error';
+          sig.textContent = 'Low / muted mic signal';
+        } else {
+          sig.className = 'badge badge-success';
+          sig.textContent = 'Voice captured';
+        }
+      }
+      setTimeout(() => {
+        const trBox = $('#iv-rec-transcript');
+        if (trBox && !trBox.dataset.edited && liveTranscript) trBox.value = liveTranscript;
+      }, 360);
       if (ivRecBox) {
         ivRecBox.hidden = false;
         ivRecBox.scrollIntoView({ behavior:'smooth', block:'nearest' });
@@ -3239,6 +3289,87 @@ const Auth = (() => {
       r.readAsDataURL(blob);
     });
   }
+
+  function encodeWav16kMono(samples) {
+    const numSamples = samples.length;
+    const buf = new ArrayBuffer(44 + numSamples * 2);
+    const view = new DataView(buf);
+    const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + numSamples * 2, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, 16000, true);
+    view.setUint32(28, 32000, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, numSamples * 2, true);
+    let off = 44;
+    for (let i = 0; i < numSamples; i++, off += 2) {
+      const s = Math.max(-1, Math.min(1, samples[i]));
+      view.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+    }
+    return new Blob([buf], { type:'audio/wav' });
+  }
+
+  async function audioBlobToWav16k(blob) {
+    if (!blob) return { base64:'', mimeType:recMime, pcm16k:null, rms:0 };
+    if (blob.__wavCache) return blob.__wavCache;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      if (!AC || !OAC) throw new Error('No WebAudio');
+      const arrBuf = await blob.arrayBuffer();
+      const tmpCtx = new AC();
+      let decoded;
+      try { decoded = await tmpCtx.decodeAudioData(arrBuf.slice(0)); } finally { try { await tmpCtx.close(); } catch {} }
+      const targetLen = Math.max(1, Math.ceil(decoded.duration * 16000));
+      const offCtx = new OAC(1, targetLen, 16000);
+      const src = offCtx.createBufferSource();
+      src.buffer = decoded;
+      src.connect(offCtx.destination);
+      src.start(0);
+      const rendered = await offCtx.startRendering();
+      const pcm16k = new Float32Array(rendered.getChannelData(0));
+      let sumSq = 0;
+      for (let i = 0; i < pcm16k.length; i++) sumSq += pcm16k[i] * pcm16k[i];
+      const rms = Math.sqrt(sumSq / Math.max(1, pcm16k.length));
+      const wavBlob = encodeWav16kMono(pcm16k);
+      const base64 = await blobToBase64(wavBlob);
+      const out = { base64, mimeType:'audio/wav', pcm16k, rms };
+      blob.__wavCache = out;
+      return out;
+    } catch {
+      const base64 = await blobToBase64(blob);
+      return { base64, mimeType:blob.type || recMime, pcm16k:null, rms:0.05 };
+    }
+  }
+
+  let whisperPipePromise = null;
+  async function transcribeWithBrowserWhisper(pcm16k, onStatus) {
+    if (!pcm16k || !pcm16k.length) return '';
+    if (!whisperPipePromise) {
+      if (onStatus) onStatus('Loading offline English speech model (one-time ~40 MB)…');
+      whisperPipePromise = (async () => {
+        const mod = await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
+        if (mod.env) mod.env.allowLocalModels = false;
+        return mod.pipeline('automatic-speech-recognition', 'Xenova/whisper-tiny.en', { quantized:true });
+      })().catch(err => { whisperPipePromise = null; throw err; });
+    }
+    const pipe = await whisperPipePromise;
+    if (onStatus) onStatus('Transcribing your spoken English answer…');
+    const res = await pipe(pcm16k, { chunk_length_s:30, stride_length_s:5 });
+    return String(res?.text || '').trim();
+  }
+
+  $('#iv-rec-transcript')?.addEventListener('input', e => {
+    e.currentTarget.dataset.edited = '1';
+    liveTranscript = e.currentTarget.value.trim();
+  });
 
   function paintSubScore(idNum, idBar, val) {
     const v = Math.max(0, Math.min(100, Math.round(Number(val) || 0)));
@@ -3341,19 +3472,48 @@ const Auth = (() => {
     if (sendBtn) sendBtn.disabled = true;
 
     try {
-      const audioBase64 = (!useTyped && fuBlob) ? await blobToBase64(fuBlob) : '';
-      const res = await fetch('/api/interview/evaluate', {
+      const audioPack = (!useTyped && fuBlob) ? await audioBlobToWav16k(fuBlob) : { base64:'', mimeType:recMime, pcm16k:null, rms:0.05 };
+      let transcriptToSend = useTyped ? typed : fuLiveTranscript;
+      let res = await fetch('/api/interview/evaluate', {
         method:'POST',
         headers:{ 'Content-Type':'application/json' },
         body:JSON.stringify({
           question: lastFollowUpQ, parentQuestion: p.q, isFollowUp: true,
           role: p.role, category: p.cat, expectedSteps: p.steps, usefulPhrases: p.phrases,
-          audioBase64, mimeType: recMime,
+          audioBase64: audioPack.base64, mimeType: audioPack.mimeType,
           durationSec: useTyped ? 0 : fuDurationSec,
-          clientTranscript: useTyped ? typed : fuLiveTranscript
+          clientTranscript: transcriptToSend
         })
       });
-      const data = await res.json().catch(() => ({}));
+      let data = await res.json().catch(() => ({}));
+      if (res.status === 422 && (data.needClientStt || data.noSpeech) && !useTyped && audioPack.pcm16k) {
+        if (audioPack.rms < 0.0012) {
+          resBox.innerHTML = '<div class="t-small" style="color:var(--error-text)">Mikrofon tidak menangkap suara pada rekaman follow-up (mic mungkin ter-mute). Coba rekam ulang atau ketik jawaban di bawah.</div>';
+          return;
+        }
+        try {
+          const localTxt = await transcribeWithBrowserWhisper(audioPack.pcm16k, msg => {
+            resBox.innerHTML = `<div class="row row-sm"><span class="spin-dot"></span><span class="t-small">${escHtml(msg)}</span></div>`;
+          });
+          if (localTxt) {
+            fuLiveTranscript = localTxt;
+            const fuInp = $('#iv-fu-input'); if (fuInp && !fuInp.value) fuInp.value = localTxt;
+            resBox.innerHTML = '<div class="row row-sm"><span class="spin-dot"></span><span class="t-small">Evaluating transcribed follow-up with 9Router…</span></div>';
+            res = await fetch('/api/interview/evaluate', {
+              method:'POST',
+              headers:{ 'Content-Type':'application/json' },
+              body:JSON.stringify({
+                question: lastFollowUpQ, parentQuestion: p.q, isFollowUp: true,
+                role: p.role, category: p.cat, expectedSteps: p.steps, usefulPhrases: p.phrases,
+                audioBase64: '', mimeType: 'audio/wav',
+                durationSec: fuDurationSec,
+                clientTranscript: localTxt
+              })
+            });
+            data = await res.json().catch(() => ({}));
+          }
+        } catch {}
+      }
       if (!res.ok || !data.ok) {
         resBox.innerHTML = `<div class="t-small" style="color:var(--error-text)">${escHtml(data.error || 'Could not evaluate follow-up.')}</div>`;
         return;
@@ -3392,9 +3552,13 @@ const Auth = (() => {
     if (!p) return;
     const typed = ($('#iv-type-input')?.value || '').trim();
     if (useTyped && !typed) { $('#iv-type-input')?.focus(); return; }
-    if (!useTyped && !recBlob) return;
+    const boxTranscript = ($('#iv-rec-transcript')?.value || '').trim();
+    if (!useTyped && !recBlob && !boxTranscript) return;
 
     stopSpeaking();
+    const loadTitle = $('#iv-eval-loading-title'), loadSub = $('#iv-eval-loading-sub');
+    if (loadTitle) loadTitle.textContent = '9Router AI is evaluating your answer…';
+    if (loadSub) loadSub.textContent = 'Checking shipboard SOP accuracy, English grammar, and hire readiness.';
     ivEvalCard.hidden = false;
     ivEvalLoading.hidden = false;
     ivEvalErr.hidden = true;
@@ -3404,26 +3568,67 @@ const Auth = (() => {
     ivEvalCard.scrollIntoView({ behavior:'smooth', block:'nearest' });
 
     try {
-      const audioBase64 = useTyped ? '' : await blobToBase64(recBlob);
-      const res = await fetch('/api/interview/evaluate', {
+      const audioPack = (!useTyped && recBlob) ? await audioBlobToWav16k(recBlob) : { base64:'', mimeType:recMime, pcm16k:null, rms:0.05 };
+      const initialTranscript = useTyped ? typed : (boxTranscript || liveTranscript);
+      let res = await fetch('/api/interview/evaluate', {
         method:'POST',
         headers:{ 'Content-Type':'application/json' },
         body:JSON.stringify({
           question: p.q, role: p.role, category: p.cat,
           expectedSteps: p.steps, usefulPhrases: p.phrases,
-          audioBase64, mimeType: recMime,
+          audioBase64: audioPack.base64, mimeType: audioPack.mimeType,
           durationSec: useTyped ? 0 : recDurationSec,
-          clientTranscript: useTyped ? typed : liveTranscript
+          clientTranscript: initialTranscript
         })
       });
-      const data = await res.json().catch(() => ({}));
+      let data = await res.json().catch(() => ({}));
+
+      // Automatic in-browser Whisper fallback when 9Router model is text-only & browser SpeechRecognition was unavailable
+      if (res.status === 422 && (data.needClientStt || data.noSpeech) && !useTyped && audioPack.pcm16k) {
+        if (audioPack.rms < 0.0012) {
+          ivEvalLoading.hidden = true;
+          ivEvalErr.hidden = false;
+          $('#iv-eval-error-txt').textContent = 'Mikrofon tidak menangkap sinyal suara pada rekaman (mic mungkin ter-mute atau input perangkat salah). Putar rekaman di atas untuk mengecek, pilih mic yang benar, lalu rekam ulang.';
+          $('#iv-eval-cfg-btn').hidden = true;
+          return;
+        }
+        try {
+          const localTxt = await transcribeWithBrowserWhisper(audioPack.pcm16k, msg => {
+            if (loadTitle) loadTitle.textContent = msg;
+            if (loadSub) loadSub.textContent = '9Router active model is text-only — converting your recorded speech to English text locally.';
+          });
+          if (localTxt) {
+            liveTranscript = localTxt;
+            const trBox = $('#iv-rec-transcript');
+            if (trBox) trBox.value = localTxt;
+            if (loadTitle) loadTitle.textContent = '9Router AI is grading your transcribed answer…';
+            if (loadSub) loadSub.textContent = 'Checking shipboard SOP accuracy, English grammar, and hire readiness.';
+            res = await fetch('/api/interview/evaluate', {
+              method:'POST',
+              headers:{ 'Content-Type':'application/json' },
+              body:JSON.stringify({
+                question: p.q, role: p.role, category: p.cat,
+                expectedSteps: p.steps, usefulPhrases: p.phrases,
+                audioBase64: '', mimeType: 'audio/wav',
+                durationSec: recDurationSec,
+                clientTranscript: localTxt
+              })
+            });
+            data = await res.json().catch(() => ({}));
+          }
+        } catch {}
+      }
+
       if (!res.ok || !data.ok) {
         ivEvalLoading.hidden = true;
         ivEvalErr.hidden = false;
         $('#iv-eval-error-txt').textContent = data.error || `Evaluation failed (HTTP ${res.status}).`;
         $('#iv-eval-cfg-btn').hidden = !data.needKey && res.status !== 401 && res.status !== 502;
+        if (res.status === 422) $('#iv-rec-transcript')?.focus();
         return;
       }
+      const trBox = $('#iv-rec-transcript');
+      if (trBox && !trBox.value.trim() && data.evaluation?.transcript) trBox.value = data.evaluation.transcript;
       renderEvalResult(data);
     } catch (err) {
       ivEvalLoading.hidden = true;
@@ -3685,6 +3890,7 @@ const Auth = (() => {
       if (cfg.ok) {
         if ($('#ai-cfg-url') && !$('#ai-cfg-url').matches(':focus')) $('#ai-cfg-url').value = cfg.baseUrl || '';
         if ($('#ai-cfg-model') && !$('#ai-cfg-model').matches(':focus')) $('#ai-cfg-model').value = cfg.model || '9router';
+        if ($('#ai-cfg-stt') && !$('#ai-cfg-stt').matches(':focus')) $('#ai-cfg-stt').value = cfg.sttModel || 'cx/transcribe';
         if ($('#ai-cfg-voice') && cfg.ttsVoice) $('#ai-cfg-voice').value = cfg.ttsVoice;
         if (ivVoiceSel && cfg.ttsVoice && !ivVoiceSel.dataset.touched) ivVoiceSel.value = cfg.ttsVoice;
         const hint = $('#ai-cfg-key-hint');
@@ -3730,6 +3936,7 @@ const Auth = (() => {
           baseUrl: $('#ai-cfg-url').value.trim(),
           apiKey: $('#ai-cfg-key').value.trim(),
           model: $('#ai-cfg-model').value.trim() || '9router',
+          sttModel: ($('#ai-cfg-stt')?.value || '').trim() || 'cx/transcribe',
           ttsVoice: $('#ai-cfg-voice').value
         })
       });

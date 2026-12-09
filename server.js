@@ -222,6 +222,7 @@ function getAiConfig() {
   const dbKey   = getSetting('ninerouter_api_key');
   const dbModel = getSetting('ninerouter_model');
   const dbVoice = getSetting('ninerouter_tts_voice');
+  const dbStt   = getSetting('ninerouter_stt_model');
   const envKey  = (process.env.NINEROUTER_API_KEY || '').trim();
   const apiKey  = (dbKey || envKey || '').trim();
   return {
@@ -231,7 +232,7 @@ function getAiConfig() {
     maskedKey: apiKey ? (apiKey.length > 8 ? `${apiKey.slice(0, 4)}••••${apiKey.slice(-4)}` : '••••••••') : '',
     keySource: dbKey ? 'saved' : (envKey ? 'env' : 'none'),
     model:     (dbModel || process.env.NINEROUTER_MODEL || '9router').trim() || '9router',
-    sttModel:  (process.env.NINEROUTER_STT_MODEL || 'cx/transcribe').trim() || 'cx/transcribe',
+    sttModel:  (dbStt || process.env.NINEROUTER_STT_MODEL || 'cx/transcribe').trim() || 'cx/transcribe',
     ttsVoice:  (dbVoice || process.env.NINEROUTER_TTS_VOICE || ALLOWED_VOICES[0]).trim() || ALLOWED_VOICES[0]
   };
 }
@@ -266,7 +267,7 @@ async function probe9Router(cfg) {
 
 api.get('/ai/config', requireAuth, (req, res) => {
   const c = getAiConfig();
-  res.json({ ok:true, baseUrl:c.baseUrl, hasKey:c.hasKey, maskedKey:c.maskedKey, keySource:c.keySource, model:c.model, ttsVoice:c.ttsVoice, voices:ALLOWED_VOICES });
+  res.json({ ok:true, baseUrl:c.baseUrl, hasKey:c.hasKey, maskedKey:c.maskedKey, keySource:c.keySource, model:c.model, sttModel:c.sttModel, ttsVoice:c.ttsVoice, voices:ALLOWED_VOICES });
 });
 
 api.post('/ai/config', requireAuth, async (req, res) => {
@@ -286,15 +287,19 @@ api.post('/ai/config', requireAuth, async (req, res) => {
     const m = b.model.trim().slice(0, 120);
     if (m) setSettingStmt.run('ninerouter_model', m); else delSettingStmt.run('ninerouter_model');
   }
+  if (typeof b.sttModel === 'string') {
+    const sm = b.sttModel.trim().slice(0, 120);
+    if (sm) setSettingStmt.run('ninerouter_stt_model', sm); else delSettingStmt.run('ninerouter_stt_model');
+  }
   if (typeof b.ttsVoice === 'string' && b.ttsVoice.trim()) setSettingStmt.run('ninerouter_tts_voice', b.ttsVoice.trim().slice(0, 120));
   const cfg = getAiConfig();
   const status = await probe9Router(cfg);
-  res.json({ ok:true, baseUrl:cfg.baseUrl, hasKey:cfg.hasKey, maskedKey:cfg.maskedKey, keySource:cfg.keySource, model:cfg.model, ttsVoice:cfg.ttsVoice, status });
+  res.json({ ok:true, baseUrl:cfg.baseUrl, hasKey:cfg.hasKey, maskedKey:cfg.maskedKey, keySource:cfg.keySource, model:cfg.model, sttModel:cfg.sttModel, ttsVoice:cfg.ttsVoice, status });
 });
 
 api.get('/ai/status', requireAuth, async (req, res) => {
   const cfg = getAiConfig();
-  res.json({ ok:true, baseUrl:cfg.baseUrl, hasKey:cfg.hasKey, model:cfg.model, ttsVoice:cfg.ttsVoice, status:await probe9Router(cfg) });
+  res.json({ ok:true, baseUrl:cfg.baseUrl, hasKey:cfg.hasKey, model:cfg.model, sttModel:cfg.sttModel, ttsVoice:cfg.ttsVoice, status:await probe9Router(cfg) });
 });
 
 api.post('/interview/tts', requireAuth, aiLimiter, async (req, res) => {
@@ -406,27 +411,64 @@ async function call9RouterChat(cfg, model, messages) {
   return { content:out, usedModel:json?.model || model };
 }
 
+function wordCount(s) {
+  return String(s || '').trim().split(/\s+/).filter(w => /[a-z]/i.test(w)).length;
+}
+
+function isRealSpokenTranscript(s) {
+  const t = String(s || '').trim();
+  if (wordCount(t) < 1) return false;
+  if (/^(?:\(|\[)?(?:no\s+(?:clear\s+)?(?:audio|speech|voice|sound|recording|spoken)|silent|silence|inaudible|empty|none|n\/a|exact verbatim english transcript)/i.test(t)) return false;
+  if (/no audio (?:was |is |file )?(?:attached|provided|detected|received|found)/i.test(t)) return false;
+  return true;
+}
+
+// Cached list of 9Router models that advertise audio input capability (refreshed every 5 minutes)
+let audioModelCache = { at:0, key:'', list:[] };
+async function getAudioModels(cfg) {
+  const cacheKey = `${cfg.baseUrl}|${cfg.apiKey}`;
+  if (audioModelCache.key === cacheKey && Date.now() - audioModelCache.at < 5 * 60 * 1000) return audioModelCache.list;
+  let list = [];
+  try {
+    const r = await fetch(`${cfg.baseUrl}/v1/models`, { headers:aiHeaders(cfg), signal:AbortSignal.timeout(4000) });
+    const j = r.ok ? await r.json().catch(() => ({})) : {};
+    list = (Array.isArray(j.data) ? j.data : []).filter(m => m && m.capabilities && m.capabilities.audioInput).map(m => m.id);
+  } catch {}
+  audioModelCache = { at:Date.now(), key:cacheKey, list };
+  return list;
+}
+
 async function transcribeVia9Router(cfg, audioBuf, audioMeta) {
-  const fd = new FormData();
-  fd.append('model', cfg.sttModel);
-  fd.append('file', new Blob([audioBuf], { type:audioMeta.mime }), `answer.${audioMeta.ext}`);
-  fd.append('language', 'en');
-  const up = await fetch(`${cfg.baseUrl}/v1/audio/transcriptions`, {
-    method:'POST',
-    headers:aiHeaders(cfg),
-    body:fd,
-    signal:AbortSignal.timeout(45000)
-  });
-  const text = await up.text();
-  let json = null;
-  try { json = JSON.parse(text); } catch {}
-  if (!up.ok) {
-    const msg = json?.error?.message || `STT HTTP ${up.status}`;
-    const err = new Error(msg);
-    err.status = up.status;
-    throw err;
+  const candidates = [...new Set([cfg.sttModel, 'cx/transcribe', 'whisper-1'].filter(Boolean))];
+  let lastErr = null;
+  for (const sttModel of candidates) {
+    const fd = new FormData();
+    fd.append('model', sttModel);
+    fd.append('file', new Blob([audioBuf], { type:audioMeta.mime }), `answer.${audioMeta.ext}`);
+    fd.append('language', 'en');
+    const up = await fetch(`${cfg.baseUrl}/v1/audio/transcriptions`, {
+      method:'POST',
+      headers:aiHeaders(cfg),
+      body:fd,
+      signal:AbortSignal.timeout(35000)
+    });
+    const text = await up.text();
+    let json = null;
+    try { json = JSON.parse(text); } catch {}
+    if (!up.ok) {
+      const msg = json?.error?.message || `STT HTTP ${up.status}`;
+      const err = new Error(msg);
+      err.status = up.status;
+      if (up.status === 401 || up.status === 403) throw err;
+      lastErr = err;
+      continue;
+    }
+    const rawOut = json && typeof json.text === 'string' ? json.text : (!text.trim().startsWith('<') ? text : '');
+    const cleaned = String(rawOut || '').trim();
+    if (isRealSpokenTranscript(cleaned)) return cleaned;
   }
-  return String(json?.text || text || '').trim();
+  if (lastErr) throw lastErr;
+  return '';
 }
 
 function buildEvalPrompts({ role, category, question, expectedSteps, usefulPhrases, durationSec, transcriptOnly, isFollowUp, parentQuestion }) {
@@ -568,65 +610,67 @@ api.post('/interview/evaluate', requireAuth, aiLimiter, async (req, res) => {
   const cfg = getAiConfig();
   const audioMeta = detectAudioFormat(b.mimeType);
   let bestTranscript = clientTranscript;
+  const keyError = () => res.status(401).json({ ok:false, needKey:true, error:'9Router menolak akses (401). Masukkan API Key 9Router di menu Settings → AI Interview (9Router).' });
 
   try {
-    // Path A: Multimodal direct audio evaluation via 9Router (/v1/chat/completions with input_audio)
     if (rawAudio) {
-      const { sys, usr } = buildEvalPrompts({ role, category, question, expectedSteps, usefulPhrases, durationSec, transcriptOnly:'', isFollowUp, parentQuestion });
-      const mmMessages = [
-        { role:'system', content:sys },
-        { role:'user', content:[
-          { type:'text', text:usr },
-          { type:'input_audio', input_audio:{ data:rawAudio, format:audioMeta.format } }
-        ] }
-      ];
-      const modelsToTry = cfg.model === '9router' ? ['9router'] : [cfg.model, '9router'];
-      let lastMmErr = null;
-      for (const m of modelsToTry) {
-        try {
-          const out = await call9RouterChat(cfg, m, mmMessages);
-          const result = extractEvalJson(out.content);
-          if (!result.transcript && clientTranscript) result.transcript = clientTranscript;
-          return res.json({ ok:true, mode:'multimodal-audio', model:out.usedModel, evaluation:result });
-        } catch (err) {
-          if ((err.status === 401 || err.status === 403) && !clientTranscript) {
-            return res.status(401).json({ ok:false, needKey:true, error:'9Router menolak akses (401). Masukkan API Key 9Router di menu Settings → AI Interview (9Router).' });
+      let lastAudioErr = null;
+
+      // Step 1: Try 9Router Speech-to-Text (/v1/audio/transcriptions) first — fast & works with ANY text LLM
+      let sttText = '';
+      try {
+        sttText = await transcribeVia9Router(cfg, Buffer.from(rawAudio, 'base64'), audioMeta);
+      } catch (sttErr) {
+        if ((sttErr.status === 401 || sttErr.status === 403) && !clientTranscript) return keyError();
+        lastAudioErr = new Error(`STT: ${sttErr.message}`);
+      }
+      bestTranscript = wordCount(sttText) >= wordCount(clientTranscript) ? sttText : clientTranscript;
+
+      // Step 2: If we still have no transcript, try Multimodal direct audio (/v1/chat/completions with input_audio)
+      if (!isRealSpokenTranscript(bestTranscript)) {
+        const { sys, usr } = buildEvalPrompts({ role, category, question, expectedSteps, usefulPhrases, durationSec, transcriptOnly:'', isFollowUp, parentQuestion });
+        const mmMessages = [
+          { role:'system', content:sys },
+          { role:'user', content:[
+            { type:'text', text:usr },
+            { type:'input_audio', input_audio:{ data:rawAudio, format:audioMeta.format } }
+          ] }
+        ];
+        const audioModels = await getAudioModels(cfg).catch(() => []);
+        const modelsToTry = [...new Set([...audioModels.slice(0, 1), cfg.model])].slice(0, 2);
+        for (const m of modelsToTry) {
+          try {
+            const out = await call9RouterChat(cfg, m, mmMessages);
+            const result = extractEvalJson(out.content);
+            // Reject false-empty transcripts from text-only 9Router models that silently drop input_audio
+            if (isRealSpokenTranscript(result.transcript)) {
+              return res.json({ ok:true, mode:'multimodal-audio', model:out.usedModel, evaluation:result });
+            }
+            lastAudioErr = new Error(`model "${out.usedModel}" hanya menerima teks (input_audio diabaikan)`);
+          } catch (err) {
+            if ((err.status === 401 || err.status === 403) && !clientTranscript) return keyError();
+            lastAudioErr = err;
           }
-          lastMmErr = err;
         }
       }
 
-      // Path B: Fallback to 9Router STT (/v1/audio/transcriptions) or browser live transcript -> Text LLM evaluation
-      let transcript = '';
-      try {
-        const audioBuf = Buffer.from(rawAudio, 'base64');
-        transcript = await transcribeVia9Router(cfg, audioBuf, audioMeta);
-      } catch (sttErr) {
-        if ((sttErr.status === 401 || sttErr.status === 403) && !clientTranscript) {
-          return res.status(401).json({ ok:false, needKey:true, error:'9Router menolak akses (401). Masukkan API Key 9Router di menu Settings → AI Interview (9Router).' });
-        }
-        transcript = clientTranscript;
-      }
-      bestTranscript = transcript || clientTranscript;
-      if (!bestTranscript) {
-        return res.status(502).json({
+      if (!isRealSpokenTranscript(bestTranscript)) {
+        return res.status(422).json({
           ok:false,
-          error:`Model di 9Router belum terhubung untuk memproses audio (${lastMmErr ? lastMmErr.message : 'offline'}). Aktifkan 9Router, gunakan Chrome/Edge (transkrip langsung), atau ketik jawaban di kotak bawah.`
+          noSpeech:true,
+          needClientStt:true,
+          error:`Rekaman suara diterima, tetapi belum bisa diubah menjadi teks (${lastAudioErr ? lastAudioErr.message : 'Speech-to-Text belum aktif'}). ` +
+                'Ketik/tempel apa yang Anda ucapkan di kolom "Speech transcript" lalu klik Evaluate lagi, atau isi "Speech-to-Text Model" yang aktif di Settings → AI Interview (9Router).'
         });
       }
-      const { sys:tSys, usr:tUsr } = buildEvalPrompts({ role, category, question, expectedSteps, usefulPhrases, durationSec, transcriptOnly:bestTranscript, isFollowUp, parentQuestion });
-      const out = await call9RouterChat(cfg, cfg.model, [{ role:'system', content:tSys }, { role:'user', content:tUsr }]);
-      const result = extractEvalJson(out.content);
-      if (!result.transcript) result.transcript = bestTranscript;
-      return res.json({ ok:true, mode:'stt+llm', model:out.usedModel, evaluation:result });
     }
 
-    // Path C: Text / transcript-only evaluation
-    const { sys, usr } = buildEvalPrompts({ role, category, question, expectedSteps, usefulPhrases, durationSec, transcriptOnly:clientTranscript, isFollowUp, parentQuestion });
+    // Step 3: Transcript-based evaluation (9Router STT, browser speech recognition, browser Whisper, or typed answer)
+    const { sys, usr } = buildEvalPrompts({ role, category, question, expectedSteps, usefulPhrases, durationSec, transcriptOnly:bestTranscript, isFollowUp, parentQuestion });
     const out = await call9RouterChat(cfg, cfg.model, [{ role:'system', content:sys }, { role:'user', content:usr }]);
     const result = extractEvalJson(out.content);
-    if (!result.transcript) result.transcript = clientTranscript;
-    return res.json({ ok:true, mode:'text', model:out.usedModel, evaluation:result });
+    if (!isRealSpokenTranscript(result.transcript)) result.transcript = bestTranscript;
+    return res.json({ ok:true, mode:rawAudio ? 'stt+llm' : 'text', model:out.usedModel, evaluation:result });
   } catch (err) {
     if (bestTranscript) {
       const localEval = evaluateLocally({ role, category, question, expectedSteps, usefulPhrases, durationSec, transcript:bestTranscript });
