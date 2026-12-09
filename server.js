@@ -55,8 +55,46 @@ const setSettingStmt = db.prepare(`INSERT INTO app_settings (key, value, updated
 const delSettingStmt = db.prepare('DELETE FROM app_settings WHERE key = ?');
 function getSetting(k) { const r = getSettingStmt.get(k); return r ? r.value : ''; }
 
-const getUserStmt   = db.prepare('SELECT * FROM users WHERE username = ?');
-const insertUser    = db.prepare('INSERT INTO users (username, name, pass_hash) VALUES (?, ?, ?)');
+/* ---------- Account Role Migration & Daily AI Quota ---------- */
+const userCols = db.pragma('table_info(users)').map(c => c.name);
+if (!userCols.includes('account_role')) {
+  db.exec(`ALTER TABLE users ADD COLUMN account_role TEXT NOT NULL DEFAULT 'user'`);
+}
+db.exec(`
+  CREATE TABLE IF NOT EXISTS ai_usage (
+    username   TEXT NOT NULL,
+    day        TEXT NOT NULL,
+    eval_count INTEGER NOT NULL DEFAULT 0,
+    tts_count  INTEGER NOT NULL DEFAULT 0,
+    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+    PRIMARY KEY (username, day)
+  );
+`);
+
+const ENV_ADMINS = new Set(
+  String(process.env.ADMIN_USERNAMES || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean)
+);
+for (const adm of ENV_ADMINS) db.prepare(`UPDATE users SET account_role = 'admin' WHERE username = ?`).run(adm);
+const adminCountRow = db.prepare(`SELECT COUNT(*) AS c FROM users WHERE account_role = 'admin'`).get();
+if (!adminCountRow || adminCountRow.c === 0) {
+  const firstUser = db.prepare(`SELECT username FROM users ORDER BY CASE WHEN username IN ('he3x','admin') THEN 0 ELSE 1 END, id ASC LIMIT 1`).get();
+  if (firstUser) db.prepare(`UPDATE users SET account_role = 'admin' WHERE username = ?`).run(firstUser.username);
+}
+
+const getUserStmt        = db.prepare('SELECT * FROM users WHERE username = ?');
+const countUsersStmt     = db.prepare('SELECT COUNT(*) AS c FROM users');
+const countAdminsStmt    = db.prepare(`SELECT COUNT(*) AS c FROM users WHERE account_role = 'admin'`);
+const insertUser         = db.prepare('INSERT INTO users (username, name, pass_hash, account_role) VALUES (?, ?, ?, ?)');
+const setAccountRoleStmt = db.prepare('UPDATE users SET account_role = ? WHERE username = ?');
+const listUsersStmt      = db.prepare(`SELECT id, username, name, role, account_role, created_at FROM users ORDER BY CASE WHEN account_role = 'admin' THEN 0 ELSE 1 END, id ASC`);
+const getUsageStmt       = db.prepare('SELECT eval_count, tts_count FROM ai_usage WHERE username = ? AND day = ?');
+const incEvalStmt        = db.prepare(`INSERT INTO ai_usage (username, day, eval_count, tts_count, updated_at) VALUES (?, ?, 1, 0, datetime('now'))
+                                       ON CONFLICT(username, day) DO UPDATE SET eval_count = ai_usage.eval_count + 1, updated_at = excluded.updated_at`);
+const incTtsStmt         = db.prepare(`INSERT INTO ai_usage (username, day, eval_count, tts_count, updated_at) VALUES (?, ?, 0, 1, datetime('now'))
+                                       ON CONFLICT(username, day) DO UPDATE SET tts_count = ai_usage.tts_count + 1, updated_at = excluded.updated_at`);
+const resetUserUsageStmt = db.prepare('DELETE FROM ai_usage WHERE username = ? AND day = ?');
+const resetAllUsageStmt  = db.prepare('DELETE FROM ai_usage WHERE day = ?');
+const listDayUsageStmt   = db.prepare('SELECT username, eval_count, tts_count FROM ai_usage WHERE day = ?');
 const setProfileCol = {
   role:   db.prepare('UPDATE users SET role   = ? WHERE username = ?'),
   theme:  db.prepare('UPDATE users SET theme  = ? WHERE username = ?'),
@@ -71,9 +109,57 @@ const upsertProg  = db.prepare(`INSERT INTO progress (username, data, updated_at
 
 const blankProgress = () => ({ done:[], saved:[], fcKnown:[], attempts:[], best:null, streak:0, lastDay:null, ivScores:{}, ivSessions:[] });
 
+function todayKey() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function clampInt(val, defVal, minVal, maxVal) {
+  const n = Number(val);
+  return Number.isFinite(n) ? Math.max(minVal, Math.min(maxVal, Math.round(n))) : defVal;
+}
+function getQuotaSettings() {
+  const g = (k, envK) => { const v = getSetting(k); return v !== '' ? v : process.env[envK]; };
+  const rawFb = g('user_quota_fallback', 'USER_QUOTA_FALLBACK') || 'local_coach';
+  const rawDefExtra = getSetting('default_show_extra');
+  return {
+    dailyEvalLimit: clampInt(g('user_daily_eval_limit', 'USER_DAILY_EVAL_LIMIT'), 10, 0, 500),
+    dailyTtsLimit:  clampInt(g('user_daily_tts_limit', 'USER_DAILY_TTS_LIMIT'), 25, 0, 1000),
+    maxAudioSec:    clampInt(g('user_max_audio_sec', 'USER_MAX_AUDIO_SEC'), 120, 30, 180),
+    maxChars:       clampInt(g('user_max_chars', 'USER_MAX_CHARS'), 1200, 200, 4000),
+    quotaFallback:  rawFb === 'strict_block' ? 'strict_block' : 'local_coach',
+    lockStudySettings: getSetting('lock_study_settings') === '1',
+    defaultShowExtra:  rawDefExtra === '' ? true : rawDefExtra !== '0'
+  };
+}
+function getUserQuotaSummary(user) {
+  const day = todayKey();
+  const limits = getQuotaSettings();
+  const isAdmin = Boolean(user && user.isAdmin);
+  const row = user ? (getUsageStmt.get(user.username, day) || { eval_count:0, tts_count:0 }) : { eval_count:0, tts_count:0 };
+  const evalUsed = Number(row.eval_count) || 0;
+  const ttsUsed  = Number(row.tts_count) || 0;
+  return {
+    day, isAdmin, evalUsed, ttsUsed,
+    evalLimit: isAdmin ? null : limits.dailyEvalLimit,
+    evalRemaining: isAdmin ? null : Math.max(0, limits.dailyEvalLimit - evalUsed),
+    ttsLimit: isAdmin ? null : limits.dailyTtsLimit,
+    ttsRemaining: isAdmin ? null : Math.max(0, limits.dailyTtsLimit - ttsUsed),
+    maxAudioSec: isAdmin ? 180 : limits.maxAudioSec,
+    maxChars: isAdmin ? 4000 : limits.maxChars,
+    quotaFallback: limits.quotaFallback,
+    lockStudySettings: isAdmin ? false : limits.lockStudySettings,
+    defaultShowExtra: limits.defaultShowExtra
+  };
+}
 function userToSessionUser(u) {
-  return { username:u.username, name:u.name,
-    profile:{ role:u.role, theme:u.theme, font:u.font, extra:!!u.extra, ivDur:u.iv_dur, remind:!!u.remind } };
+  const isAdmin = u.account_role === 'admin';
+  const limits = getQuotaSettings();
+  const effIvDur = isAdmin ? u.iv_dur : Math.min(Number(u.iv_dur) || 120, limits.maxAudioSec);
+  const effExtra = (!isAdmin && limits.lockStudySettings) ? limits.defaultShowExtra : !!u.extra;
+  return {
+    username:u.username, name:u.name, accountRole:isAdmin ? 'admin' : 'user', isAdmin,
+    profile:{ role:u.role, theme:u.theme, font:u.font, extra:effExtra, ivDur:effIvDur, remind:!!u.remind }
+  };
 }
 
 /* ---------- Middleware ---------- */
@@ -111,6 +197,13 @@ function requireAuth(req, res, next) {
   req.user = user;
   next();
 }
+function requireAdmin(req, res, next) {
+  const user = currentUser(req);
+  if (!user) return res.status(401).json({ ok:false, error:'Not logged in.' });
+  if (!user.isAdmin) return res.status(403).json({ ok:false, adminOnly:true, error:'Akses ditolak. Hanya Admin yang dapat melihat atau mengubah pengaturan API & sistem.' });
+  req.user = user;
+  next();
+}
 function setSession(res, username) {
   const sig = crypto.createHmac('sha256', SES_SECRET).update(username).digest('base64url');
   res.cookie('cruisestudy_session', `${username}.${sig}`, { httpOnly:true, sameSite:'lax', maxAge:30*24*3600*1000 });
@@ -121,7 +214,8 @@ function clearSession(res) { res.clearCookie('cruisestudy_session'); }
 const api = express.Router();
 
 api.get('/session', (req, res) => {
-  res.json({ ok:true, user:currentUser(req) });
+  const user = currentUser(req);
+  res.json({ ok:true, user, quota: user ? getUserQuotaSummary(user) : null });
 });
 
 api.post('/signup', authLimiter, (req, res) => {
@@ -133,19 +227,27 @@ api.post('/signup', authLimiter, (req, res) => {
   if (!/^[a-z0-9_]{3,20}$/.test(username)) return res.status(400).json({ ok:false, error:'Username must be 3-20 letters, numbers or underscore.' });
   if (pass.length < 4) return res.status(400).json({ ok:false, error:'Password must be at least 4 characters.' });
   if (getUserStmt.get(username)) return res.status(409).json({ ok:false, error:'That username is already taken. Try another one.' });
-  insertUser.run(username, name, bcrypt.hashSync(pass, 10));
+  const totalBefore = (countUsersStmt.get() || { c:0 }).c;
+  const assignRole = (totalBefore === 0 || ENV_ADMINS.has(username)) ? 'admin' : 'user';
+  insertUser.run(username, name, bcrypt.hashSync(pass, 10), assignRole);
   setSession(res, username);
-  res.json({ ok:true, user:userToSessionUser(getUserStmt.get(username)) });
+  const user = userToSessionUser(getUserStmt.get(username));
+  res.json({ ok:true, user, quota:getUserQuotaSummary(user) });
 });
 
 api.post('/login', authLimiter, (req, res) => {
   const username = String(req.body.username || '').trim().toLowerCase();
   const pass = String(req.body.pass || '');
   if (!username || !pass) return res.status(400).json({ ok:false, error:'Please fill in both username and password.' });
-  const u = getUserStmt.get(username);
+  let u = getUserStmt.get(username);
   if (!u || !bcrypt.compareSync(pass, u.pass_hash)) return res.status(401).json({ ok:false, error:'Wrong username or password. Try again.' });
+  if (ENV_ADMINS.has(username) && u.account_role !== 'admin') {
+    setAccountRoleStmt.run('admin', username);
+    u = getUserStmt.get(username);
+  }
   setSession(res, username);
-  res.json({ ok:true, user:userToSessionUser(u) });
+  const user = userToSessionUser(u);
+  res.json({ ok:true, user, quota:getUserQuotaSummary(user) });
 });
 
 api.get('/progress', requireAuth, (req, res) => {
@@ -171,7 +273,7 @@ api.post('/progress', requireAuth, (req, res) => {
   clean.attempts = clean.attempts.slice(0, 10);
   clean.ivSessions = clean.ivSessions.slice(0, 10);
   if (!clean.ivScores || typeof clean.ivScores !== 'object' || Array.isArray(clean.ivScores)) clean.ivScores = {};
-  const scoreEntries = Object.entries(clean.ivScores).slice(0, 80);
+  const scoreEntries = Object.entries(clean.ivScores).slice(0, 200);
   clean.ivScores = Object.fromEntries(scoreEntries.map(([k, v]) => [
     String(k).slice(0, 180),
     {
@@ -189,13 +291,26 @@ api.post('/progress', requireAuth, (req, res) => {
 
 api.post('/profile', requireAuth, (req, res) => {
   const p = req.body || {};
+  const limits = getQuotaSettings();
   for (const k of ['role', 'theme', 'font']) {
     if (p[k] !== undefined && typeof p[k] === 'string' && p[k].length <= 60) setProfileCol[k].run(p[k], req.user.username);
   }
-  if (p.extra !== undefined) setProfileCol.extra.run(p.extra ? 1 : 0, req.user.username);
-  if (p.remind !== undefined) setProfileCol.remind.run(p.remind ? 1 : 0, req.user.username);
-  if (p.ivDur !== undefined) setProfileCol.ivDur.run(Number(p.ivDur) || 120, req.user.username);
+  if (p.extra !== undefined && (req.user.isAdmin || !limits.lockStudySettings)) {
+    setProfileCol.extra.run(p.extra ? 1 : 0, req.user.username);
+  }
+  if (p.remind !== undefined && (req.user.isAdmin || !limits.lockStudySettings)) {
+    setProfileCol.remind.run(p.remind ? 1 : 0, req.user.username);
+  }
+  if (p.ivDur !== undefined) {
+    const rawDur = Number(p.ivDur) || 120;
+    const cappedDur = req.user.isAdmin ? rawDur : Math.min(rawDur, limits.maxAudioSec);
+    setProfileCol.ivDur.run(cappedDur, req.user.username);
+  }
   res.json({ ok:true, user:userToSessionUser(getUserStmt.get(req.user.username)) });
+});
+
+api.get('/quota', requireAuth, (req, res) => {
+  res.json({ ok:true, quota:getUserQuotaSummary(req.user) });
 });
 
 api.post('/logout', (req, res) => { clearSession(res); res.json({ ok:true }); });
@@ -265,12 +380,72 @@ async function probe9Router(cfg) {
   return out;
 }
 
-api.get('/ai/config', requireAuth, (req, res) => {
+api.get('/admin/settings', requireAdmin, (req, res) => {
+  res.json({ ok:true, limits:getQuotaSettings() });
+});
+
+api.post('/admin/settings', requireAdmin, (req, res) => {
+  const b = req.body || {};
+  if (b.dailyEvalLimit !== undefined) setSettingStmt.run('user_daily_eval_limit', String(clampInt(b.dailyEvalLimit, 10, 0, 500)));
+  if (b.dailyTtsLimit  !== undefined) setSettingStmt.run('user_daily_tts_limit',  String(clampInt(b.dailyTtsLimit, 25, 0, 1000)));
+  if (b.maxAudioSec    !== undefined) setSettingStmt.run('user_max_audio_sec',    String(clampInt(b.maxAudioSec, 120, 30, 180)));
+  if (b.maxChars       !== undefined) setSettingStmt.run('user_max_chars',        String(clampInt(b.maxChars, 1200, 200, 4000)));
+  if (b.quotaFallback  !== undefined) setSettingStmt.run('user_quota_fallback',   b.quotaFallback === 'strict_block' ? 'strict_block' : 'local_coach');
+  if (b.lockStudySettings !== undefined) setSettingStmt.run('lock_study_settings', b.lockStudySettings ? '1' : '0');
+  if (b.defaultShowExtra  !== undefined) setSettingStmt.run('default_show_extra',  b.defaultShowExtra ? '1' : '0');
+  res.json({ ok:true, limits:getQuotaSettings() });
+});
+
+api.get('/admin/users', requireAdmin, (req, res) => {
+  const day = todayKey();
+  const usageMap = new Map(listDayUsageStmt.all(day).map(r => [r.username, r]));
+  const users = listUsersStmt.all().map(u => {
+    const us = usageMap.get(u.username) || { eval_count:0, tts_count:0 };
+    return {
+      username: u.username,
+      name: u.name,
+      role: u.role,
+      accountRole: u.account_role === 'admin' ? 'admin' : 'user',
+      isAdmin: u.account_role === 'admin',
+      evalUsed: Number(us.eval_count) || 0,
+      ttsUsed: Number(us.tts_count) || 0,
+      createdAt: u.created_at
+    };
+  });
+  res.json({ ok:true, day, limits:getQuotaSettings(), users });
+});
+
+api.post('/admin/users/role', requireAdmin, (req, res) => {
+  const username = String((req.body && req.body.username) || '').trim().toLowerCase();
+  const accountRole = (req.body && req.body.accountRole) === 'admin' ? 'admin' : 'user';
+  const target = getUserStmt.get(username);
+  if (!target) return res.status(404).json({ ok:false, error:'User tidak ditemukan.' });
+  if (username === req.user.username && accountRole !== 'admin') {
+    return res.status(400).json({ ok:false, error:'Anda tidak dapat menurunkan role Admin akun Anda sendiri.' });
+  }
+  if (accountRole !== 'admin' && target.account_role === 'admin') {
+    const admCount = (countAdminsStmt.get() || { c:0 }).c;
+    if (admCount <= 1) return res.status(400).json({ ok:false, error:'Minimal harus ada 1 akun Admin aktif.' });
+  }
+  setAccountRoleStmt.run(accountRole, username);
+  res.json({ ok:true, username, accountRole });
+});
+
+api.post('/admin/users/reset-quota', requireAdmin, (req, res) => {
+  const username = String((req.body && req.body.username) || '').trim().toLowerCase();
+  const day = todayKey();
+  if (username === '*') resetAllUsageStmt.run(day);
+  else if (username) resetUserUsageStmt.run(username, day);
+  else return res.status(400).json({ ok:false, error:'Missing username.' });
+  res.json({ ok:true, day, username });
+});
+
+api.get('/ai/config', requireAdmin, (req, res) => {
   const c = getAiConfig();
   res.json({ ok:true, baseUrl:c.baseUrl, hasKey:c.hasKey, maskedKey:c.maskedKey, keySource:c.keySource, model:c.model, sttModel:c.sttModel, ttsVoice:c.ttsVoice, voices:ALLOWED_VOICES });
 });
 
-api.post('/ai/config', requireAuth, async (req, res) => {
+api.post('/ai/config', requireAdmin, async (req, res) => {
   const b = req.body || {};
   if (b.baseUrl !== undefined) {
     const raw = String(b.baseUrl || '').trim();
@@ -299,17 +474,29 @@ api.post('/ai/config', requireAuth, async (req, res) => {
 
 api.get('/ai/status', requireAuth, async (req, res) => {
   const cfg = getAiConfig();
-  res.json({ ok:true, baseUrl:cfg.baseUrl, hasKey:cfg.hasKey, model:cfg.model, sttModel:cfg.sttModel, ttsVoice:cfg.ttsVoice, status:await probe9Router(cfg) });
+  const quota = getUserQuotaSummary(req.user);
+  if (!req.user.isAdmin) {
+    return res.json({ ok:true, isAdmin:false, ttsVoice:cfg.ttsVoice, ready:cfg.hasKey, quota });
+  }
+  res.json({ ok:true, isAdmin:true, baseUrl:cfg.baseUrl, hasKey:cfg.hasKey, model:cfg.model, sttModel:cfg.sttModel, ttsVoice:cfg.ttsVoice, status:await probe9Router(cfg), quota });
 });
 
 api.post('/interview/tts', requireAuth, aiLimiter, async (req, res) => {
   const text = String((req.body && req.body.text) || '').trim();
   const reqVoice = String((req.body && req.body.voice) || '').trim();
   if (!text) return res.status(400).json({ ok:false, error:'Missing text to speak.' });
-  if (text.length > 1200) return res.status(400).json({ ok:false, error:'Text too long for TTS.' });
+  const maxTtsLen = req.user.isAdmin ? 1200 : 650;
+  if (text.length > maxTtsLen) return res.status(400).json({ ok:false, error:'Text too long for TTS.' });
+
+  if (!req.user.isAdmin) {
+    const quota = getUserQuotaSummary(req.user);
+    if (quota.ttsUsed >= quota.ttsLimit) {
+      return res.status(429).json({ ok:false, quotaExceeded:true, fallback:'browser', quota, error:'Daily Neural TTS quota reached — switched to Browser Voice.' });
+    }
+  }
 
   const cfg = getAiConfig();
-  const voice = reqVoice || cfg.ttsVoice || ALLOWED_VOICES[0];
+  const voice = ALLOWED_VOICES.includes(reqVoice) ? reqVoice : (cfg.ttsVoice || ALLOWED_VOICES[0]);
   try {
     const up = await fetch(`${cfg.baseUrl}/v1/audio/speech`, {
       method:'POST',
@@ -322,15 +509,16 @@ api.post('/interview/tts', requireAuth, aiLimiter, async (req, res) => {
       const errText = await up.text().catch(() => '');
       let msg = `9Router TTS error (HTTP ${up.status})`;
       try { const j = JSON.parse(errText); if (j?.error?.message) msg = j.error.message; } catch {}
-      return res.status(up.status === 401 ? 401 : 503).json({ ok:false, fallback:'browser', error:msg });
+      return res.status(up.status === 401 ? 401 : 503).json({ ok:false, fallback:'browser', error:req.user.isAdmin ? msg : 'Neural TTS unavailable' });
     }
     const buf = Buffer.from(await up.arrayBuffer());
-    if (!buf.length) return res.status(503).json({ ok:false, fallback:'browser', error:'Empty audio from 9Router TTS.' });
+    if (!buf.length) return res.status(503).json({ ok:false, fallback:'browser', error:'Empty audio from TTS.' });
+    if (!req.user.isAdmin) incTtsStmt.run(req.user.username, todayKey());
     res.setHeader('Content-Type', 'audio/mpeg');
     res.setHeader('Cache-Control', 'private, max-age=3600');
     return res.send(buf);
   } catch (err) {
-    return res.status(503).json({ ok:false, fallback:'browser', error:`9Router TTS unreachable: ${err.message}` });
+    return res.status(503).json({ ok:false, fallback:'browser', error:req.user.isAdmin ? `9Router TTS unreachable: ${err.message}` : 'Neural TTS unavailable' });
   }
 });
 
@@ -610,29 +798,85 @@ function evaluateLocally({ role, category, expectedSteps, usefulPhrases, duratio
 
 api.post('/interview/evaluate', requireAuth, aiLimiter, async (req, res) => {
   const b = req.body || {};
+  const isAdmin = Boolean(req.user && req.user.isAdmin);
+  const limits = getQuotaSettings();
   const question = String(b.question || '').trim().slice(0, 600);
   const role = String(b.role || 'General').trim().slice(0, 60);
   const category = String(b.category || '').trim().slice(0, 100);
   const expectedSteps = Array.isArray(b.expectedSteps) ? b.expectedSteps.map(s => String(s || '').trim()).filter(Boolean).slice(0, 10) : [];
   const usefulPhrases = Array.isArray(b.usefulPhrases) ? b.usefulPhrases.map(s => String(s || '').trim()).filter(Boolean).slice(0, 8) : [];
   const durationSec = Math.max(0, Math.min(600, Math.round(Number(b.durationSec) || 0)));
-  const clientTranscript = String(b.clientTranscript || '').trim().slice(0, 4000);
+  const rawTranscriptIn = String(b.clientTranscript || '').trim();
   const isFollowUp = Boolean(b.isFollowUp);
   const parentQuestion = String(b.parentQuestion || '').trim().slice(0, 600);
   const rawAudio = typeof b.audioBase64 === 'string' ? b.audioBase64.replace(/^data:[^;]+;base64,/, '').trim() : '';
 
   if (!question) return res.status(400).json({ ok:false, error:'Missing interview question.' });
-  if (!rawAudio && !clientTranscript) {
+  if (!rawAudio && !rawTranscriptIn) {
     return res.status(400).json({ ok:false, error:'No audio recording or answer text received. Please record or type your answer first.' });
   }
-  if (rawAudio.length > 11 * 1024 * 1024) {
+  if (!isAdmin) {
+    if (!rawAudio && rawTranscriptIn.length > limits.maxChars) {
+      return res.status(400).json({ ok:false, error:`Jawaban teks terlalu panjang (${rawTranscriptIn.length} karakter). Maksimal ${limits.maxChars} karakter untuk menghemat kuota token AI.` });
+    }
+    const maxAudioBytes = (limits.maxAudioSec + 8) * 34000;
+    const approxBytes = Math.floor(rawAudio.length * 0.75);
+    if (rawAudio && (durationSec > limits.maxAudioSec + 3 || approxBytes > maxAudioBytes)) {
+      return res.status(413).json({ ok:false, error:`Durasi rekaman melebihi batas pengguna (${limits.maxAudioSec} detik). Jawab lebih ringkas dan jelas seperti interview asli.` });
+    }
+  } else if (rawAudio.length > 11 * 1024 * 1024) {
     return res.status(413).json({ ok:false, error:'Audio recording is too large. Keep answers under 3 minutes.' });
+  }
+
+  const clientTranscript = rawTranscriptIn.slice(0, isAdmin ? 4000 : limits.maxChars);
+
+  // Enforce daily AI evaluation quota for regular users (zero 9Router tokens spent once exhausted)
+  if (!isAdmin) {
+    const quotaNow = getUserQuotaSummary(req.user);
+    if (quotaNow.evalUsed >= limits.dailyEvalLimit) {
+      if (limits.quotaFallback === 'strict_block') {
+        return res.status(429).json({
+          ok:false,
+          quotaExceeded:true,
+          quota:quotaNow,
+          error:`Kuota evaluasi AI harian Anda (${limits.dailyEvalLimit}x/hari) sudah habis untuk hari ini. Kuota akan aktif kembali besok pukul 00:00.`
+        });
+      }
+      if (isRealSpokenTranscript(clientTranscript)) {
+        const localEval = evaluateLocally({ role, category, question, expectedSteps, usefulPhrases, durationSec, transcript:clientTranscript });
+        return res.json({ ok:true, mode:'local-coach', quotaExhausted:true, model:'Offline SOP Coach', quota:quotaNow, evaluation:localEval });
+      }
+      return res.status(422).json({
+        ok:false,
+        noSpeech:true,
+        needClientStt:true,
+        quotaExhausted:true,
+        quota:quotaNow,
+        error:'Kuota AI harian sudah terpakai penuh. Mengubah suara ke teks di browser agar tetap dapat dinilai oleh Offline SOP Coach (0 token AI)...'
+      });
+    }
   }
 
   const cfg = getAiConfig();
   const audioMeta = detectAudioFormat(b.mimeType);
   let bestTranscript = clientTranscript;
-  const keyError = () => res.status(401).json({ ok:false, needKey:true, error:'9Router menolak akses (401). Masukkan API Key 9Router di menu Settings → AI Interview (9Router).' });
+  const keyError = () => res.status(isAdmin ? 401 : 503).json({
+    ok:false,
+    needKey:isAdmin,
+    error: isAdmin
+      ? '9Router menolak akses (401). Masukkan API Key 9Router di menu Settings → AI Interview (9Router).'
+      : 'Layanan AI sedang belum dikonfigurasi atau sedang dalam pemeliharaan oleh Admin. Ketik/edit transkrip untuk menilai dengan Offline SOP Coach.'
+  });
+  const finishAiSuccess = (mode, usedModel, evaluation) => {
+    if (!isAdmin) incEvalStmt.run(req.user.username, todayKey());
+    return res.json({
+      ok:true,
+      mode,
+      model: isAdmin ? usedModel : 'AI Recruiter',
+      quota: getUserQuotaSummary(req.user),
+      evaluation
+    });
+  };
 
   try {
     if (rawAudio) {
@@ -671,7 +915,7 @@ api.post('/interview/evaluate', requireAuth, aiLimiter, async (req, res) => {
             const result = extractEvalJson(out.content);
             // Reject false-empty transcripts from text-only 9Router models that silently drop input_audio
             if (isRealSpokenTranscript(result.transcript)) {
-              return res.json({ ok:true, mode:'multimodal-audio', model:out.usedModel, evaluation:result });
+              return finishAiSuccess('multimodal-audio', out.usedModel, result);
             }
             lastAudioErr = new Error(`model "${out.usedModel}" hanya menerima teks (input_audio diabaikan)`);
           } catch (err) {
@@ -694,8 +938,9 @@ api.post('/interview/evaluate', requireAuth, aiLimiter, async (req, res) => {
           ok:false,
           noSpeech:true,
           needClientStt:true,
-          error:`Rekaman suara diterima, tetapi belum bisa diubah menjadi teks (${lastAudioErr ? lastAudioErr.message : 'Speech-to-Text belum aktif'}). ` +
-                'Ketik/tempel apa yang Anda ucapkan di kolom "Speech transcript" lalu klik Evaluate lagi, atau isi "Speech-to-Text / Audio Model" yang aktif di Settings → AI Interview (9Router).'
+          error: isAdmin
+            ? `Rekaman suara diterima, tetapi belum bisa diubah menjadi teks (${lastAudioErr ? lastAudioErr.message : 'Speech-to-Text belum aktif'}). Ketik/tempel apa yang Anda ucapkan di kolom "Speech transcript" lalu klik Evaluate lagi, atau isi "Speech-to-Text / Audio Model" yang aktif di Settings → AI Interview (9Router).`
+            : 'Rekaman suara belum dapat diubah ke teks secara otomatis. Silakan cek/ketik apa yang Anda ucapkan pada kotak "Speech transcript" lalu klik Evaluate lagi.'
         });
       }
     }
@@ -717,16 +962,19 @@ api.post('/interview/evaluate', requireAuth, aiLimiter, async (req, res) => {
     if (!out) throw (lastChatErr || new Error('All 9Router evaluation models failed.'));
     const result = extractEvalJson(out.content);
     if (!isRealSpokenTranscript(result.transcript)) result.transcript = bestTranscript;
-    return res.json({ ok:true, mode:rawAudio ? 'stt+llm' : 'text', model:out.usedModel, evaluation:result });
+    return finishAiSuccess(rawAudio ? 'stt+llm' : 'text', out.usedModel, result);
   } catch (err) {
     if (bestTranscript) {
       const localEval = evaluateLocally({ role, category, question, expectedSteps, usefulPhrases, durationSec, transcript:bestTranscript });
-      return res.json({ ok:true, mode:'local-coach', model:'Offline SOP Coach', evaluation:localEval });
+      return res.json({ ok:true, mode:'local-coach', model:'Offline SOP Coach', quota:getUserQuotaSummary(req.user), evaluation:localEval });
     }
-    if (err.status === 401 || err.status === 403) {
-      return res.status(401).json({ ok:false, needKey:true, error:'9Router membutuhkan API Key yang valid. Buka Settings → AI Interview (9Router) lalu tempel API Key dari dashboard 9Router.' });
-    }
-    return res.status(502).json({ ok:false, error:`Gagal menilai jawaban lewat 9Router: ${err.message || 'Unknown error'}` });
+    if (err.status === 401 || err.status === 403) return keyError();
+    return res.status(502).json({
+      ok:false,
+      error: isAdmin
+        ? `Gagal menilai jawaban lewat 9Router: ${err.message || 'Unknown error'}`
+        : 'Layanan AI sedang sibuk. Silakan coba beberapa saat lagi atau ketik transkrip jawaban Anda.'
+    });
   }
 });
 app.use('/api', api);

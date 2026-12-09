@@ -892,7 +892,8 @@ button{-webkit-tap-highlight-color:transparent}
 <section class="screen" id="screen-interview" data-screen="interview" aria-labelledby="t-iv">
   <header class="topbar">
     <h1 id="t-iv" tabindex="-1">Interview</h1>
-    <button class="iv-chip" type="button" id="iv-ai-status-btn" title="Configure 9Router AI in Settings">
+    <span class="badge badge-primary" id="iv-quota-pill" title="Remaining daily AI interview evaluations" hidden>AI Quota: —</span>
+    <button class="iv-chip" type="button" id="iv-ai-status-btn" title="Configure 9Router AI in Settings" hidden>
       <svg class="icon icon-xs"><use href="#i-sparkle"/></svg><span id="iv-ai-status-txt">9Router AI</span>
     </button>
     <button class="icon-btn is-outline" data-go="pengaturan" aria-label="Settings"><svg class="icon"><use href="#i-settings"/></svg></button>
@@ -903,19 +904,25 @@ button{-webkit-tap-highlight-color:transparent}
       <div class="stack stack-sm" style="gap:2px">
         <div class="row row-sm wrap">
           <span class="t-caption">Question bank &amp; voice simulator</span>
-          <span class="badge badge-success" id="iv-mastery-pill">0/11 Hire-Ready</span>
+          <span class="badge badge-success" id="iv-mastery-pill">0/38 Hire-Ready</span>
         </div>
-        <p class="t-small t-muted" id="iv-count" style="margin:0">Showing 11 of 27 questions</p>
+        <p class="t-small t-muted" id="iv-count" style="margin:0">Showing 38 of 78 questions</p>
       </div>
       <div class="row wrap" style="gap:8px">
         <button class="btn btn-primary btn-sm" type="button" id="iv-start-mock-btn"><svg class="icon icon-sm"><use href="#i-flag"/></svg><span>Start 5-Q Mock</span></button>
         <select class="iv-select" id="iv-filter" aria-label="Filter interview questions by role">
           <option value="my-role" id="iv-opt-myrole">My role (General + Galley Steward)</option>
           <option value="all">All roles</option>
-          <option value="General">General only</option>
+          <option value="General">General &amp; HR only</option>
           <option value="Storekeeper">Storekeeper</option>
           <option value="Galley Steward">Galley Steward</option>
           <option value="Laundry">Laundry</option>
+        </select>
+        <select class="iv-select" id="iv-cat-filter" aria-label="Filter interview questions by interview stage">
+          <option value="all">Stage: All topics</option>
+          <option value="hr">HR, Attitude &amp; Ship Life</option>
+          <option value="sop">Technical &amp; USPH SOP</option>
+          <option value="scenario">Scenario, Guest &amp; Emergency</option>
         </select>
         <select class="iv-select" id="iv-voice" aria-label="Recruiter voice">
           <option value="edge-tts/en-US-AndrewMultilingualNeural">Voice: US Male</option>
@@ -1062,6 +1069,7 @@ button{-webkit-tap-highlight-color:transparent}
         </div>
 
         <div class="stack" id="iv-eval-body" hidden>
+          <div class="note note-check" id="iv-eval-quota-note" hidden></div>
           <div class="eval-hero">
             <div class="ring" id="iv-eval-ring" style="--p:0" data-label="0"></div>
             <div class="stack stack-sm grow" style="gap:6px">
@@ -1230,11 +1238,37 @@ button{-webkit-tap-highlight-color:transparent}
     <div class="card profile">
       <span class="avatar js-avatar" aria-hidden="true">?</span>
       <div class="grow">
-        <strong class="js-profile-name">Guest</strong>
-        <p class="t-small t-muted">Role: <span class="js-role-name">Galley Steward</span></p>
+        <div class="row row-sm wrap">
+          <strong class="js-profile-name">Guest</strong>
+          <span class="badge badge-neutral" id="set-account-badge">User</span>
+        </div>
+        <p class="t-small t-muted">Department: <span class="js-role-name">Galley Steward</span></p>
       </div>
       <button class="btn btn-secondary btn-sm" data-go="onboarding"><svg class="icon icon-sm"><use href="#i-swap"/></svg>Change role</button>
     </div>
+
+    <section aria-labelledby="t-quota-set" id="user-quota-section">
+      <h2 id="t-quota-set" style="margin-bottom:var(--s1)">Daily AI Usage &amp; Limits</h2>
+      <div class="card stack stack-sm">
+        <div class="row between wrap" style="gap:8px">
+          <strong class="t-small" id="uq-title">Daily AI Interview Quota</strong>
+          <span class="badge badge-primary" id="uq-badge">Checking…</span>
+        </div>
+        <div class="stack stack-sm" id="uq-bars-wrap">
+          <div class="bar-row">
+            <span class="t-small"><strong>AI Answer Evaluations</strong></span>
+            <span class="t-small" id="uq-eval-txt">0 / 10 used</span>
+            <div class="progress is-primary"><span id="uq-eval-bar" style="width:0%"></span></div>
+          </div>
+          <div class="bar-row">
+            <span class="t-small"><strong>Recruiter Neural TTS</strong></span>
+            <span class="t-small" id="uq-tts-txt">0 / 25 used</span>
+            <div class="progress"><span id="uq-tts-bar" style="width:0%"></span></div>
+          </div>
+        </div>
+        <p class="t-small t-muted" id="uq-note">Kuota AI di-reset otomatis setiap pukul 00:00 untuk menjaga ketersediaan token bagi semua peserta.</p>
+      </div>
+    </section>
 
     <section aria-labelledby="t-tampilan">
       <h2 id="t-tampilan" style="margin-bottom:var(--s1)">Appearance</h2>
@@ -1256,38 +1290,36 @@ button{-webkit-tap-highlight-color:transparent}
       </div>
     </section>
 
-    <section aria-labelledby="t-belajar">
+    <section aria-labelledby="t-belajar" id="study-settings-section">
       <h2 id="t-belajar" style="margin-bottom:var(--s1)">Study</h2>
       <div class="card list">
-        <div class="list-row">
+        <div class="list-row" id="row-remind">
           <span class="icon-tile" style="width:40px;height:40px"><svg class="icon icon-sm"><use href="#i-bell-off"/></svg></span>
           <div class="grow"><span id="lbl-remind">Daily reminder</span><p class="t-small t-muted">Every day, 19:00</p></div>
           <button class="switch" role="switch" aria-checked="true" aria-labelledby="lbl-remind" id="remind-toggle"></button>
         </div>
-        <div class="list-row">
+        <div class="list-row" id="row-extra">
           <span class="icon-tile" style="width:40px;height:40px"><svg class="icon icon-sm"><use href="#i-plus"/></svg></span>
-          <div class="grow"><span id="lbl-extra">Show Additional material</span><p class="t-small t-muted">Extra study notes beyond original handout</p></div>
+          <div class="grow"><span id="lbl-extra">Show Additional material</span><p class="t-small t-muted" id="lbl-extra-sub">Extra study notes beyond original handout</p></div>
           <button class="switch" role="switch" aria-checked="true" aria-labelledby="lbl-extra" id="extra-toggle"></button>
         </div>
         <div class="list-row" id="row-iv-duration">
           <span class="icon-tile" style="width:40px;height:40px"><svg class="icon icon-sm"><use href="#i-clock"/></svg></span>
-          <div class="grow"><span>Interview duration</span></div>
+          <div class="grow"><span>Interview duration</span><p class="t-small t-muted" id="lbl-ivdur-sub" hidden></p></div>
           <div class="segmented" role="radiogroup" aria-label="Interview duration" style="flex:0 1 auto">
             <button class="tab" role="radio" aria-checked="false" aria-selected="false" data-ivdur="60">1 min</button>
             <button class="tab" role="radio" aria-checked="true" aria-selected="true" data-ivdur="120">2 min</button>
             <button class="tab" role="radio" aria-checked="false" aria-selected="false" data-ivdur="180">3 min</button>
           </div>
         </div>
-        <div class="list-row">
-          <span class="icon-tile" style="width:40px;height:40px"><svg class="icon icon-sm"><use href="#i-globe"/></svg></span>
-          <div class="grow"><span>Menu language</span></div>
-          <span class="t-small t-muted">English</span><svg class="icon icon-sm t-muted" aria-hidden="true"><use href="#i-chev-right"/></svg>
-        </div>
       </div>
     </section>
 
-    <section aria-labelledby="t-ai-set" id="ai-settings-section">
-      <h2 id="t-ai-set" style="margin-bottom:var(--s1)">AI Interview (9Router)</h2>
+    <section aria-labelledby="t-ai-set" id="ai-settings-section" hidden>
+      <div class="row between wrap" style="margin-bottom:var(--s1);gap:8px">
+        <h2 id="t-ai-set">AI Gateway &amp; API (9Router)</h2>
+        <span class="badge badge-primary">Admin Only</span>
+      </div>
       <div class="card stack">
         <div class="row between wrap" style="gap:8px">
           <p class="t-small t-muted">Connect your local or remote 9Router gateway for neural interviewer TTS and AI answer grading.</p>
@@ -1339,6 +1371,84 @@ button{-webkit-tap-highlight-color:transparent}
       </div>
     </section>
 
+    <section aria-labelledby="t-adm-limits" id="admin-limits-section" hidden>
+      <div class="row between wrap" style="margin-bottom:var(--s1);gap:8px">
+        <h2 id="t-adm-limits">User AI Quota &amp; System Policy</h2>
+        <span class="badge badge-primary">Admin Only</span>
+      </div>
+      <div class="card stack">
+        <p class="t-small t-muted">Batasi pemakaian evaluasi AI, Neural TTS, durasi audio, dan panjang teks bagi user biasa untuk menghemat kuota token AI. Akun Admin tidak dibatasi.</p>
+        <div class="grid-2" style="grid-template-columns:repeat(auto-fit,minmax(195px,1fr))">
+          <div class="stack stack-sm">
+            <label class="auth-label" for="adm-eval-limit">Daily AI Evaluations / User</label>
+            <input class="auth-input" id="adm-eval-limit" type="number" min="0" max="500" value="10">
+          </div>
+          <div class="stack stack-sm">
+            <label class="auth-label" for="adm-tts-limit">Daily Neural TTS / User</label>
+            <input class="auth-input" id="adm-tts-limit" type="number" min="0" max="1000" value="25">
+          </div>
+          <div class="stack stack-sm">
+            <label class="auth-label" for="adm-max-sec">Max Recording Duration / Answer</label>
+            <select class="auth-input" id="adm-max-sec">
+              <option value="60">60 sec (1 min — hemat token)</option>
+              <option value="90">90 sec (1.5 min)</option>
+              <option value="120" selected>120 sec (2 min — standar)</option>
+              <option value="180">180 sec (3 min)</option>
+            </select>
+          </div>
+          <div class="stack stack-sm">
+            <label class="auth-label" for="adm-max-chars">Max Answer Characters</label>
+            <input class="auth-input" id="adm-max-chars" type="number" min="200" max="4000" step="50" value="1200">
+          </div>
+        </div>
+        <div class="stack stack-sm">
+          <label class="auth-label" for="adm-fallback">When Regular User Daily AI Quota Runs Out</label>
+          <select class="auth-input" id="adm-fallback">
+            <option value="local_coach">Auto-switch to Offline SOP Coach (0 AI tokens used)</option>
+            <option value="strict_block">Strict Block until next day (HTTP 429)</option>
+          </select>
+        </div>
+        <div class="list" style="border-top:1px solid var(--border);padding-top:8px">
+          <div class="list-row">
+            <div class="grow">
+              <strong class="t-small" id="lbl-adm-lock">Lock Study Settings for Regular Users</strong>
+              <p class="t-small t-muted">Jika aktif, user biasa tidak bisa mengubah pengaturan Study (mengikuti kebijakan Admin).</p>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="lbl-adm-lock" id="adm-lock-study"></button>
+          </div>
+          <div class="list-row">
+            <div class="grow">
+              <strong class="t-small" id="lbl-adm-extra">Default Show Additional Material</strong>
+              <p class="t-small t-muted">Diterapkan untuk user biasa saat Study Settings dikunci.</p>
+            </div>
+            <button class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="lbl-adm-extra" id="adm-def-extra"></button>
+          </div>
+        </div>
+        <div class="note note-extra" id="adm-limits-msg" hidden></div>
+        <div class="row wrap" style="gap:12px">
+          <button class="btn btn-primary" type="button" id="adm-limits-save"><svg class="icon icon-sm"><use href="#i-check"/></svg>Save User Limits &amp; Policy</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-adm-users" id="admin-users-section" hidden>
+      <div class="row between wrap" style="margin-bottom:var(--s1);gap:8px">
+        <h2 id="t-adm-users">Accounts &amp; Role Management</h2>
+        <span class="badge badge-primary">Admin Only</span>
+      </div>
+      <div class="card stack">
+        <div class="row between wrap" style="gap:8px">
+          <p class="t-small t-muted">Kelola hak akses Admin/User dan pantau atau reset pemakaian kuota token AI hari ini.</p>
+          <div class="row row-sm wrap">
+            <button class="btn btn-ghost btn-sm" type="button" id="adm-users-refresh"><svg class="icon icon-sm"><use href="#i-rotate"/></svg>Refresh</button>
+            <button class="btn btn-secondary btn-sm" type="button" id="adm-reset-all-quota">Reset All Today's Quotas</button>
+          </div>
+        </div>
+        <div class="note note-extra" id="adm-users-msg" hidden></div>
+        <div class="stack stack-sm" id="adm-users-list"></div>
+      </div>
+    </section>
+
     <section aria-labelledby="t-data">
       <h2 id="t-data" style="margin-bottom:var(--s1)">Data</h2>
       <div class="card stack">
@@ -1370,6 +1480,7 @@ button{-webkit-tap-highlight-color:transparent}
 const Auth = (() => {
   const DEFAULT_PROFILE = { role:'Galley Steward', theme:'light', font:'16px', extra:true, ivDur:120, remind:true };
   let cache = null; // current user object from /api/session
+  let quotaCache = null; // daily AI quota summary
 
   async function api(path, body) {
     const res = await fetch('/api' + path, {
@@ -1383,23 +1494,39 @@ const Auth = (() => {
     return data;
   }
 
-  async function refresh() { cache = (await api('/session')).user; return cache; }
+  async function refresh() {
+    const data = await api('/session');
+    cache = data.user || null;
+    quotaCache = data.quota || null;
+    return cache;
+  }
 
   function currentUser() { return cache; }
+  function isAdmin() { return Boolean(cache && (cache.isAdmin || cache.accountRole === 'admin')); }
+  function getQuota() { return quotaCache; }
+  function setQuota(q) { if (q && typeof q === 'object') quotaCache = q; }
+  async function refreshQuota() {
+    if (!cache) return null;
+    try { const d = await api('/quota'); if (d.quota) quotaCache = d.quota; } catch {}
+    return quotaCache;
+  }
 
   async function signUp(name, username, pass) {
     const data = await api('/signup', { name, username, pass });
     cache = data.user;
+    quotaCache = data.quota || null;
     return { ok:true, user:data.user };
   }
   async function logIn(username, pass) {
     const data = await api('/login', { username, pass });
     cache = data.user;
+    quotaCache = data.quota || null;
     return { ok:true, user:data.user };
   }
   async function logOut() {
     try { await api('/logout', {}); } catch {}
     cache = null;
+    quotaCache = null;
   }
 
   function getProfile(key, fallback) {
@@ -1410,9 +1537,12 @@ const Auth = (() => {
   async function setProfile(key, value) {
     if (!cache) return;
     cache.profile = { ...DEFAULT_PROFILE, ...(cache.profile || {}), [key]: value };
-    try { await api('/profile', { [key]: value }); } catch {}
+    try {
+      const d = await api('/profile', { [key]: value });
+      if (d.user) cache = d.user;
+    } catch {}
   }
-  return { refresh, currentUser, signUp, logIn, logOut, getProfile, setProfile };
+  return { refresh, currentUser, isAdmin, getQuota, setQuota, refreshQuota, signUp, logIn, logOut, getProfile, setProfile };
 })();
 
 (() => {
@@ -2794,7 +2924,22 @@ const Auth = (() => {
     { role:'General', cat:'Introduction · Basic', q:'Tell me about yourself and why you want to work on a cruise ship.', steps:['State your name and relevant experience.','Mention teamwork and discipline.','Share your motivation for cruise hospitality.'], phrases:['“I have experience working in a fast-paced kitchen.”','“I enjoy working with an international team.”'] },
     { role:'General', cat:'Teamwork · Collaboration', q:'Your teammate is falling behind during rush hour. What do you do?', steps:['Finish your urgent safety task first.','Offer help calmly without blaming.','Inform supervisor if extra support is needed.'], phrases:['“Let me help you clear this station.”','“We work together to keep service on time.”'] },
     { role:'General', cat:'Safety · Emergency', q:'You hear the fire alarm while working. What do you do?', steps:['Stay calm and follow the muster station procedure.','Never run — walk quickly, keep exits clear.','Assist guests and report to your assembly station.'], phrases:['“Safety comes first on board.”','“I know my muster station and my duties.”'] },
-    // --- Storekeeper (markas: ship knowledge, storeroom, STCW, receiving, lifting, temperatures, USPH) ---
+    { role:'General', cat:'Motivation · Why Hire You', q:'Why should our cruise line hire you instead of other candidates with more experience?', steps:['Highlight your work ethic, physical stamina, and strict discipline with USPH safety and hygiene.','Show a positive hospitality attitude: fast learner, coachable, and respectful to all nationalities.','Connect your reliability to completing full 8-month contracts without complaints.'], phrases:['“You can count on my discipline, stamina, and strict commitment to USPH and safety standards every single day.”','“I am a fast learner with a positive attitude who supports the whole team under pressure.”'] },
+    { role:'General', cat:'HR · Long Contract & Homesickness', q:'Cruise contracts last 6 to 9 months working 7 days a week, 10 to 11 hours a day, with no days off. How will you handle fatigue and homesickness?', steps:['Show realistic awareness of shipboard schedules and confirm your family fully supports your contract.','Explain healthy daily habits: proper sleep between split shifts, hydration, stretching, and positive crew friendships.','Keep focus on your career and financial goals for your family back home.'], phrases:['“I fully understand the seven-day schedule, and my family strongly supports my career at sea.”','“I manage fatigue by resting well between shifts, staying hydrated, and keeping a positive mindset.”'] },
+    { role:'General', cat:'Crew Living · Multicultural Cabin', q:'On board, you will share a small cabin with a roommate from a different country, culture, and religion. How do you avoid conflict?', steps:['Practice mutual respect for different sleep schedules, prayers, food habits, and cultural backgrounds.','Keep your bunk and shared bathroom clean, use headphones, and keep noise low when your cabinmate is resting.','Communicate politely and directly early on if any small issue arises.'], phrases:['“I respect every culture and religion, keep our shared cabin clean, and stay quiet when my roommate is sleeping.”','“Open, polite communication makes living together in a small cabin smooth and respectful.”'] },
+    { role:'General', cat:'Attitude · Handling Criticism', q:'How would you react if your supervisor corrects or criticizes your work sharply during a busy rush hour?', steps:['Stay calm, listen carefully without arguing or taking it personally, and acknowledge the instruction professionally.','Fix the mistake immediately according to SOP so service and safety stay on track.','After the rush, thank the supervisor for the feedback so you never repeat the error.'], phrases:['“I never take correction personally — during rush hour, safety and standards come first.”','“I acknowledge the instruction right away, fix the task immediately, and learn from the feedback.”'] },
+    { role:'General', cat:'Hospitality · Lost Passenger', q:'You are walking in a guest corridor and a lost passenger asks you for directions to a venue you are not sure about. What do you do?', steps:['Smile warmly, greet the guest by time of day, and never just say "I don\'t know" or walk away.','Check your crew deck pocket guide, nearby ship directory map, or escort the guest to Guest Services / nearest officer.','Make sure the guest feels welcomed and taken care of before returning to your task.'], phrases:['“Good afternoon, Sir/Madam — allow me to check the deck directory and guide you right away.”','“I never leave a guest confused; I escort them to the nearest ship map or Guest Services desk.”'] },
+    { role:'General', cat:'Health · Norovirus & Illness Policy', q:'You wake up before your shift with vomiting or diarrhea, even though you know your team is short-staffed today. What do you do?', steps:['Do NOT report to your work station — gastrointestinal symptoms can be Norovirus, which spreads rapidly on a ship.','Call your supervisor immediately and report straight to the ship Medical Center for evaluation and isolation clearance.','Wash hands thoroughly with soap and warm water (alcohol gel alone does not stop Norovirus).'], phrases:['“I never report to work with vomiting or diarrhea — protecting guests and crew from Norovirus comes first.”','“I inform my supervisor immediately and report straight to the ship Medical Center.”'] },
+    { role:'General', cat:'Safety · Rough Seas & Seasickness', q:'How do you work safely during rough seas when the ship is rolling, and how would you handle seasickness in your first week?', steps:['Secure loose carts, latch shelves/doors, wear non-slip safety shoes, and keep one hand free for handrails on stairs.','Never stack heavy or hot items high when the vessel is pitching or rolling.','For seasickness: stay hydrated, eat light dry food, get medical sea-sickness tablets from the crew clinic early, and keep moving.'], phrases:['“In rough seas, I lock trolley brakes, secure all racks, and always keep one hand on the handrail.”','“If I feel mild seasickness at first, I stay hydrated and visit the crew clinic early so I stay fit for duty.”'] },
+    { role:'General', cat:'Compliance · Zero Tolerance Policy', q:'Cruise lines enforce strict zero-tolerance policies on alcohol limits, drugs, harassment, and fighting. What does zero tolerance mean to you?', steps:['Define zero tolerance clearly: one single violation leads to immediate contract termination and disembarkation at the next port.','Confirm strict compliance with crew blood-alcohol limits (0.00% on duty, below company limit off duty) and zero illegal substances.','Treat every crewmember and guest with dignity, professional boundaries, and zero harassment.'], phrases:['“Zero tolerance means there are no second chances on safety, drugs, alcohol limits, or harassment.”','“I follow ship conduct rules strictly, both on duty and off duty in crew areas.”'] },
+    { role:'General', cat:'Emergency · Alarm & Man Overboard', q:'What is the General Emergency Alarm signal on a cruise ship, and what must you do if you see someone fall overboard?', steps:['State the General Emergency Alarm: seven short blasts followed by one long blast — proceed calmly to your muster station.','For Man Overboard: shout "MAN OVERBOARD!" with the side (port or starboard), throw the nearest lifebuoy/smoke marker immediately, and keep your eyes fixed on the person.','Have someone call the Bridge emergency number right away while you continue pointing at the person in the water.'], phrases:['“Seven short blasts and one long blast signals the General Emergency Alarm.”','“If someone falls overboard, I throw a lifebuoy immediately, keep pointing without losing sight, and alert the Bridge.”'] },
+    { role:'General', cat:'Behavioral · Learning From Mistakes', q:'Tell me about a mistake you made at work or in training, how you fixed it, and what you learned.', steps:['Share a real, honest operational example without blaming coworkers.','Explain how you reported it immediately to your supervisor and corrected the problem safely.','Highlight the habit or checklist you built afterward so the mistake never happened again.'], phrases:['“I took responsibility right away, informed my supervisor, and corrected the issue before it affected service.”','“Since then, I double-check my checklist on every shift so the same mistake never happens again.”'] },
+    { role:'General', cat:'Communication · Accent & Clarity', q:'On an international ship, what do you do if a supervisor with a strong accent gives an English instruction you did not catch clearly?', steps:['Never guess or pretend to understand — guessing can damage equipment or violate safety SOP.','Politely ask them to repeat or clarify, then repeat the key details back in your own words to confirm.','Follow written SOP charts, labels, and logs to be 100% accurate.'], phrases:['“Pardon me, Chef/Supervisor — just to be 100 percent sure, let me repeat your instruction back to you.”','“I always clarify right away rather than guessing when safety or hygiene is involved.”'] },
+    { role:'General', cat:'Integrity · Lost & Found Valuables', q:'While working in a service area, you find a guest wallet or mobile phone and nobody is watching. What do you do?', steps:['Do not open or pocket the item — note the exact location and time found, and ask a nearby crewmate/supervisor to witness if possible.','Hand it over immediately to your supervisor or Guest Services / Security for logging in the Lost & Found register.','Emphasize honesty and integrity as core values of cruise hospitality.'], phrases:['“Honesty is non-negotiable on board — I immediately report found property to my supervisor and Security.”','“I log the exact time and place found so Guest Services can return it quickly to the passenger.”'] },
+    { role:'General', cat:'Operations · Turnaround Day Pressure', q:'Turnaround (embarkation) day is the longest, busiest day of every cruise. How do you prioritize tasks under extreme pressure?', steps:['Start with urgent safety, USPH critical temperatures, and time-sensitive guest turnaround deadlines first.','Work systematically from your station checklist instead of rushing carelessly and causing accidents.','Communicate clearly with teammates and supervisors when a task is completed or needs backup.'], phrases:['“On turnaround day, I prioritize USPH food and safety deadlines first and work steadily from my checklist.”','“Moving fast with discipline — never skipping safety steps — keeps embarkation smooth and on schedule.”'] },
+    { role:'General', cat:'HR · Career Goals & Five-Year Plan', q:'Where do you see yourself in three to five years if you join our cruise company?', steps:['Commit to mastering your entry role first with top appraisals and USPH scores across your first contracts.','Express realistic internal growth within the department (Senior Storekeeper, Assistant Chief Steward, Commis Cook, or Assistant Laundry Master).','Show long-term loyalty to growing your career with the cruise line.'], phrases:['“First, I want to excel in my entry role and earn strong evaluations over my first contracts.”','“Within three to five years, I aim to grow into a senior or supervisory position inside our department.”'] },
+    { role:'General', cat:'HR · Family Readiness & Preparation', q:'How have you and your family prepared mentally and practically for you to be away at sea for eight months?', steps:['Explain that you discussed communication limits (ship Wi-Fi/time zones) and port schedules openly with your family.','Mention practical readiness: medical fitness, valid documents/STCW, savings management, and emergency contacts settled at home.','Reassure the recruiter that you can focus 100% on your shipboard duties from day one.'], phrases:['“My family and I have planned everything back home, including time-zone communication and finances.”','“That gives me full peace of mind to focus 100 percent on my duties on board.”'] },
+    // --- Storekeeper (20) ---
     { role:'Storekeeper', cat:'Ship · Knowledge', q:'Can you tell me what you know about this ship?', steps:['Mention the cruise line, ship class and key guest numbers (guests + crew).','Name main guest areas: cabins, restaurants, bars, pool deck, theater.','Highlight ship services you support: provision storerooms, galley stores, housekeeping linen room.','Close with why this floating city needs strong logistics and teamwork.'], phrases:['“This ship carries more than two thousand guests plus about one thousand crew — like a floating city.”','“I support the ship through the provision and storeroom operation.”'] },
     { role:'Storekeeper', cat:'Provision · Storeroom', q:'As a Storekeeper, how do you receive goods and manage the storeroom?', steps:['Check quantity, temperature and quality against the Purchase Order and invoice before signing.','Follow stock rotation FIFO / FEFO (first in, first out / first expired, first out).','Keep dry store 10–15 °C, chiller 0–4 °C (max 5 °C), freezer −23 to −18 °C.','Record every issue in/out so the inventory system stays accurate.'], phrases:['“I check everything before I sign — quantity, temperature and quality.”','“I follow FIFO and FEFO to keep all stock fresh and safe.”'] },
     { role:'Storekeeper', cat:'Receiving · Pest Control', q:'What action do you take when you receive food products that are infested with insects?', steps:['Isolate the infested items immediately in the quarantine/reject area away from clean provisions.','Reject the lot — do not sign as accepted — and attach a clear "REJECTED / DO NOT USE" tag.','Notify the Provision Master or supervisor right away and record details and photos on the Discrepancy Report.','Inspect nearby pallets and the loading zone, then clean and sanitize the receiving area.'], phrases:['“I immediately isolate the infested product in the quarantine area so pests cannot spread.”','“I reject the delivery, tag it clearly, record it on the discrepancy report, and inform the Provision Master.”'] },
@@ -2803,7 +2948,19 @@ const Auth = (() => {
     { role:'Storekeeper', cat:'Inventory · Stocktaking', q:'During month-end stocktaking, your physical count does not match the computer system. What do you do?', steps:['Recount the shelf carefully and check secondary locations, thaw rooms, or overflow racks.','Review recent receiving reports, store requisitions, bin cards, and spoilage/breakage logs for unposted entries.','Never change numbers to hide a shortage — record the exact variance and report it to the Provision Master.'], phrases:['“I recount carefully, check pending requisitions and spoilage logs, and report the exact variance to the Provision Master.”'] },
     { role:'Storekeeper', cat:'USPH · Sanitation', q:'How do you keep your provision storerooms ready for a surprise USPH / VSP inspection?', steps:['Keep all food and boxes at least 15 cm (6 inches) off the deck and away from bulkheads on clean plastic or metal racks.','Ensure every item is labeled with product name, received date, and expiry date, and rotated strictly by FIFO/FEFO.','Verify calibrated thermometers and up-to-date temperature logs in every cold room, and keep chemicals locked separately.'], phrases:['“Every item is stored six inches off the deck, clearly dated, and rotated by FEFO.”','“We maintain USPH standards on every shift — clean decks, calibrated thermometers, and zero expired items.”'] },
     { role:'Storekeeper', cat:'STCW · Safety', q:'What is STCW and why is it important for your job?', steps:['Explain: Standards of Training, Certification and Watchkeeping — the international seafarer standard.','Mention the basic safety training: personal survival, fire prevention, elementary first aid, personal safety.','Connect it to your job: safety and hygiene rules protect food, linen, crew and guests.'], phrases:['“STCW is the international standard for every seafarer on board.”','“My basic safety training keeps me, my crewmates and our guests safe.”'] },
-    // --- Galley Steward (8) ---
+    { role:'Storekeeper', cat:'Turnaround · Cold-Chain Loading Order', q:'On turnaround morning, 40 pallets arrive on a hot pier at once: frozen seafood, dairy, fresh berries, and dry canned goods. In what order do you load them?', steps:['Protect the cold chain strictly: load Frozen items (−18 °C) FIRST, followed by Chilled high-risk Meat/Seafood/Dairy (≤ 5 °C) SECOND.','Load Fresh Produce/berries THIRD, and leave Dry/Canned/Hotel stores for LAST.','Probe-check temperatures on the pier before accepting and keep cold-room doors shut between pallet moves.'], phrases:['“To protect the USPH cold chain, we load frozen goods first, chilled dairy and meat second, produce third, and dry stores last.”','“I probe temperatures right on the pier before signing any delivery receipt.”'] },
+    { role:'Storekeeper', cat:'Scenario · Urgent Issue Without Requisition', q:'During dinner rush, a Sous Chef runs to the storeroom demanding prime beef immediately without a requisition in the system. How do you handle it?', steps:['Stay polite and supportive of galley service, but never release unrecorded stock off the books.','Follow emergency issue SOP: verify supervisor approval or log a signed manual emergency requisition slip immediately, then post it into the inventory system right away.','Inform the Provision Master so food cost and stock levels stay 100% accurate.'], phrases:['“I understand dinner service cannot stop, Chef — please sign this emergency issue slip now and I will post the requisition immediately.”','“Every single item leaving the storeroom is recorded so our inventory stays 100 percent accurate.”'] },
+    { role:'Storekeeper', cat:'Receiving · Chilled Meat Above 5 °C', q:'While receiving chilled chicken or fresh fish on the pier, your calibrated thermometer reads 9 °C (48 °F). What action do you take?', steps:['Do NOT accept or load it into clean ship chillers — 9 °C violates the USPH 5 °C (41 °F) critical receiving limit for high-risk cold food.','Hold the lot in the pier reject zone, re-verify with a sanitized calibrated probe between packages, and call the Provision Master immediately.','Reject the delivery, tag it clearly, photograph the thermometer reading, and record it on the Discrepancy Report.'], phrases:['“Nine Celsius exceeds the USPH five-Celsius critical limit, so I hold and reject the lot immediately.”','“I photograph the probe reading, record a discrepancy report, and notify the Provision Master before signing.”'] },
+    { role:'Storekeeper', cat:'Bonded Store · Customs & Breakage', q:'How do you control the Bonded Store (liquor, wine, tobacco), and what must you do if a bottle of whiskey accidentally breaks?', steps:['Keep the Bonded Store double-locked, strictly respect port Customs seals while in territorial waters, and issue only against approved bar requisitions.','If a bottle breaks: wear cut-safe gloves, clean the spill safely, and KEEP the intact sealed bottle neck/cap with label as physical audit proof.','Record the breakage in the Bonded Breakage Log with a witness signature and report to the Provision Master.'], phrases:['“In the Bonded Store, I never discard a broken liquor bottle without saving the sealed neck and cap for Customs and finance audit.”','“I log every breakage immediately and respect all port Customs seals.”'] },
+    { role:'Storekeeper', cat:'Food Safety · Swollen Cans & Expiry Dates', q:'Explain the difference between "Use By" and "Best Before", and what you do if you find a swollen or seam-dented can.', steps:['"Use By" is a strict food safety deadline — discard/never issue after that date; "Best Before" indicates peak quality and must be reported to the Provision Master before expiry.','Quarantine and reject any swollen, leaking, rusty, or seam-dented cans immediately because they carry a deadly botulism risk.','Log the spoilage/rejection and sanitize the shelf.'], phrases:['“A Use By date is a strict food-safety limit, whereas swollen or seam-dented cans pose a botulism hazard and are quarantined immediately.”','“I never issue dented-seam cans or expired items to the galley.”'] },
+    { role:'Storekeeper', cat:'Chemicals · Locker Storage & Spill Response', q:'How must chemicals be stored in the chemical locker, and how do you handle a leaking corrosive liquid container?', steps:['Keep chemicals in a dedicated locked, ventilated room completely separate from food and paper stores, with MSDS sheets and eyewash station accessible.','Store liquid chemicals on bottom shelves inside spill trays, dry powders above, and keep acids separated from chlorine/alkalis.','For a leak: put on MSDS-specified PPE (goggles, chemical gloves, apron), ventilate/cordon off the area, contain with absorbent pads (never wash into food drains), and report immediately.'], phrases:['“I store liquid chemicals on lower shelves with spill trays, separate acids from chlorine, and keep MSDS sheets posted.”','“If a chemical leaks, I check the MSDS, wear full chemical PPE, contain it with spill pads, and notify my supervisor.”'] },
+    { role:'Storekeeper', cat:'Allergens & Chiller · Vertical Storage Order', q:'Inside walk-in refrigerators and dry stores, how do you arrange foods and allergens to prevent cross-contamination?', steps:['Arrange chillers top-to-bottom by cooking temperature: Ready-to-eat/cooked foods on TOP, whole seafood/beef middle, ground meat below, and raw poultry on the BOTTOM shelf.','Keep major allergens (nuts, peanut butter, shellfish, gluten flour) sealed in labeled bins on dedicated lower shelves so dust or drips never fall onto allergen-free stock.','Remove outer pier cardboard where required by USPH before placing items on clean racks 6 inches off the deck.'], phrases:['“In walk-in chillers, ready-to-eat food stays on top shelves and raw poultry always sits on the very bottom shelf.”','“I keep allergen products tightly sealed and segregated so powders or drips never contaminate other ingredients.”'] },
+    { role:'Storekeeper', cat:'Equipment · Walk-In Freezer Alarm & Breakdown', q:'During your morning round, a walk-in freezer reads −4 °C instead of −18 °C. What do you do, and what safety feature prevents crew trap-ins?', steps:['Keep the freezer door closed to preserve cold air, check if food is still frozen solid, and call Refrigeration Engineers + Provision Master immediately.','Prepare backup freezer space to transfer high-risk stock if repairs take time, and log every temperature check.','Every walk-in cold room has an internal glow-in-the-dark safety release handle and man-trapped alarm bell, which must never be blocked by pallets.'], phrases:['“If a freezer climbs to minus four Celsius, I keep the door shut, alert the Refrigeration Engineer and Provision Master right away, and check product core condition.”','“I also ensure the internal emergency door release and trapped-person alarm are never blocked by boxes.”'] },
+    { role:'Storekeeper', cat:'Inventory · Par Stock & Slow-Moving Near-Expiry', q:'What does "par stock" mean, and what proactive step do you take when you spot overstocked items expiring within three weeks?', steps:['Par stock is the target inventory level needed to supply a full cruise voyage plus a safety buffer without overfilling limited ship storage.','Flag near-expiry items on a Short-Dated / Slow-Moving Report and share it with the Provision Master and Executive Chef early.','Move those lots to the front under FEFO so chefs can feature them in daily menus before expiry, reducing food waste and cost.'], phrases:['“I run weekly short-dated checks and alert the Provision Master and Executive Chef three to four weeks before expiry.”','“Proactive FEFO rotation helps the culinary team use stock fresh and cuts shipboard food waste.”'] },
+    { role:'Storekeeper', cat:'Seamanship · Securing Stores for Heavy Weather', q:'The Bridge warns of gale-force winds and heavy rolling tonight. How do you prepare your storerooms before leaving work?', steps:['Install storm bars, cargo nets, and shelf guard rails across all racks, especially glass bottles in the Bonded and Dry stores.','Move heavy or fragile cases down to bottom racks, shrink-wrap partial pallets, and chock/park all pallet jacks in locked bays.','Verify all cold-room and watertight/fire doors latch securely with clear escape aisles.'], phrases:['“Before rough weather, I lock all storm bars on glass racks, shrink-wrap partial pallets, and secure every pallet jack.”','“Proper sea-fastening prevents breakage and crew injuries when the vessel rolls.”'] },
+    { role:'Storekeeper', cat:'Safety · Pallet Jack & Provision Elevator', q:'What safety rules do you follow when moving heavy pallets with a pallet jack on ship ramps and provision elevators?', steps:['Inspect wheels, hydraulic forks, and brakes first, wear steel-toe safety shoes and gloves, and check load stability/shrink-wrap.','Keep loads within the elevator SWL (Safe Working Load), control loads safely with a spotter on ramps, and never ride on a hand pallet jack.','Keep fingers and feet clear of pinch points and park forks lowered flat to the deck when finished.'], phrases:['“I never exceed the elevator Safe Working Load, use a spotter on ramps, and always lower pallet forks flat when parked.”'] },
+    { role:'Storekeeper', cat:'Systems & Math · Inventory Software & Units', q:'Tell me about your experience with inventory software and how you handle US-to-metric unit conversions on international ships.', steps:['Mention hands-on accuracy with inventory systems/spreadsheets (CrunchTime, Materials Control, SAP, or Excel): receiving POs, requisitions, transfers, and cycle counts.','State key ship conversions confidently: 1 kg = 2.2 lb, 1 lb = 16 oz (454 g), 1 US gallon = 3.785 liters, and 0 °F ≈ −18 °C / 41 °F = 5 °C.','Double-check pack-size units (case vs each vs pound vs kg) during data entry so cost variance never spikes.'], phrases:['“I always verify whether an invoice lists cases, pounds, or kilograms before posting into the inventory system.”','“Knowing conversions like 2.2 pounds per kilo and 41 Fahrenheit equals 5 Celsius keeps receiving fast and error-free.”'] },
+    // --- Galley Steward (20) ---
     { role:'Galley Steward', cat:'Dishwash · USPH Logs', q:'Walk me through how you operate a galley dishwash machine and verify USPH temperatures before meal service.', steps:['Wear PPE, inspect wash arms, curtains, and filters, and fill clean tanks.','Verify wash tank (150–165 °F) and final sanitizing rinse (at least 180 °F / 82 °C at the manifold).','Run a 160 °F (71 °C) thermal Temp-Tape strip and record temperatures in the Dishwash Log before breakfast, lunch, and dinner.','If final rinse drops below 180 °F or the strip stays white, STOP immediately, report to the Chief Steward, and always air-dry without towels.'], phrases:['“Before every meal service, I run a 160-degree thermal strip and log our wash and 180-degree final rinse temperatures.”','“If the strip stays white, I stop the machine immediately and notify the Chief Steward.”'] },
     { role:'Galley Steward', cat:'Potwash · Three-Bucket', q:'Explain the difference between the Three-Sink Potwash and the Three-Bucket System, including chlorine ppm.', steps:['3-sink Potwash is for kitchen pots, pans, and tools; Three-Bucket (Red, Grey, White) is for large fixed appliances and prep tables.','Follow 3 steps: Wash with warm soapy water (~110 °F), Rinse with clean warm water, and Sanitize at 100–110 ppm chlorine (or 171 °F hot water in Sink 3).','Re-check chlorine every 2 hours (or when cloudy) with test strips, and let items air-dry inverted 6 inches off the deck.'], phrases:['“Red is wash, Grey is rinse, and White is sanitize at 100 to 110 ppm chlorine, tested with a chlorine strip.”','“I never wipe sanitized cookware with a cloth towel — everything air dries inverted on clean racks.”'] },
     { role:'Galley Steward', cat:'Safety · Hygiene', q:'How do you prevent cross contamination and allergen cross-contact in the galley?', steps:['Wear PPE, scrub hands with soap for at least 20 seconds, and keep dirty and sanitized equipment strictly separated.','Follow cutting board color codes: Red raw meat, Yellow poultry, Blue seafood, Green produce, Brown cooked meat, White dairy, Purple allergen-free.','Wash, rinse, sanitize, and air-dry purple allergen-free boards, pans, and tongs separately, and keep chemicals off food counters.'], phrases:['“I always separate dirty and sanitized tools and wash purple allergen equipment separately.”','“I follow USPH color-coded cutting board standards on every shift.”'] },
@@ -2812,7 +2969,19 @@ const Auth = (() => {
     { role:'Galley Steward', cat:'Scenario · Guest Complaint', q:'In the buffet area, a guest says the table is dirty and looks angry. What do you do?', steps:['Listen calmly without interrupting.','Apologize sincerely right away.','Clean and sanitize the table immediately with the proper Three-Bucket procedure.','Confirm the guest is satisfied, and call your supervisor if further help is needed.'], phrases:['“I sincerely apologize for the inconvenience — allow me to clean and sanitize this table right away.”','“Is everything clean and comfortable for you now, Sir/Madam?”'] },
     { role:'Galley Steward', cat:'Buffet · Temperature & TPHC', q:'How do you support food safety on the buffet line during busy meal service?', steps:['Keep cold wells at 41 °F (5 °C) or below and hot bain-maries at 135 °F (57 °C) or above (outside the 41–135 °F danger zone).','Monitor 4-hour Time as a Public Health Control (TPHC) tags and discard expired pans immediately — never re-chill or reheat.','Keep fresh guest plates stocked, utensil handles out of food, and sneeze guards spotless.'], phrases:['“Items on four-hour time control are discarded as soon as the tag expires — never reheated or re-chilled.”','“I keep clean plates stocked so guests use a fresh plate on every visit.”'] },
     { role:'Galley Steward', cat:'Emergency · Grease Fire', q:'You see a grease fire start in a galley deep fryer or pan. What steps do you take?', steps:['Stay calm, raise the fire alarm immediately, and switch off heat/power if safe.','NEVER throw water on burning cooking oil.','Use a Class K/F wet-chemical extinguisher (P.A.S.S.: Pull, Aim, Squeeze, Sweep) or fire blanket if trained, and follow supervisor/muster orders.'], phrases:['“I never use water on an oil fire — I raise the alarm, cut power if safe, and use a Class K wet-chemical extinguisher.”','“I follow P.A.S.S.: Pull, Aim, Squeeze, Sweep.”'] },
-    // --- Laundry (8) ---
+    { role:'Galley Steward', cat:'Safety · Broken Glass & China Near Food', q:'During peak dinner service, a plate or glass shatters right next to the hot food pass. Walk me through your exact USPH action.', steps:['Alert the chefs immediately to STOP plating in that zone — any uncovered food or ice within the splash/splinter radius must be discarded under USPH rules.','Put up a caution cone, wear cut-resistant gloves, sweep shards with a dedicated brush/dustpan, and wipe fine splinters with damp paper towels (never bare hands).','Dispose of shards in the dedicated metal Broken Glass/China Bin (never the pulper or plastic trash bag), then wash, rinse, and sanitize the counter.'], phrases:['“First, I alert the chef to stop service at that counter and discard any exposed food that could hold glass splinters.”','“I wear cut-safe gloves, place shards in the dedicated glass bin, and fully wash, rinse, and sanitize the station.”'] },
+    { role:'Galley Steward', cat:'Chemicals · MSDS & Never Mixing Chemicals', q:'A coworker wants to mix chlorine bleach with acid descaler or very hot water to clean faster. Why do you stop them?', steps:['Mixing chlorine bleach with acid (like lime descaler) releases toxic chlorine gas that can cause severe lung injury in an enclosed ship galley.','Very hot water breaks down chlorine sanitizer and releases fumes — chlorine sanitizer works properly in warm/cool water at 100–110 ppm.','Always read the MSDS, use automatic chemical dispensers, wear PPE goggles/gloves, and label every spray bottle or bucket.'], phrases:['“I stop them immediately because mixing chlorine with acid creates poisonous chlorine gas.”','“I always follow the MSDS, use the wall dispenser, and test chlorine at 100 to 110 ppm.”'] },
+    { role:'Galley Steward', cat:'Machinery · Meat Slicer & LOTO Cleaning', q:'How do you safely clean and sanitize sharp electric galley machines like a meat slicer or large food mixer?', steps:['Set the blade thickness dial to ZERO, switch off the machine, and UNPLUG the power cord (or apply Lockout/Tagout) before touching any part.','Wear cut-resistant chainmail/Kevlar gloves when removing the blade guard and wiping the blade from the center outward.','Wash, rinse, and sanitize removable parts in the 3-sink potwash, clean the frame with the Three-Bucket system, and let everything air-dry before reassembly.'], phrases:['“Before cleaning a meat slicer, I dial the blade to zero, unplug the power cord, and put on cut-resistant safety gloves.”','“I always wipe the slicer blade from the center outward, never toward my hand.”'] },
+    { role:'Galley Steward', cat:'Personal Hygiene · Handwashing & Finger Cuts', q:'When must you wash your hands in the galley, and what is the USPH rule if you have a small cut on your finger?', steps:['Wash hands for at least 20 seconds with warm water and soap at a dedicated handwash sink (never a food prep or potwash sink) before starting, after garbage/chemicals/restroom, and before handling clean dishes.','Dry hands with single-use paper towels and use the paper towel to turn off the tap if not hands-free.','For any finger cut: report to supervisor/medical, cover with a waterproof bright BLUE metal-detectable bandage PLUS a single-use disposable glove over it.'], phrases:['“I wash my hands for twenty seconds at the dedicated handwash sink before ever touching sanitized plates.”','“Any small cut must be covered with a bright blue waterproof bandage and a disposable glove on top.”'] },
+    { role:'Galley Steward', cat:'HR · Physical Stamina & Galley Pressure', q:'Galley Steward is one of the toughest physical jobs at sea — hot, wet, noisy, and non-stop. Why did you choose this role and how do you stay motivated?', steps:['Acknowledge honestly that the galley is intense, physical work and highlight your real experience or stamina standing 10+ hours.','Show pride in being the backbone of ship sanitation — without spotless plates, pots, and USPH compliance, no restaurant on board can operate.','Mention teamwork, staying hydrated, wearing proper non-slip PPE, and aiming for long-term culinary/hospitality growth.'], phrases:['“I know Galley Steward is hard physical work, and I take pride in being the backbone of food safety on board.”','“I have the stamina for long shifts and enjoy the fast teamwork of a busy kitchen.”'] },
+    { role:'Galley Steward', cat:'Equipment · Deep Fryer & Combi-Oven Cleaning', q:'Walk me through how you safely drain and deep-clean a commercial deep fryer during night cleaning.', steps:['Switch off power, lock out controls, and wait until the cooking oil cools down to a safe handling temperature — never drain boiling-hot oil into plastic buckets.','Wear heat/chemical PPE (apron, gloves, goggles, safety shoes) and drain used oil into the approved metal waste-oil caddy for MARPOL Cooking Oil recycling.','Degrease, scrub, rinse thoroughly so zero chemical residue remains, dry completely before refilling oil (water in hot oil causes violent splatter), and wipe surrounding deck grease.'], phrases:['“I switch off power and let fryer oil cool safely before draining it into the metal MARPOL waste-oil container.”','“After degreasing and rinsing, I make sure the tank is 100 percent dry so water never mixes with hot oil.”'] },
+    { role:'Galley Steward', cat:'Service · Silverware & Glassware Hygiene', q:'How do you wash, sanitize, and handle fine-dining wine glasses and silverware so they come out spotless and USPH-compliant?', steps:['Pre-soak silverware in warm presoak solution, run through the dishwash machine flat first, then re-run sorted handles-UP in cutlery cylinders with a 180 °F sanitizing rinse.','Wash glassware in dedicated compartmentalized glass racks once wash water is clean and grease-free so glasses don\'t cloud or chip.','Let items air-dry completely (no damp shared cloth towels), and handle clean cutlery ONLY by the handles and glasses by the stem or base.'], phrases:['“I always pick up sanitized cutlery by the handle and wine glasses by the stem — never touching the rim or eating surface.”','“Proper presoak, clean rinse jets at 180 Fahrenheit, and air-drying keep glassware crystal clear and hygienic.”'] },
+    { role:'Galley Steward', cat:'Messman · Crew & Officers Mess Duties', q:'If you are assigned as Messman in the Crew Mess or Officers\' Mess, how do you manage your shift?', steps:['Keep buffet chafing dishes, salad bars, beverage machines, and condiment stations clean, stocked, and strictly within USPH hot/cold temperatures.','Clear and sanitize tables promptly with the Three-Bucket system (100–110 ppm chlorine in the white bucket) and keep floors dry and slip-free.','Greet fellow crew and officers politely — the Crew Mess is home for hardworking seafarers and deserves top hygiene.'], phrases:['“In the Crew Mess, I maintain the exact same USPH temperatures and 100-ppm sanitizing standards as guest restaurants.”','“Keeping tables clean, drinks stocked, and greeting crewmates with a smile boosts morale for everyone on board.”'] },
+    { role:'Galley Steward', cat:'USPH · Pest Sighting Response', q:'At 2:00 AM during night cleaning behind an oven, you spot a cockroach or fruit flies. What do you do?', steps:['Eliminate the visible pest safely if possible (never spray unauthorized household bug spray near food surfaces), note the exact location and time, and call the Night Chief Steward immediately.','Log the sighting in the ship\'s Pest Control Log so the licensed onboard Environmental / Pest Officer can apply USPH-approved bait treatment.','Deep-clean hidden grease, food crumbs, and floor drain biofilm in that zone so pests have zero food or water source.'], phrases:['“I never spray unapproved insecticide in a galley — I report any pest sighting immediately to the Chief Steward and log the exact spot.”','“Eliminating hidden food crumbs and drain biofilm stops pests at the source.”'] },
+    { role:'Galley Steward', cat:'Safety · Oil or Soup Spill in Rush Hour', q:'A cook accidentally drops a pan of oily soup on the galley tile floor during rush hour. What do you do first?', steps:['Warn nearby crew immediately ("Watch your step, wet spill!") and place High-Visibility Wet Floor cones around the spill right away — never walk away leaving an unmarked oil hazard.','Scoop/absorb heavy grease and food solids first, scrub with hot degreaser solution to cut the slippery film, then rinse and squeegee dry.','Remove the caution sign only after the deck tiles are completely grease-free and dry.'], phrases:['“I warn nearby crew and put up wet-floor cones immediately before leaving to grab a mop or squeegee.”','“With oily spills, I scrub with degreaser — plain water alone leaves a dangerous slip hazard.”'] },
+    { role:'Galley Steward', cat:'Storage · Wet-Nesting & 6-Inch Deck Rule', q:'What is "wet-nesting" of pots and pans, why is it a USPH violation, and how must clean cookware be stored?', steps:['Wet-nesting means stacking washed pots, bowls, or gastronorm pans together while they are still wet — trapped moisture breeds bacteria rapidly.','Allow all sanitized cookware to air-dry completely on slotted racks before stacking, and never wipe them with dish towels.','Store all clean items inverted (upside down) on sanitized racks at least 15 cm (6 inches) off the deck and away from splash zones.'], phrases:['“I never stack damp pans together because trapped water causes bacterial growth — a USPH violation called wet-nesting.”','“Every pot and gastronorm pan air-dries completely and sits inverted at least six inches off the deck.”'] },
+    { role:'Galley Steward', cat:'Teamwork · Supporting Chefs & Career Growth', q:'Many cruise chefs started as Galley Stewards. How do you support the culinary team during peak service while preparing for future growth?', steps:['Keep chefs supplied with clean, dry, sanitized pans, plates, and cutting boards before they run out so hot-line service never stalls.','Keep prep alleys clear, empty full garbage bins promptly, and follow every USPH hygiene instruction without cutting corners.','Observe culinary stations respectfully, master food temperatures and safety in company training modules, and earn your Chief Steward\'s recommendation.'], phrases:['“My priority is making sure chefs never wait for clean sanitized pans or plates during rush hour.”','“By mastering USPH sanitation first, I build the strongest foundation to grow into a future culinary role.”'] },
+    // --- Laundry (20) ---
     { role:'Laundry', cat:'Sorting · Care Labels', q:'How do you sort ship laundry and check care labels before loading a washing machine?', steps:['Sort every batch by three rules: Fabric (terry, cotton, linen, polyester), Color (white, bright, dark), and Soil level (light, medium, heavy).','Inspect international care labels (washtub temp dots, bleach triangle, dry-clean circle P/F, dryer square) to separate water-sensitive silk/wool for dry cleaning.','Empty all pockets (pens, lipstick, tissues, passports) and weigh the load on a scale to prevent overloading.'], phrases:['“I sort every load by fabric type, color, and soil level, and I always check the care label and empty all pockets first.”','“Delicate silk or wool tuxedos marked Dry Clean Only go to the dry cleaning machine, never water wash.”'] },
     { role:'Laundry', cat:'Biohazard · Norovirus Linen', q:'How do you handle contaminated linen from a Norovirus (GI isolation) or medical cabin?', steps:['Wear full PPE (gloves, disposable apron, mask) before touching the outer color-coded bag.','Load the inner sealed water-soluble (alginate) bag directly into the dedicated washer — NEVER open, sort, or shake infectious linen.','Run the thermal and chemical disinfection cycle at minimum 71 °C (160 °F) for at least 25 minutes, then sanitize the trolley and wash hands for 20 seconds.'], phrases:['“I never open or shake a water-soluble biohazard bag — I wear full PPE and load it straight into the washer.”','“We disinfect GI linen at a minimum of 71 Celsius for at least 25 minutes and sanitize the trolley right after.”'] },
     { role:'Laundry', cat:'USPH · Clean vs Dirty Flow', q:'How do you prevent re-contamination between soiled linen and clean linen in the ship laundry?', steps:['Maintain strict one-way USPH workflow from the dirty sorting zone to the clean pressing, folding, and packing zone.','Use dedicated labeled SOILED trolleys for dirty linen and sanitized CLEAN trolleys (with clean covers) for washed linen — never swap them.','Remove dirty-side gloves and rubber apron and wash hands for 20 seconds before handling clean sheets, towels, or napkins.'], phrases:['“We keep a strict one-way flow from dirty sorting to clean finishing and never put clean linen into a soiled trolley.”','“I remove dirty PPE and wash my hands before moving to the clean folding area.”'] },
@@ -2820,10 +2989,23 @@ const Auth = (() => {
     { role:'Laundry', cat:'Fire Safety · Dryers & Oily Rags', q:'Ship laundries are high-risk fire areas under SOLAS. How do you prevent dryer fires?', steps:['Clean dryer lint filters before and after every cycle and report lint buildup in exhaust ducts.','Wash galley rags and spa towels contaminated with cooking or massage oil on a heavy degreasing program.','Always let dryers finish the full cool-down cycle, unload immediately, and NEVER leave hot damp oily textiles piled overnight (spontaneous combustion risk).'], phrases:['“I clean the lint screen after every cycle and never leave hot oily galley or spa towels piled in a trolley.”','“Finishing the full cool-down cycle prevents spontaneous combustion.”'] },
     { role:'Laundry', cat:'Machinery · Mangler & LOTO', q:'What safety checks do you follow when operating the flatwork mangler and steam press?', steps:['Test the mangler finger-guard emergency bar at the start of the shift, tie back loose items/lanyards, and feed sheets with flat palms away from rollers.','On the steam press, use both two-hand safety buttons so hands stay clear of the hot head and steam vents.','If linen jams, hit Emergency Stop immediately and follow Lockout / Tagout (LOTO) with the supervisor/engineer — never reach into moving rollers.'], phrases:['“I feed the mangler with flat palms, test the finger-guard bar every shift, and use Lockout/Tagout if a sheet ever jams.”'] },
     { role:'Laundry', cat:'Guest Valet · Claims Prevention', q:'When receiving VIP guest valet laundry, you see a shirt already has a tear or risky dye. What do you do?', steps:['Verify cabin number (normal digits), Roman numeral date tag, item count, service tier (Same-day / Express / Regular), and empty every pocket.','DO NOT wash a pre-damaged or unconfirmed Dry-Clean-Only garment yet — hold it and notify the Laundry Master and Stateroom Attendant for guest confirmation.','Perform 3-point quality checks at intake, before pressing, and at final packing so zero items go to the wrong cabin.'], phrases:['“If a guest garment arrives with existing damage, I hold it before washing, record it, and inform the Laundry Master immediately.”','“I check cabin tags three times — at intake, before pressing, and at final packing.”'] },
-    { role:'Laundry', cat:'Linen · Service Recovery', q:'A stateroom attendant reports a stain on fresh cabin linen delivered from laundry. What do you do?', steps:['Apologize professionally and issue crisp replacement linen immediately so the guest cabin is never delayed.','Tag and return the stained piece to the spotting/re-wash station rather than mixing it back into clean stock.','Inform the Laundry Master so washer dosing, water quality, or mangler belts can be inspected.'], phrases:['“I replace the linen immediately for the cabin steward and send the stained item back for spotting and re-wash.”','“I report repeat stains to the Laundry Master so we check the wash cycle right away.”'] }
+    { role:'Laundry', cat:'Linen · Service Recovery', q:'A stateroom attendant reports a stain on fresh cabin linen delivered from laundry. What do you do?', steps:['Apologize professionally and issue crisp replacement linen immediately so the guest cabin is never delayed.','Tag and return the stained piece to the spotting/re-wash station rather than mixing it back into clean stock.','Inform the Laundry Master so washer dosing, water quality, or mangler belts can be inspected.'], phrases:['“I replace the linen immediately for the cabin steward and send the stained item back for spotting and re-wash.”','“I report repeat stains to the Laundry Master so we check the wash cycle right away.”'] },
+    { role:'Laundry', cat:'Scenario · Damaged or Discolored Guest Garment', q:'While unloading a wash load, you discover a guest\'s white shirt turned pink from color bleed or a wool sweater shrunk. What do you do?', steps:['NEVER hide the garment or return it silently to the cabin — stop and bring it immediately to the Laundry Master with the cabin valet ticket.','For fresh color bleed (before tumble drying!), keep the item wet so the Laundry Master can attempt an approved color-run recovery soak; never put a stained/bled garment in a hot dryer because heat sets dye permanently.','Document the incident honestly so Guest Services and the Laundry Master can resolve it professionally with the passenger before dinner.'], phrases:['“I never hide a damaged garment or put a color-bled shirt into the dryer, because dryer heat sets the stain permanently.”','“I keep it damp and report straight to the Laundry Master with the cabin ticket right away.”'] },
+    { role:'Laundry', cat:'Integrity · Cash or Passport Found in Pocket', q:'During intake pocket inspection on a guest suit, you find $500 cash, jewelry, or a passport. What is your exact procedure?', steps:['Stop immediately with the item right next to the garment ticket, call a coworker or the Laundry Master right there as an eyewitness, and count/verify together.','Place the item in a sealed Lost & Found / Valuables envelope labeled with Cabin Number, Guest Name, time, and both signatures.','Have the Laundry Master notify Housekeeping / Guest Services / Security immediately for secure return to the guest\'s stateroom safe.'], phrases:['“Whenever I find cash, jewelry, or a passport in a pocket, I call the Laundry Master immediately as a witness before moving it.”','“We seal and log it with the cabin number so Security or Housekeeping returns it safely to the guest.”'] },
+    { role:'Laundry', cat:'Guest Valet · Formal Night Express Rush', q:'It is Formal Gala Night and 60 cabins send Express Same-Day suits, tuxedos, and silk gowns needed before 5:00 PM. How do you organize the rush?', steps:['Sort tickets immediately by deadline priority (VIP / Suite & Express Same-Day first), fabric care label (Dry Clean vs Steam Press Only vs Delicate Wash), and cabin deck route.','Assign clear roles across spotting, pressing/steam-finishing, and 3-point tag QC so bottlenecks don\'t build at the shirt/utility press.','Inspect buttons, collars, creases, and hanger covers carefully and dispatch completed rails deck-by-deck ahead of the 5:00 PM cutoff.'], phrases:['“On Formal Night, we prioritize Suite and Express tickets first and group garments by care label and deck route.”','“Even under a 5:00 PM deadline, we never skip our three-point cabin tag and quality check.”'] },
+    { role:'Laundry', cat:'Dry Cleaning · Solvent & Machine Safety', q:'How does the ship\'s dry-cleaning machine differ from water washing, and what safety rules apply to dry-cleaning solvents?', steps:['Dry cleaning cleans water-sensitive fabrics (wool suits, silk gowns, lined jackets with circle-P/F labels) using liquid chemical solvent in a closed-loop drum instead of water, preventing shrinkage and distortion.','Check ventilation, solvent levels, button traps, and door gaskets before starting, and wear MSDS-specified PPE when servicing filters or stills.','Never open the loading door until the full deodorizing/drying vapor-recovery cycle finishes and the safety interlock unlocks.'], phrases:['“Dry cleaning uses closed-loop solvent instead of water to protect wool tuxedos and silk evening wear from shrinking.”','“I check lint and button traps daily and never force the door before the vapor-recovery cycle completes.”'] },
+    { role:'Laundry', cat:'Finishing · Pressing Shirts & Pleated Trousers', q:'How do you press a guest\'s formal dress shirt and dark wool trousers without leaving shine marks, double creases, or scorch burns?', steps:['Check the care-label iron temperature (1 dot low/synthetics-silk, 2 dots medium/wool, 3 dots high/cotton-linen).','For dark wool trousers: use a protective Teflon iron shoe or pressing cloth with controlled steam and vacuum buck suction so fabric never gets glossy "shine" marks, aligning existing single creases accurately.','For dress shirts: press collar, cuffs, and yoke first, then body and sleeves smoothly, check for loose/cracked buttons, and hang neatly with collar support.'], phrases:['“On dark wool trousers, I use a Teflon pressing shoe and vacuum table suction to prevent shine marks and double creases.”','“I press collar and cuffs first on dress shirts and inspect every button before bagging.”'] },
+    { role:'Laundry', cat:'Crew Laundry · Uniforms, Chef Whites & Coveralls', q:'How do you separate and wash heavy greasy chef jackets, engine-room coveralls, and crisp white officer uniforms?', steps:['Never wash engine-room oil coveralls or greasy galley aprons in the same load or cycle as officer whites or guest valet.','Wash engine coveralls separately in designated heavy-duty washers; run chef whites on a high-temp heavy alkali/degreaser + chlorine bleach cycle, followed by full cool-down drying.','Wash and press white officer uniforms in clean drums after flushing residual grease, inspecting epaulets, buttons, and sharp creases.'], phrases:['“Engine coveralls and greasy galley jackets are washed in separate heavy-degrease loads so oil never transfers to white officer uniforms.”','“We always run a full cool-down cycle on galley textiles to prevent dryer fires.”'] },
+    { role:'Laundry', cat:'High Volume · Pool, Beach & Spa Towels', q:'After a port beach day, thousands of wet pool and spa towels arrive covered in sand, sunscreen, and massage oil. How do you process them?', steps:['Shake/pre-flush sand so heavy grit does not clog drain valves, and separate massage-oil spa towels from regular pool terry towels.','Wash sunscreen and massage-oil loads on an emulsifying heavy-degrease hot program so residual oils don\'t turn towels yellow or self-ignite in dryers.','Clean dryer lint traps after every single load, complete full cool-down before unloading, and fold/bundle accurately for morning pool deck par stock.'], phrases:['“I separate oily spa towels from sandy beach towels and run an emulsifying degrease program to remove sunscreen and massage oil.”','“Cleaning lint filters every load and finishing the cool-down cycle keeps turnaround fast and fire-safe.”'] },
+    { role:'Laundry', cat:'Wash Chemistry · Alkali, Bleach, Sour & Softener', q:'Explain the main chemical stages of an industrial washer-extractor cycle and why the "sour" (neutralizer) step is critical.', steps:['Outline the stages: Pre-flush (removes loose soil/blood in cool water), Main Wash with detergent + Alkali builder, Bleach bath, Rinses, and Final Sour + Softener.','"Sour" (acid neutralizer) brings fabric pH back to skin-safe neutral (pH 5.5–6.5); without sour, residual alkali irritates guest skin and turns white sheets yellow under hot mangler rollers.','Monitor automatic chemical dosing tubes and alert the Laundry Master if a drum runs empty or alarms.'], phrases:['“The sour neutralizer step brings linen pH back to skin-safe levels so guests never experience skin irritation and sheets don\'t yellow on the mangler.”','“I start blood or protein loads with a cool pre-flush because hot water sets protein stains.”'] },
+    { role:'Laundry', cat:'Quality Control · Rag-Out & Damaged Ship Linen', q:'While feeding bed sheets and bath towels, how do you handle "rag-out" (discard) linen so worn items never reach guest cabins?', steps:['Inspect every sheet and towel under bright lighting as you sort, feed the mangler, or fold: pull aside any item with holes, frayed hems, permanent rust/tar stains, or thin grey wear.','Place rejected ship linen into the designated "Rag-Out / Condemned Linen" bin so the Laundry Master and Housekeeping can count and write them off inventory accurately.','Mark approved rag-out towels before issuing them as cleaning rags so they never get mixed back into guest cabin stock.'], phrases:['“As I feed the mangler and fold towels, I pull out any torn or permanently stained item into the Rag-Out bin.”','“We record rag-out counts for inventory and mark cleaning rags clearly so they never return to guest staterooms.”'] },
+    { role:'Laundry', cat:'Ergonomics & Heat · Working Safely in Main Laundry', q:'Ship laundries on lower decks are hot, humid, and heavy. How do you prevent heat exhaustion and back injuries on a 10-hour shift?', steps:['Drink water regularly throughout the shift, wear breathable uniform + non-slip safety shoes, and watch out for hot steam pipes and press heads.','Use spring-loaded / rising-bottom linen carts when available, bend your knees with a straight back instead of bending deep into wet bins, and push trolleys rather than pulling heavy loads.','Keep laundry decks dry and free of spilled detergent or lint to prevent slips.'], phrases:['“Wet linen is twice as heavy as dry linen, so I lift small batches with my legs, push carts instead of pulling, and stay hydrated all shift.”'] },
+    { role:'Laundry', cat:'F&B Linen · Wine, Lipstick & Banquet Tablecloths', q:'How do you treat and finish fine-dining tablecloths and cloth napkins stained with red wine, coffee, lipstick, and candle wax?', steps:['Separate colored napkins from white banquet tablecloths so dyes never bleed, and pre-treat heavy lipstick/wax/grease on the spotting board before washing.','Run an enzymatic/alkali + appropriate bleach (chlorine for whites, oxygen bleach for colored napkins) wash cycle at high temperature (60–80 °C) to lift wine, tannin, and food grease.','Feed damp flat tablecloths straight and square into the flatwork mangler for a crisp, wrinkle-free finish with zero scorch or belt marks.'], phrases:['“We separate colored F&B napkins from white tablecloths, use oxygen bleach on colors, and feed cloths square into the mangler for a crisp restaurant finish.”'] },
+    { role:'Laundry', cat:'Machinery · Washer Vibration or Water Leak', q:'Mid-spin, an industrial washer-extractor starts banging loudly with severe vibration or leaking soapy water onto the deck. What do you do?', steps:['Press the Emergency Stop button immediately — never try to open or touch the door while the drum is still spinning or holding hot water.','Place Wet Floor caution signs around any soapy water leak so coworkers do not slip near electrical panels.','Report immediately to the Laundry Master and Ship Laundry Engineer, apply Lockout/Tagout (LOTO) before inspection, and redistribute tangled linen once cleared.'], phrases:['“If a washer vibrates violently or leaks, I hit Emergency Stop right away, put up wet-floor signs, and call the Laundry Master and Engineer.”','“I never try to open a washer door until the drum stops completely and water is safely drained.”'] }
   ];
   let ivIdx = 0;
   let ivFilter = 'my-role';
+  let ivCatFilter = 'all';
   let ivUnmasteredOnly = false;
   let ivView = [];
   let ivMock = { active:false, role:'', deck:[], step:0, results:[] };
@@ -2963,8 +3145,20 @@ const Auth = (() => {
     u.lang = wantUk ? 'en-GB' : (wantAu ? 'en-AU' : 'en-US');
     u.rate = 0.96;
     u.onend = u.onerror = () => { if (ttsActiveBtn === btn) { resetSpeakBtn(btn); ttsActiveBtn = null; } };
-    if (ivTtsNote) ivTtsNote.textContent = 'Browser Voice (set 9Router key for Neural TTS)';
+    if (ivTtsNote) {
+      const q = Auth.getQuota();
+      const ttsOut = q && !q.isAdmin && q.ttsRemaining === 0;
+      ivTtsNote.textContent = ttsOut
+        ? 'Browser Voice (kuota Neural TTS harian habis)'
+        : (Auth.isAdmin() ? 'Browser Voice (set 9Router key for Neural TTS)' : 'Browser Voice');
+    }
     window.speechSynthesis.speak(u);
+  }
+
+  function getMaxRecSec() {
+    if (Auth.isAdmin()) return 180;
+    const q = Auth.getQuota();
+    return Number(q?.maxAudioSec) || 120;
   }
 
   async function speakText(text, btn) {
@@ -2983,6 +3177,11 @@ const Auth = (() => {
       }
     }
     const voice = ivVoiceSel ? ivVoiceSel.value : 'edge-tts/en-US-AndrewMultilingualNeural';
+    const qPre = Auth.getQuota();
+    if (qPre && !qPre.isAdmin && qPre.ttsRemaining === 0) {
+      speakViaBrowser(cleanTxt, btn, voice);
+      return;
+    }
     try {
       const res = await fetch('/api/interview/tts', {
         method:'POST',
@@ -2990,12 +3189,22 @@ const Auth = (() => {
         body:JSON.stringify({ text: cleanTxt, voice })
       });
       const ct = (res.headers.get('content-type') || '').toLowerCase();
+      if (res.status === 429) {
+        const d = await res.json().catch(() => ({}));
+        if (d.quota) { Auth.setQuota(d.quota); paintQuotaUI(); }
+        throw new Error('quota');
+      }
       if (!res.ok || !ct.startsWith('audio/')) throw new Error('fallback');
       const blob = await res.blob();
+      if (!Auth.isAdmin() && qPre) {
+        qPre.ttsUsed = (Number(qPre.ttsUsed) || 0) + 1;
+        if (qPre.ttsLimit !== null) qPre.ttsRemaining = Math.max(0, qPre.ttsLimit - qPre.ttsUsed);
+        paintQuotaUI();
+      }
       if (ttsActiveBtn !== btn) return;
       ttsUrl = URL.createObjectURL(blob);
       ttsAudio = new Audio(ttsUrl);
-      if (ivTtsNote) ivTtsNote.textContent = 'Neural TTS · 9Router';
+      if (ivTtsNote) ivTtsNote.textContent = Auth.isAdmin() ? 'Neural TTS · 9Router' : 'Recruiter Neural Voice';
       ttsAudio.onended = ttsAudio.onerror = () => { if (ttsActiveBtn === btn) stopSpeaking(); };
       await ttsAudio.play();
     } catch {
@@ -3059,9 +3268,10 @@ const Auth = (() => {
     tToggle.innerHTML = '<svg class="icon icon-sm"><use href="#i-play"/></svg><span>Timer only</span>';
     if (!isRecording) tState.innerHTML = '<svg class="icon icon-xs"><use href="#i-clock"/></svg>Ready to start';
   }
+  let fuCapTimer = null;
   function startCountdown(fromRecorder = false) {
     clearInterval(timerId);
-    if (leftSec === 0 || fromRecorder) leftSec = totalSec;
+    if (leftSec === 0 || fromRecorder) leftSec = fromRecorder ? Math.min(totalSec, getMaxRecSec()) : totalSec;
     paintTimer();
     if (!fromRecorder) {
       tToggle.innerHTML = '<svg class="icon icon-sm"><use href="#i-pause"/></svg><span>Pause timer</span>';
@@ -3241,6 +3451,8 @@ const Auth = (() => {
     mediaRec.start(250);
     startBackupSpeechRec(target);
     if (target === 'followup') {
+      clearTimeout(fuCapTimer);
+      fuCapTimer = setTimeout(() => { if (isRecording && recTarget === 'followup') stopRecording(); }, Math.min(90, getMaxRecSec()) * 1000);
       const fuBtn = $('#iv-fu-rec-btn'), st = $('#iv-fu-status');
       if (fuBtn) {
         fuBtn.classList.add('is-recording');
@@ -3388,6 +3600,17 @@ const Auth = (() => {
     ivEvalErr.hidden = true;
     ivEvalBody.hidden = false;
 
+    if (data.quota) { Auth.setQuota(data.quota); paintQuotaUI(); }
+    const qNote = $('#iv-eval-quota-note');
+    if (qNote) {
+      if (data.quotaExhausted) {
+        qNote.hidden = false;
+        qNote.textContent = 'Kuota evaluasi AI harian Anda sudah terpakai penuh hari ini — jawaban dinilai oleh Offline SOP Coach (0 token AI). Kuota AI akan di-reset otomatis pukul 00:00.';
+      } else {
+        qNote.hidden = true;
+      }
+    }
+
     const ring = $('#iv-eval-ring');
     ring.style.setProperty('--p', String(ev.overallScore));
     ring.setAttribute('data-label', `${ev.overallScore}`);
@@ -3398,7 +3621,9 @@ const Auth = (() => {
     const ico = ev.verdict === 'LAYAK' ? 'check-circle' : (ev.verdict === 'BELUM_LAYAK' ? 'x-circle' : 'alert');
     verd.className = `eval-verdict ${cls}`;
     verd.innerHTML = `<svg class="icon icon-xs"><use href="#i-${ico}"/></svg>${escHtml(ev.verdictLabel)}`;
-    $('#iv-eval-model').textContent = data.mode === 'local-coach' ? 'Offline SOP Coach' : `9Router · ${data.model || 'AI'}`;
+    $('#iv-eval-model').textContent = data.mode === 'local-coach'
+      ? 'Offline SOP Coach'
+      : (Auth.isAdmin() ? `9Router · ${data.model || 'AI'}` : 'AI Recruiter');
     $('#iv-eval-feedback').textContent = ev.coachFeedbackId || '';
 
     paintSubScore('content', 'content', ev.scores?.content);
@@ -3517,9 +3742,11 @@ const Auth = (() => {
         } catch {}
       }
       if (!res.ok || !data.ok) {
+        if (data.quota) { Auth.setQuota(data.quota); paintQuotaUI(); }
         resBox.innerHTML = `<div class="t-small" style="color:var(--error-text)">${escHtml(data.error || 'Could not evaluate follow-up.')}</div>`;
         return;
       }
+      if (data.quota) { Auth.setQuota(data.quota); paintQuotaUI(); }
       const fev = data.evaluation;
       lastFollowUpSample = fev.sampleAnswerEn || '';
       const cls = fev.verdict === 'LAYAK' ? 'badge-success' : (fev.verdict === 'BELUM_LAYAK' ? 'badge-error' : 'badge-check');
@@ -3622,10 +3849,11 @@ const Auth = (() => {
       }
 
       if (!res.ok || !data.ok) {
+        if (data.quota) { Auth.setQuota(data.quota); paintQuotaUI(); }
         ivEvalLoading.hidden = true;
         ivEvalErr.hidden = false;
         $('#iv-eval-error-txt').textContent = data.error || `Evaluation failed (HTTP ${res.status}).`;
-        $('#iv-eval-cfg-btn').hidden = !data.needKey && res.status !== 401 && res.status !== 502;
+        $('#iv-eval-cfg-btn').hidden = !Auth.isAdmin() || (!data.needKey && res.status !== 401 && res.status !== 502);
         if (res.status === 422) $('#iv-rec-transcript')?.focus();
         return;
       }
@@ -3636,7 +3864,7 @@ const Auth = (() => {
       ivEvalLoading.hidden = true;
       ivEvalErr.hidden = false;
       $('#iv-eval-error-txt').textContent = `Network error: ${err.message || 'Could not reach server.'}`;
-      $('#iv-eval-cfg-btn').hidden = false;
+      $('#iv-eval-cfg-btn').hidden = !Auth.isAdmin();
     } finally {
       $('#iv-eval-btn').disabled = false;
       $('#iv-eval-text-btn').disabled = false;
@@ -3644,6 +3872,7 @@ const Auth = (() => {
   }
 
   function openAiSettings() {
+    if (!Auth.isAdmin()) return;
     go('pengaturan');
     setTimeout(() => {
       const sec = $('#ai-settings-section');
@@ -3693,29 +3922,45 @@ const Auth = (() => {
     }
     return a;
   }
+  function promptStage(p) {
+    const c = `${p.cat || ''} ${p.q || ''}`;
+    if (/Emergency|Fire|Scenario|Complaint|Recovery|Broken|Spill|Overboard|Discolored|Breakdown|Vibration|Leak|Without Requisition|Lost Passenger|Valuables|Pocket|Pest Sighting/i.test(c)) return 'scenario';
+    if (p.role === 'General' || /Intro|Motivation|HR|Crew Living|Attitude|Behavioral|Communication|Career|Family|Teamwork/i.test(p.cat || '')) return 'hr';
+    return 'sop';
+  }
+
   function buildMockDeck(role) {
     const picked = new Set();
+    const prioritize = list => [...shufArr(list.filter(p => !isIvMastered(p))), ...shufArr(list.filter(isIvMastered))];
     const take = list => {
       for (const item of list) {
         if (!picked.has(item.q)) { picked.add(item.q); return item; }
       }
       return null;
     };
-    const intros = shufArr(prompts.filter(p => p.role === 'General' && /Intro|Motivation/i.test(p.cat)));
-    const roleAll = prompts.filter(p => p.role === role);
-    const rolePrioritized = [...shufArr(roleAll.filter(p => !isIvMastered(p))), ...shufArr(roleAll.filter(isIvMastered))];
-    const closers = shufArr(prompts.filter(p => (p.role === 'General' || p.role === role) && /Emergency|Teamwork|Fire|Biohazard|Safety|Complaint|Recovery/i.test(p.cat)));
+    const intros = prioritize(prompts.filter(p => p.role === 'General' && /Intro|Motivation/i.test(p.cat)));
+    const shipLife = prioritize(prompts.filter(p => p.role === 'General' && !/Intro|Motivation/i.test(p.cat)));
+    const roleSop = prioritize(prompts.filter(p => p.role === role && promptStage(p) === 'sop'));
+    const roleScen = prioritize(prompts.filter(p => p.role === role && promptStage(p) === 'scenario'));
+    const roleAll = prioritize(prompts.filter(p => p.role === role));
+    const closers = prioritize(prompts.filter(p => (p.role === 'General' || p.role === role) && promptStage(p) === 'scenario'));
 
     const deck = [];
-    const q1 = take(intros) || take(shufArr(prompts.filter(p => p.role === 'General')));
+    const q1 = take(intros) || take(shipLife);
     if (q1) deck.push(q1);
-    while (deck.length < 4) {
-      const nxt = take(rolePrioritized);
-      if (!nxt) break;
-      deck.push(nxt);
-    }
-    const q5 = take(closers) || take(rolePrioritized) || take(shufArr(prompts.filter(p => p.role === 'General')));
+    const q2 = take(shipLife) || take(roleSop);
+    if (q2) deck.push(q2);
+    const q3 = take(roleSop) || take(roleAll);
+    if (q3) deck.push(q3);
+    const q4 = take(roleSop) || take(roleScen) || take(roleAll);
+    if (q4) deck.push(q4);
+    const q5 = take(roleScen) || take(closers) || take(roleAll) || take(shipLife);
     if (q5 && deck.length < 5) deck.push(q5);
+    while (deck.length < 5) {
+      const extra = take(roleAll) || take(shipLife);
+      if (!extra) break;
+      deck.push(extra);
+    }
     return deck.slice(0, 5);
   }
   function paintMockSteps() {
@@ -3857,22 +4102,27 @@ const Auth = (() => {
     ivFilter = val || 'my-role';
     const sel = $('#iv-filter');
     if (sel && sel.value !== ivFilter) sel.value = ivFilter;
+    const catSel = $('#iv-cat-filter');
+    if (catSel && catSel.value !== ivCatFilter) catSel.value = ivCatFilter;
     const rolePool = prompts.filter(p => roleMatchesFilter(p.role, ivFilter));
-    let filtered = ivUnmasteredOnly ? rolePool.filter(p => !isIvMastered(p)) : rolePool.slice();
+    const stagePool = ivCatFilter === 'all' ? rolePool : rolePool.filter(p => promptStage(p) === ivCatFilter);
+    const basePool = stagePool.length ? stagePool : rolePool;
+    let filtered = ivUnmasteredOnly ? basePool.filter(p => !isIvMastered(p)) : basePool.slice();
     let note = '';
-    if (ivUnmasteredOnly && !filtered.length && rolePool.length) {
-      filtered = rolePool.slice();
+    if (ivUnmasteredOnly && !filtered.length && basePool.length) {
+      filtered = basePool.slice();
       note = ' · All mastered!';
     }
     if (!filtered.length) filtered = prompts.slice();
     if (doShuffle) filtered = shufArr(filtered);
     ivView = filtered;
     ivIdx = 0;
-    $('#iv-count').textContent = `Showing ${ivView.length} of ${rolePool.length} questions (${prompts.length} total)${note}`;
+    $('#iv-count').textContent = `Showing ${ivView.length} of ${rolePool.length} role questions (${prompts.length} total)${note}`;
     syncIvTile();
     renderPrompt(false);
   }
   $('#iv-filter').addEventListener('change', e => applyIvFilter(e.target.value));
+  $('#iv-cat-filter')?.addEventListener('change', e => { ivCatFilter = e.target.value || 'all'; applyIvFilter(ivFilter); });
   $('#iv-unmastered')?.addEventListener('click', e => {
     ivUnmasteredOnly = !ivUnmasteredOnly;
     e.currentTarget.setAttribute('aria-pressed', String(ivUnmasteredOnly));
@@ -3882,13 +4132,97 @@ const Auth = (() => {
   $('.js-iv-prev').addEventListener('click', () => { ivIdx = (ivIdx - 1 + ivView.length) % ivView.length; renderPrompt(true); });
   $('.js-iv-next').addEventListener('click', () => { ivIdx = (ivIdx + 1) % ivView.length; renderPrompt(true); });
   applyIvFilter(ivFilter);
-  /* --- 6c. 9Router Settings & Live Connection Status --- */
+  /* --- 6c. Role Gating, User AI Quota UI & Admin 9Router Settings --- */
+  function paintQuotaUI() {
+    const user = Auth.currentUser();
+    if (!user) return;
+    const isAdmin = Auth.isAdmin();
+    const q = Auth.getQuota() || {};
+    const acctBadge = $('#set-account-badge');
+    if (acctBadge) {
+      acctBadge.className = `badge ${isAdmin ? 'badge-primary' : 'badge-neutral'}`;
+      acctBadge.textContent = isAdmin ? 'Admin' : 'User';
+    }
+    const aiBtn = $('#iv-ai-status-btn'), qPill = $('#iv-quota-pill');
+    if (aiBtn) aiBtn.hidden = !isAdmin;
+    if (qPill) {
+      qPill.hidden = isAdmin;
+      if (!isAdmin && q.evalLimit !== undefined && q.evalLimit !== null) {
+        const rem = Math.max(0, Number(q.evalRemaining) || 0);
+        qPill.className = `badge ${rem === 0 ? 'badge-error' : (rem <= 3 ? 'badge-check' : 'badge-primary')}`;
+        qPill.textContent = rem === 0 ? `AI Quota: 0/${q.evalLimit} (Offline Coach)` : `AI Quota: ${rem}/${q.evalLimit} left`;
+      }
+    }
+    const uqBadge = $('#uq-badge'), uqBars = $('#uq-bars-wrap'), uqNote = $('#uq-note');
+    if (isAdmin) {
+      if (uqBadge) { uqBadge.className = 'badge badge-success'; uqBadge.textContent = 'Admin · Unlimited'; }
+      if (uqBars) uqBars.hidden = true;
+      if (uqNote) uqNote.textContent = 'Akun Admin memiliki akses tanpa batas untuk evaluasi AI, Neural TTS, serta pengaturan API & kuota pengguna.';
+    } else if (q.evalLimit !== undefined && q.evalLimit !== null) {
+      if (uqBars) uqBars.hidden = false;
+      const evUsed = Number(q.evalUsed) || 0, evLim = Number(q.evalLimit) || 0, evRem = Math.max(0, Number(q.evalRemaining) || 0);
+      const ttsUsed = Number(q.ttsUsed) || 0, ttsLim = Number(q.ttsLimit) || 0;
+      if (uqBadge) {
+        uqBadge.className = `badge ${evRem === 0 ? 'badge-error' : (evRem <= 3 ? 'badge-check' : 'badge-primary')}`;
+        uqBadge.textContent = `${evRem} / ${evLim} AI Evals Left`;
+      }
+      if ($('#uq-eval-txt')) $('#uq-eval-txt').textContent = `${evUsed} / ${evLim} used today`;
+      if ($('#uq-eval-bar')) $('#uq-eval-bar').style.width = `${evLim > 0 ? Math.min(100, Math.round((evUsed / evLim) * 100)) : 100}%`;
+      if ($('#uq-tts-txt')) $('#uq-tts-txt').textContent = `${ttsUsed} / ${ttsLim} used today`;
+      if ($('#uq-tts-bar')) $('#uq-tts-bar').style.width = `${ttsLim > 0 ? Math.min(100, Math.round((ttsUsed / ttsLim) * 100)) : 100}%`;
+      if (uqNote) {
+        const fbTxt = q.quotaFallback === 'strict_block' ? 'evaluasi AI dikunci hingga hari berikutnya' : 'otomatis beralih ke Offline SOP Coach (0 token AI)';
+        uqNote.textContent = `Batas per jawaban: maks ${q.maxAudioSec || 120} detik rekaman / ${q.maxChars || 1200} karakter teks. Saat kuota harian habis, ${fbTxt}. Reset otomatis pukul 00:00.`;
+      }
+    }
+    const maxChars = isAdmin ? 4000 : (Number(q.maxChars) || 1200);
+    ['#iv-type-input', '#iv-rec-transcript', '#iv-fu-input'].forEach(s => { const el = $(s); if (el) el.maxLength = maxChars; });
+    const maxSec = isAdmin ? 180 : (Number(q.maxAudioSec) || 120);
+    $$('[data-ivdur]').forEach(b => {
+      const sec = Number(b.dataset.ivdur);
+      b.disabled = !isAdmin && sec > maxSec;
+      b.title = (!isAdmin && sec > maxSec) ? `Dibatasi maksimal ${maxSec} detik oleh Admin` : '';
+    });
+    const durSub = $('#lbl-ivdur-sub');
+    if (durSub) { durSub.hidden = isAdmin || maxSec >= 180; durSub.textContent = `Maksimal ${maxSec} detik untuk menghemat kuota token audio AI`; }
+    if (!isAdmin && totalSec > maxSec) {
+      totalSec = maxSec; leftSec = Math.min(leftSec, maxSec);
+      $$('[data-ivdur]').forEach(b => { const on = Number(b.dataset.ivdur) === totalSec; b.setAttribute('aria-checked', String(on)); b.setAttribute('aria-selected', String(on)); });
+      paintTimer(); syncIvTile();
+    }
+    const locked = !isAdmin && Boolean(q.lockStudySettings);
+    if (extraToggle) extraToggle.disabled = locked;
+    if ($('#remind-toggle')) $('#remind-toggle').disabled = locked;
+    const exSub = $('#lbl-extra-sub');
+    if (exSub) exSub.textContent = locked ? 'Dikunci sesuai kebijakan Admin' : 'Extra study notes beyond original handout';
+  }
+  function applyRoleAndQuotaUI() {
+    const isAdmin = Auth.isAdmin();
+    ['#ai-settings-section', '#admin-limits-section', '#admin-users-section'].forEach(sel => {
+      const el = $(sel); if (el) el.hidden = !isAdmin;
+    });
+    if (!isAdmin && $('#iv-eval-cfg-btn')) $('#iv-eval-cfg-btn').hidden = true;
+    paintQuotaUI();
+  }
+
   async function refreshAiStatus() {
     if (!Auth.currentUser()) return;
+    applyRoleAndQuotaUI();
     try {
+      if (!Auth.isAdmin()) {
+        const stRes = await fetch('/api/ai/status');
+        const st = await stRes.json().catch(() => ({}));
+        if (st.ok) {
+          if (st.ttsVoice && ivVoiceSel && !ivVoiceSel.dataset.touched) ivVoiceSel.value = st.ttsVoice;
+          if (st.quota) Auth.setQuota(st.quota);
+          paintQuotaUI();
+        }
+        return;
+      }
       const [cfgRes, stRes] = await Promise.all([fetch('/api/ai/config'), fetch('/api/ai/status')]);
       const cfg = await cfgRes.json().catch(() => ({}));
       const st = await stRes.json().catch(() => ({}));
+      if (st.quota) { Auth.setQuota(st.quota); paintQuotaUI(); }
       if (cfg.ok) {
         if ($('#ai-cfg-url') && !$('#ai-cfg-url').matches(':focus')) $('#ai-cfg-url').value = cfg.baseUrl || '';
         if ($('#ai-cfg-model') && !$('#ai-cfg-model').matches(':focus')) $('#ai-cfg-model').value = cfg.model || '9router';
@@ -3913,6 +4247,7 @@ const Auth = (() => {
           sdl.innerHTML = sttMods.map(m => `<option value="${escHtml(m)}"></option>`).join('');
         }
       }
+      loadAdminPanel();
     } catch {}
   }
 
@@ -3968,10 +4303,101 @@ const Auth = (() => {
     }
   });
   $('#ai-cfg-clear')?.addEventListener('click', async () => {
+    if (!Auth.isAdmin()) return;
     await fetch('/api/ai/config', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ clearKey:true }) });
     const msg = $('#ai-cfg-msg');
     if (msg) { msg.className = 'note note-check'; msg.textContent = 'Saved API key cleared.'; msg.hidden = false; }
     await refreshAiStatus();
+  });
+
+  async function loadAdminPanel() {
+    if (!Auth.isAdmin()) return;
+    try {
+      const [setRes, usrRes] = await Promise.all([fetch('/api/admin/settings'), fetch('/api/admin/users')]);
+      const setJson = await setRes.json().catch(() => ({}));
+      const usrJson = await usrRes.json().catch(() => ({}));
+      if (setJson.ok && setJson.limits) {
+        const l = setJson.limits;
+        if ($('#adm-eval-limit') && !$('#adm-eval-limit').matches(':focus')) $('#adm-eval-limit').value = String(l.dailyEvalLimit);
+        if ($('#adm-tts-limit') && !$('#adm-tts-limit').matches(':focus')) $('#adm-tts-limit').value = String(l.dailyTtsLimit);
+        if ($('#adm-max-sec')) $('#adm-max-sec').value = String(l.maxAudioSec);
+        if ($('#adm-max-chars') && !$('#adm-max-chars').matches(':focus')) $('#adm-max-chars').value = String(l.maxChars);
+        if ($('#adm-fallback')) $('#adm-fallback').value = l.quotaFallback;
+        if ($('#adm-lock-study')) $('#adm-lock-study').setAttribute('aria-checked', String(Boolean(l.lockStudySettings)));
+        if ($('#adm-def-extra')) $('#adm-def-extra').setAttribute('aria-checked', String(Boolean(l.defaultShowExtra)));
+      }
+      if (usrJson.ok) renderAdminUsers(usrJson.users || [], usrJson.limits || {});
+    } catch {}
+  }
+
+  function renderAdminUsers(users, limits) {
+    const box = $('#adm-users-list');
+    if (!box) return;
+    const me = Auth.currentUser()?.username || '';
+    if (!users.length) { box.innerHTML = '<p class="t-small t-muted">No accounts found.</p>'; return; }
+    box.innerHTML = users.map(u => {
+      const isSelf = u.username === me;
+      const badge = u.isAdmin ? '<span class="badge badge-primary">Admin</span>' : '<span class="badge badge-neutral">User</span>';
+      const usage = u.isAdmin ? 'Unlimited AI quota' : `Today: Eval ${u.evalUsed}/${limits.dailyEvalLimit ?? 10} · TTS ${u.ttsUsed}/${limits.dailyTtsLimit ?? 25}`;
+      return `<div class="card stack stack-sm" style="padding:12px"><div class="row between wrap" style="gap:8px"><div><div class="row row-sm wrap"><strong>${escHtml(u.name)}</strong><span class="t-small t-muted">@${escHtml(u.username)}</span>${badge}</div><p class="t-small t-muted">${escHtml(u.role)} · ${escHtml(usage)}</p></div><div class="row row-sm wrap">${!u.isAdmin ? `<button class="btn btn-ghost btn-sm" type="button" data-adm-reset="${escHtml(u.username)}">Reset Quota</button>` : ''}<button class="btn btn-secondary btn-sm" type="button" data-adm-role="${escHtml(u.username)}" data-next-role="${u.isAdmin ? 'user' : 'admin'}" ${isSelf ? 'disabled title="Cannot demote your own active Admin account"' : ''}>${u.isAdmin ? 'Set Regular User' : 'Make Admin'}</button></div></div></div>`;
+    }).join('');
+  }
+
+  $('#adm-limits-save')?.addEventListener('click', async () => {
+    if (!Auth.isAdmin()) return;
+    const btn = $('#adm-limits-save'), msg = $('#adm-limits-msg');
+    btn.disabled = true; if (msg) msg.hidden = true;
+    try {
+      const res = await fetch('/api/admin/settings', {
+        method:'POST', headers:{ 'Content-Type':'application/json' },
+        body:JSON.stringify({
+          dailyEvalLimit: Number($('#adm-eval-limit').value),
+          dailyTtsLimit:  Number($('#adm-tts-limit').value),
+          maxAudioSec:    Number($('#adm-max-sec').value),
+          maxChars:       Number($('#adm-max-chars').value),
+          quotaFallback:  $('#adm-fallback').value,
+          lockStudySettings: $('#adm-lock-study').getAttribute('aria-checked') === 'true',
+          defaultShowExtra:  $('#adm-def-extra').getAttribute('aria-checked') === 'true'
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || 'Gagal menyimpan pengaturan kuota.');
+      if (msg) {
+        msg.className = 'note note-extra';
+        msg.textContent = `Tersimpan: maks ${data.limits.dailyEvalLimit} evaluasi AI/hari, ${data.limits.dailyTtsLimit} Neural TTS/hari, durasi ${data.limits.maxAudioSec}s, maks ${data.limits.maxChars} karakter.`;
+        msg.hidden = false;
+      }
+      await loadAdminPanel();
+    } catch (err) {
+      if (msg) { msg.className = 'note note-check'; msg.textContent = err.message || 'Gagal menyimpan.'; msg.hidden = false; }
+    } finally { btn.disabled = false; }
+  });
+
+  $('#adm-users-refresh')?.addEventListener('click', () => loadAdminPanel());
+  $('#adm-reset-all-quota')?.addEventListener('click', async () => {
+    if (!Auth.isAdmin()) return;
+    const res = await fetch('/api/admin/users/reset-quota', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ username:'*' }) });
+    const d = await res.json().catch(() => ({}));
+    const msg = $('#adm-users-msg');
+    if (msg) { msg.className = `note ${d.ok ? 'note-extra' : 'note-check'}`; msg.textContent = d.ok ? 'Seluruh pemakaian kuota AI hari ini berhasil di-reset ke 0.' : (d.error || 'Gagal reset kuota.'); msg.hidden = false; }
+    await loadAdminPanel();
+  });
+  $('#adm-users-list')?.addEventListener('click', async e => {
+    if (!Auth.isAdmin()) return;
+    const rEl = e.target.closest('[data-adm-reset]'), roleEl = e.target.closest('[data-adm-role]'), msg = $('#adm-users-msg');
+    if (rEl) {
+      const uname = rEl.dataset.admReset;
+      const r = await fetch('/api/admin/users/reset-quota', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ username:uname }) });
+      const d = await r.json().catch(() => ({}));
+      if (msg) { msg.className = `note ${d.ok ? 'note-extra' : 'note-check'}`; msg.textContent = d.ok ? `Kuota AI harian @${uname} telah di-reset.` : (d.error || 'Gagal reset kuota.'); msg.hidden = false; }
+      await loadAdminPanel();
+    } else if (roleEl && !roleEl.disabled) {
+      const uname = roleEl.dataset.admRole, nextRole = roleEl.dataset.nextRole;
+      const r = await fetch('/api/admin/users/role', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ username:uname, accountRole:nextRole }) });
+      const d = await r.json().catch(() => ({}));
+      if (msg) { msg.className = `note ${d.ok ? 'note-extra' : 'note-check'}`; msg.textContent = d.ok ? `Role @${uname} berhasil diubah menjadi ${nextRole.toUpperCase()}.` : (d.error || 'Gagal mengubah role.'); msg.hidden = false; }
+      await loadAdminPanel();
+    }
   });
 
   /* --- 7. Settings: dark mode, switches, text size, reset --- */
@@ -3986,14 +4412,17 @@ const Auth = (() => {
   const extraToggle = $('#extra-toggle');
   $$('.switch').forEach(sw => {
     sw.addEventListener('click', () => {
+      if (sw.disabled) return;
       const next = sw.getAttribute('aria-checked') !== 'true';
       if (sw === darkToggle) setTheme(next);
       else if (sw === extraToggle) {
+        if (!Auth.isAdmin() && Auth.getQuota()?.lockStudySettings) return;
         sw.setAttribute('aria-checked', String(next));
         showExtra = next;
         Auth.setProfile('extra', next);
         renderAllMateri();
       } else {
+        if (sw.id === 'remind-toggle' && !Auth.isAdmin() && Auth.getQuota()?.lockStudySettings) return;
         sw.setAttribute('aria-checked', String(next));
         if (sw.id === 'remind-toggle') Auth.setProfile('remind', next);
       }
@@ -4015,12 +4444,15 @@ const Auth = (() => {
   /* Interview duration setting */
   $$('[data-ivdur]').forEach(btn => {
     btn.addEventListener('click', () => {
+      if (btn.disabled) return;
+      const wanted = Number(btn.dataset.ivdur) || 120;
+      const capped = Math.min(wanted, getMaxRecSec());
       $$('[data-ivdur]').forEach(b => {
-        const on = b === btn;
+        const on = Number(b.dataset.ivdur) === capped;
         b.setAttribute('aria-checked', String(on));
         b.setAttribute('aria-selected', String(on));
       });
-      totalSec = Number(btn.dataset.ivdur) || 120;
+      totalSec = capped;
       Auth.setProfile('ivDur', totalSec);
       resetTimer();
       syncIvTile();
@@ -4114,6 +4546,7 @@ const Auth = (() => {
     });
     const remind = $('#remind-toggle');
     if (remind) remind.setAttribute('aria-checked', String(Auth.getProfile('remind', true)));
+    applyRoleAndQuotaUI();
     paintTimer();
   }
 
