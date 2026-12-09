@@ -473,6 +473,7 @@ button{-webkit-tap-highlight-color:transparent}
     <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 9c1.7 0 1.7-1.5 3.3-1.5S7 9 8.7 9s1.7-1.5 3.3-1.5S13.7 9 15.3 9 17 7.5 18.7 7.5 20.3 9 22 9"/><path d="M2 15c1.7 0 1.7-1.5 3.3-1.5S7 15 8.7 15s1.7-1.5 3.3-1.5S13.7 15 15.3 15 17 13.5 18.7 13.5 20.3 15 22 15"/></symbol>
     <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></symbol>
     <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.1A10.5 10.5 0 0 1 12 5c6 0 9.5 7 9.5 7a16.8 16.8 0 0 1-3.2 4.3"/><path d="M6.2 6.2C3.9 7.8 2.5 12 2.5 12a16.9 16.9 0 0 0 9.5 7c1.4 0 2.7-.3 3.9-.8"/></symbol>
   </defs>
 </svg>
@@ -893,49 +894,35 @@ button{-webkit-tap-highlight-color:transparent}
   <header class="topbar">
     <h1 id="t-iv" tabindex="-1">Interview</h1>
     <span class="badge badge-primary" id="iv-quota-pill" title="Remaining daily AI interview evaluations" hidden>AI Quota: —</span>
-    <button class="iv-chip" type="button" id="iv-ai-status-btn" title="Configure 9Router AI in Settings" hidden>
-      <svg class="icon icon-xs"><use href="#i-sparkle"/></svg><span id="iv-ai-status-txt">9Router AI</span>
-    </button>
-    <button class="icon-btn is-outline" data-go="pengaturan" aria-label="Settings"><svg class="icon"><use href="#i-settings"/></svg></button>
+    <button class="icon-btn is-outline" data-go="pengaturan" aria-label="Interview &amp; App Settings" title="Interview &amp; Voice Settings"><svg class="icon"><use href="#i-settings"/></svg></button>
   </header>
 
-  <div class="card stack section" id="iv-bank-card">
-    <div class="row between wrap" style="gap:12px">
-      <div class="stack stack-sm" style="gap:2px">
-        <div class="row row-sm wrap">
-          <span class="t-caption">Question bank &amp; voice simulator</span>
-          <span class="badge badge-success" id="iv-mastery-pill">0/38 Hire-Ready</span>
-        </div>
-        <p class="t-small t-muted" id="iv-count" style="margin:0">Showing 38 of 78 questions</p>
+  <div class="card stack stack-sm section" id="iv-bank-card" style="padding:12px var(--s2)">
+    <div class="row between wrap" style="gap:10px">
+      <div class="row row-sm wrap">
+        <span class="badge badge-success" id="iv-mastery-pill">0/38 Hire-Ready</span>
+        <span class="t-small t-muted" id="iv-count">38 role questions</span>
       </div>
       <div class="row wrap" style="gap:8px">
+        <button class="btn btn-ghost btn-sm" type="button" id="iv-filter-toggle" aria-expanded="false" aria-controls="iv-filter-panel"><svg class="icon icon-sm"><use href="#i-list"/></svg><span id="iv-filter-toggle-lbl">Filter</span></button>
         <button class="btn btn-primary btn-sm" type="button" id="iv-start-mock-btn"><svg class="icon icon-sm"><use href="#i-flag"/></svg><span>Start 5-Q Mock</span></button>
-        <select class="iv-select" id="iv-filter" aria-label="Filter interview questions by role">
-          <option value="my-role" id="iv-opt-myrole">My role (General + Galley Steward)</option>
-          <option value="all">All roles</option>
-          <option value="General">General &amp; HR only</option>
-          <option value="Storekeeper">Storekeeper</option>
-          <option value="Galley Steward">Galley Steward</option>
-          <option value="Laundry">Laundry</option>
-        </select>
-        <select class="iv-select" id="iv-cat-filter" aria-label="Filter interview questions by interview stage">
-          <option value="all">Stage: All topics</option>
-          <option value="hr">HR, Attitude &amp; Ship Life</option>
-          <option value="sop">Technical &amp; USPH SOP</option>
-          <option value="scenario">Scenario, Guest &amp; Emergency</option>
-        </select>
-        <select class="iv-select" id="iv-voice" aria-label="Recruiter voice">
-          <option value="edge-tts/en-US-AndrewMultilingualNeural">Voice: US Male</option>
-          <option value="edge-tts/en-US-AvaNeural">Voice: US Female</option>
-          <option value="edge-tts/en-GB-RyanNeural">Voice: UK Male</option>
-          <option value="edge-tts/en-GB-SoniaNeural">Voice: UK Female</option>
-          <option value="edge-tts/en-AU-WilliamMultilingualNeural">Voice: AU Male</option>
-        </select>
       </div>
     </div>
-    <div class="row wrap" style="gap:8px">
-      <button class="iv-chip" type="button" id="iv-autospeak" aria-pressed="false"><svg class="icon icon-xs"><use href="#i-volume"/></svg>Auto-speak question</button>
-      <button class="iv-chip" type="button" id="iv-blind" aria-pressed="false"><svg class="icon icon-xs"><use href="#i-eye-off"/></svg>Real mode (hide hints)</button>
+    <div class="row wrap" id="iv-filter-panel" style="gap:8px;padding-top:10px;border-top:1px solid var(--border)" hidden>
+      <select class="iv-select" id="iv-filter" aria-label="Filter interview questions by role">
+        <option value="my-role" id="iv-opt-myrole">My role (General + Galley Steward)</option>
+        <option value="all">All roles</option>
+        <option value="General">General &amp; HR only</option>
+        <option value="Storekeeper">Storekeeper</option>
+        <option value="Galley Steward">Galley Steward</option>
+        <option value="Laundry">Laundry</option>
+      </select>
+      <select class="iv-select" id="iv-cat-filter" aria-label="Filter interview questions by interview stage">
+        <option value="all">Stage: All topics</option>
+        <option value="hr">HR, Attitude &amp; Ship Life</option>
+        <option value="sop">Technical &amp; USPH SOP</option>
+        <option value="scenario">Scenario, Guest &amp; Emergency</option>
+      </select>
       <button class="iv-chip" type="button" id="iv-unmastered" aria-pressed="false"><svg class="icon icon-xs"><use href="#i-target"/></svg><span id="iv-unmastered-lbl">Needs practice only</span></button>
       <button class="iv-chip" type="button" id="iv-shuffle-btn"><svg class="icon icon-xs"><use href="#i-rotate"/></svg>Shuffle</button>
     </div>
@@ -1113,10 +1100,13 @@ button{-webkit-tap-highlight-color:transparent}
           <div class="fu-box" id="iv-fu-wrap" hidden>
             <div class="row between wrap" style="gap:8px">
               <span class="badge badge-primary"><svg class="icon"><use href="#i-mic"/></svg>Recruiter Follow-Up Probe</span>
-              <button class="btn btn-ghost btn-sm" type="button" id="iv-fu-speak-btn"><svg class="icon icon-sm"><use href="#i-volume"/></svg><span>Listen</span></button>
+              <div class="row row-sm wrap">
+                <button class="btn btn-ghost btn-sm" type="button" id="iv-fu-hint-btn" aria-expanded="false"><svg class="icon icon-sm"><use href="#i-eye"/></svg><span>Show hint</span></button>
+                <button class="btn btn-ghost btn-sm" type="button" id="iv-fu-speak-btn"><svg class="icon icon-sm"><use href="#i-volume"/></svg><span>Listen</span></button>
+              </div>
             </div>
             <p style="font-weight:600;margin:0" id="iv-fu-q"></p>
-            <p class="t-small t-muted" style="margin:0" id="iv-fu-hint"></p>
+            <p class="t-small t-muted" style="margin:0" id="iv-fu-hint" hidden></p>
             <div class="row wrap" style="gap:8px">
               <button class="btn btn-primary btn-sm btn-rec" type="button" id="iv-fu-rec-btn"><svg class="icon icon-sm"><use href="#i-mic"/></svg><span>Record follow-up</span></button>
               <span class="t-small t-muted" id="iv-fu-status">Or type your follow-up reply below</span>
@@ -1141,14 +1131,19 @@ button{-webkit-tap-highlight-color:transparent}
     </div>
 
     <div class="stack section" id="iv-hints-col">
-      <div class="card stack" id="iv-hints-locked" hidden>
-        <div class="row row-sm"><svg class="icon icon-sm" style="color:var(--accent-text)"><use href="#i-eye-off"/></svg><h2>Real interview mode</h2></div>
-        <p class="t-small t-muted">Answer steps and sample phrases are hidden while you record so you practice answering independently — just like a real agency screening.</p>
-        <div><button class="btn btn-secondary btn-sm" type="button" id="iv-reveal-hints">Reveal hints</button></div>
+      <div class="card stack stack-sm" id="iv-hints-locked">
+        <div class="row between wrap" style="gap:8px">
+          <div class="row row-sm"><svg class="icon icon-sm" style="color:var(--accent-text)"><use href="#i-eye-off"/></svg><h2>Answer hints</h2></div>
+          <button class="btn btn-secondary btn-sm" type="button" id="iv-reveal-hints"><svg class="icon icon-sm"><use href="#i-eye"/></svg><span>Show Hint</span></button>
+        </div>
+        <p class="t-small t-muted" style="margin:0">Hidden so you can focus and answer in your own words first — tap <strong>Show Hint</strong> only if you get stuck.</p>
       </div>
-      <div class="stack" id="iv-hints-content">
+      <div class="stack" id="iv-hints-content" hidden>
         <div class="card stack">
-          <h2>Answer steps</h2>
+          <div class="row between wrap" style="gap:8px">
+            <h2>Answer steps</h2>
+            <button class="btn btn-ghost btn-sm" type="button" id="iv-hide-hints"><svg class="icon icon-sm"><use href="#i-eye-off"/></svg><span>Hide Hint</span></button>
+          </div>
           <ol class="t-small js-iv-steps" style="padding-left:20px;display:flex;flex-direction:column;gap:4px;margin:0"></ol>
         </div>
         <div class="card stack">
@@ -1303,9 +1298,52 @@ button{-webkit-tap-highlight-color:transparent}
           <div class="grow"><span id="lbl-extra">Show Additional material</span><p class="t-small t-muted" id="lbl-extra-sub">Extra study notes beyond original handout</p></div>
           <button class="switch" role="switch" aria-checked="true" aria-labelledby="lbl-extra" id="extra-toggle"></button>
         </div>
-        <div class="list-row" id="row-iv-duration">
+      </div>
+    </section>
+
+    <section aria-labelledby="t-iv-settings" id="interview-settings-section">
+      <h2 id="t-iv-settings" style="margin-bottom:var(--s1)">Interview &amp; Voice</h2>
+      <div class="card list">
+        <div class="list-row" style="flex-wrap:wrap;row-gap:10px">
+          <span class="icon-tile is-primary" style="width:40px;height:40px"><svg class="icon icon-sm"><use href="#i-volume"/></svg></span>
+          <div class="grow" style="min-width:160px">
+            <span>Recruiter voice</span>
+            <p class="t-small t-muted">Expressive AI voices use natural human intonation &amp; emotion</p>
+          </div>
+          <div class="row wrap" style="gap:8px;flex:1 1 260px;justify-content:flex-end">
+            <select class="iv-select grow" id="iv-voice" aria-label="Recruiter voice" style="min-width:210px">
+              <optgroup label="Expressive AI Voices (Berjiwa &amp; Natural)">
+                <option value="gemini-tts/Aoede">Aoede · Warm Female Recruiter (AI)</option>
+                <option value="gemini-tts/Puck">Puck · Friendly Male Recruiter (AI)</option>
+                <option value="gemini-tts/Kore">Kore · Poised Female HR Officer (AI)</option>
+                <option value="gemini-tts/Charon">Charon · Senior Male Officer (AI)</option>
+              </optgroup>
+              <optgroup label="Fast Neural Voices (Cepat &amp; Jernih)">
+                <option value="edge-tts/en-US-EmmaMultilingualNeural">Emma · Conversational US Female</option>
+                <option value="edge-tts/en-US-BrianMultilingualNeural">Brian · Conversational US Male</option>
+                <option value="edge-tts/en-US-AndrewMultilingualNeural">Andrew · Clear US Male</option>
+                <option value="edge-tts/en-US-AvaMultilingualNeural">Ava · Clear US Female</option>
+                <option value="edge-tts/en-GB-RyanNeural">Ryan · UK Male Officer</option>
+                <option value="edge-tts/en-GB-SoniaNeural">Sonia · UK Female Officer</option>
+                <option value="edge-tts/en-AU-WilliamMultilingualNeural">William · AU Male Officer</option>
+              </optgroup>
+            </select>
+            <button class="btn btn-secondary btn-sm" type="button" id="iv-voice-preview-btn"><svg class="icon icon-sm"><use href="#i-volume"/></svg><span>Preview</span></button>
+          </div>
+        </div>
+        <div class="list-row">
+          <span class="icon-tile" style="width:40px;height:40px"><svg class="icon icon-sm"><use href="#i-eye-off"/></svg></span>
+          <div class="grow"><span id="lbl-iv-hidehints">Hide hints by default</span><p class="t-small t-muted">Keep Answer Steps &amp; Useful Phrases hidden until you tap Show Hint</p></div>
+          <button class="switch" role="switch" aria-checked="true" aria-labelledby="lbl-iv-hidehints" id="iv-hidehints-toggle"></button>
+        </div>
+        <div class="list-row">
+          <span class="icon-tile" style="width:40px;height:40px"><svg class="icon icon-sm"><use href="#i-mic"/></svg></span>
+          <div class="grow"><span id="lbl-iv-autospeak">Auto-speak question</span><p class="t-small t-muted">Automatically read each new interview question aloud</p></div>
+          <button class="switch" role="switch" aria-checked="false" aria-labelledby="lbl-iv-autospeak" id="iv-autospeak-toggle"></button>
+        </div>
+        <div class="list-row" id="row-iv-duration" style="flex-wrap:wrap;row-gap:10px">
           <span class="icon-tile" style="width:40px;height:40px"><svg class="icon icon-sm"><use href="#i-clock"/></svg></span>
-          <div class="grow"><span>Interview duration</span><p class="t-small t-muted" id="lbl-ivdur-sub" hidden></p></div>
+          <div class="grow" style="min-width:140px"><span>Answer timer duration</span><p class="t-small t-muted" id="lbl-ivdur-sub" hidden></p></div>
           <div class="segmented" role="radiogroup" aria-label="Interview duration" style="flex:0 1 auto">
             <button class="tab" role="radio" aria-checked="false" aria-selected="false" data-ivdur="60">1 min</button>
             <button class="tab" role="radio" aria-checked="true" aria-selected="true" data-ivdur="120">2 min</button>
@@ -1353,13 +1391,19 @@ button{-webkit-tap-highlight-color:transparent}
             </datalist>
           </div>
           <div class="stack stack-sm">
-            <label class="auth-label" for="ai-cfg-voice">Recruiter Voice (Neural TTS)</label>
+            <label class="auth-label" for="ai-cfg-voice">Default Recruiter Voice (System)</label>
             <select class="auth-input" id="ai-cfg-voice">
-              <option value="edge-tts/en-US-AndrewMultilingualNeural">US Male · Andrew (Recruiter)</option>
-              <option value="edge-tts/en-US-AvaNeural">US Female · Ava (HR Officer)</option>
-              <option value="edge-tts/en-GB-RyanNeural">UK Male · Ryan (Provision Master)</option>
-              <option value="edge-tts/en-GB-SoniaNeural">UK Female · Sonia (Hotel Director)</option>
-              <option value="edge-tts/en-AU-WilliamMultilingualNeural">AU Male · William (Captain's Table)</option>
+              <option value="gemini-tts/Aoede">Expressive AI · Aoede (Warm Female Recruiter)</option>
+              <option value="gemini-tts/Puck">Expressive AI · Puck (Friendly Male Recruiter)</option>
+              <option value="gemini-tts/Kore">Expressive AI · Kore (Poised Female HR)</option>
+              <option value="gemini-tts/Charon">Expressive AI · Charon (Senior Male Officer)</option>
+              <option value="edge-tts/en-US-EmmaMultilingualNeural">Fast Neural · Emma (US Female)</option>
+              <option value="edge-tts/en-US-BrianMultilingualNeural">Fast Neural · Brian (US Male)</option>
+              <option value="edge-tts/en-US-AndrewMultilingualNeural">Fast Neural · Andrew (US Male)</option>
+              <option value="edge-tts/en-US-AvaMultilingualNeural">Fast Neural · Ava (US Female)</option>
+              <option value="edge-tts/en-GB-RyanNeural">Fast Neural · Ryan (UK Male)</option>
+              <option value="edge-tts/en-GB-SoniaNeural">Fast Neural · Sonia (UK Female)</option>
+              <option value="edge-tts/en-AU-WilliamMultilingualNeural">Fast Neural · William (AU Male)</option>
             </select>
           </div>
         </div>
@@ -1478,7 +1522,7 @@ button{-webkit-tap-highlight-color:transparent}
    Auth & storage — talks to the Express + SQLite backend
    ========================================================= */
 const Auth = (() => {
-  const DEFAULT_PROFILE = { role:'Galley Steward', theme:'light', font:'16px', extra:true, ivDur:120, remind:true };
+  const DEFAULT_PROFILE = { role:'Galley Steward', theme:'light', font:'16px', extra:true, ivDur:120, remind:true, ivVoice:'', ivAutoSpeak:false, ivHideHints:true };
   let cache = null; // current user object from /api/session
   let quotaCache = null; // daily AI quota summary
 
@@ -3094,25 +3138,26 @@ const Auth = (() => {
     tRing.classList.toggle('is-low', leftSec <= 30);
   }
 
-  /* --- 6b. Realistic Interview: Neural TTS, Mic Recorder & 9Router AI Grading --- */
-  let ivAutoSpeak = false, ivBlind = false, ivHintsRevealed = false;
-  let ttsAudio = null, ttsUrl = null, ttsActiveBtn = null;
+  /* --- 6b. Realistic Interview: Expressive AI TTS, Mic Recorder & 9Router AI Grading --- */
+  let ivAutoSpeak = false, ivHideHints = true, ivHintsOpen = false;
+  let ttsAudio = null, ttsUrl = null, ttsActiveBtn = null, ttsReqSeq = 0;
+  const ttsClientCache = new Map();
   let mediaRec = null, micStream = null, audioCtx = null, analyser = null, meterRaf = null;
   let speechRec = null, liveTranscript = '', fuLiveTranscript = '', recPeak = 0, speechRecErr = '';
   let recChunks = [], recBlob = null, fuBlob = null, recUrl = null, recMime = 'audio/webm', recStartMs = 0, recDurationSec = 0, fuDurationSec = 0;
   let isRecording = false, recTarget = 'main', lastSampleAnswer = '', lastFollowUpQ = '', lastFollowUpSample = '';
 
   const ivSpeakBtn = $('#iv-speak-btn'), ivSpeakSampleBtn = $('#iv-speak-sample-btn'), ivTtsNote = $('#iv-tts-note');
-  const ivVoiceSel = $('#iv-voice'), ivAutoSpeakBtn = $('#iv-autospeak'), ivBlindBtn = $('#iv-blind');
+  const ivVoiceSel = $('#iv-voice'), ivAutoSpeakToggle = $('#iv-autospeak-toggle'), ivHideHintsToggle = $('#iv-hidehints-toggle');
   const ivRecBtn = $('#iv-rec-btn'), ivRecBox = $('#iv-rec-box'), ivAudioPlayer = $('#iv-audio-player');
   const ivMeter = $('#iv-meter'), ivMeterBars = $$('#iv-meter span'), ivLiveCap = $('#iv-live-caption');
   const ivEvalCard = $('#iv-eval-card'), ivEvalLoading = $('#iv-eval-loading'), ivEvalErr = $('#iv-eval-error'), ivEvalBody = $('#iv-eval-body');
 
   function syncHintsVisibility() {
     const locked = $('#iv-hints-locked'), content = $('#iv-hints-content');
-    const hideNow = ivBlind && !ivHintsRevealed;
-    if (locked) locked.hidden = !hideNow;
-    if (content) content.hidden = hideNow;
+    const showNow = Boolean(ivHintsOpen);
+    if (locked) locked.hidden = showNow;
+    if (content) content.hidden = !showNow;
   }
 
   function resetSpeakBtn(btn) {
@@ -3124,10 +3169,31 @@ const Auth = (() => {
   }
 
   function stopSpeaking() {
+    ttsReqSeq++;
     if (ttsAudio) { try { ttsAudio.pause(); } catch {} ttsAudio = null; }
     if (ttsUrl) { URL.revokeObjectURL(ttsUrl); ttsUrl = null; }
     if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch {} }
     if (ttsActiveBtn) { resetSpeakBtn(ttsActiveBtn); ttsActiveBtn = null; }
+  }
+
+  function humanizeSpeechClient(raw) {
+    return String(raw || '')
+      .replace(/[“”"]/g, '')
+      .replace(/(-?\d+(?:\.\d+)?)\s*°\s*C\b/gi, '$1 degrees Celsius')
+      .replace(/(-?\d+(?:\.\d+)?)\s*°\s*F\b/gi, '$1 degrees Fahrenheit')
+      .replace(/(\d+)\s*[–—-]\s*(\d+)/g, '$1 to $2')
+      .replace(/\bPPM\b/g, 'P P M')
+      .replace(/\bUSPH\b/g, 'U S P H')
+      .replace(/\bMSDS\b/g, 'M S D S')
+      .replace(/\bSWL\b/g, 'S W L')
+      .replace(/\bPPE\b/g, 'P P E')
+      .replace(/\bLOTO\b/g, 'lockout tagout')
+      .replace(/([A-Za-z]{2,})\/([A-Za-z]{2,})/g, '$1 or $2')
+      .replace(/\s*&\s*/g, ' and ')
+      .replace(/\s*\(([^)]{3,75})\)/g, ', $1,')
+      .replace(/,\s*,+/g, ',')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
   }
 
   function speakViaBrowser(text, btn, voiceId) {
@@ -3137,20 +3203,35 @@ const Auth = (() => {
       return;
     }
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    const wantUk = /en-GB/i.test(voiceId), wantAu = /en-AU/i.test(voiceId), wantFem = /Ava|Sonia/i.test(voiceId);
+    if (btn && !btn.classList.contains('phrase-speak')) {
+      btn.innerHTML = '<svg class="icon icon-sm"><use href="#i-stop"/></svg><span>Stop</span>';
+    }
+    const u = new SpeechSynthesisUtterance(humanizeSpeechClient(text));
+    const wantUk = /en-GB/i.test(voiceId), wantAu = /en-AU/i.test(voiceId), wantFem = /Aoede|Kore|Emma|Ava|Sonia/i.test(voiceId);
     const voices = window.speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
-    const pick = voices.find(v => (wantUk ? /GB|UK/i.test(v.lang + v.name) : wantAu ? /AU/i.test(v.lang + v.name) : /US/i.test(v.lang + v.name)) && (wantFem ? /female|zira|aria|ava|sonia|samantha|google uk english female/i.test(v.name) : true)) || voices[0];
+    const scoreVoice = v => {
+      const tag = `${v.name} ${v.lang}`;
+      let s = 0;
+      if (/Natural|Online|Neural|Google|Premium|Enhanced/i.test(v.name)) s += 20;
+      if (wantUk && /GB|UK/i.test(tag)) s += 10;
+      else if (wantAu && /AU/i.test(tag)) s += 10;
+      else if (!wantUk && !wantAu && /US/i.test(tag)) s += 10;
+      const isFemName = /female|aria|emma|ava|jenny|sonia|libby|natasha|samantha|zira|google us english/i.test(v.name);
+      if (wantFem ? isFemName : !isFemName) s += 6;
+      return s;
+    };
+    const pick = voices.slice().sort((a, b) => scoreVoice(b) - scoreVoice(a))[0];
     if (pick) u.voice = pick;
     u.lang = wantUk ? 'en-GB' : (wantAu ? 'en-AU' : 'en-US');
-    u.rate = 0.96;
+    u.rate = 0.98;
+    u.pitch = 1.03;
     u.onend = u.onerror = () => { if (ttsActiveBtn === btn) { resetSpeakBtn(btn); ttsActiveBtn = null; } };
     if (ivTtsNote) {
       const q = Auth.getQuota();
       const ttsOut = q && !q.isAdmin && q.ttsRemaining === 0;
       ivTtsNote.textContent = ttsOut
-        ? 'Browser Voice (kuota Neural TTS harian habis)'
-        : (Auth.isAdmin() ? 'Browser Voice (set 9Router key for Neural TTS)' : 'Browser Voice');
+        ? 'Browser Voice (kuota AI Voice harian habis)'
+        : (Auth.isAdmin() ? 'Browser Voice (set 9Router key for Expressive AI Voice)' : 'Browser Voice');
     }
     window.speechSynthesis.speak(u);
   }
@@ -3161,22 +3242,56 @@ const Auth = (() => {
     return Number(q?.maxAudioSec) || 120;
   }
 
-  async function speakText(text, btn) {
+  async function speakText(text, btn, opts = {}) {
     const cleanTxt = String(text || '').replace(/[“”"]/g, '').trim();
     if (!cleanTxt) return;
     if (ttsActiveBtn === btn) { stopSpeaking(); return; }
     stopSpeaking();
+    const mySeq = ++ttsReqSeq;
     ttsActiveBtn = btn;
+    const voice = (ivVoiceSel && ivVoiceSel.value) || Auth.getProfile('ivVoice', '') || 'gemini-tts/Aoede';
+    const kind = opts.kind || (btn === ivSpeakSampleBtn ? 'sample' : 'question');
+    const category = opts.category || (ivView[ivIdx]?.cat || '');
+    const cacheKey = `${voice}|${kind}|${cleanTxt}`;
+    const cachedHit = ttsClientCache.get(cacheKey);
+
     if (btn) {
       if (!btn.dataset.origHtml) btn.dataset.origHtml = btn.innerHTML;
       if (btn.classList.contains('phrase-speak')) {
         btn.classList.add('is-playing');
-        btn.innerHTML = '<svg class="icon icon-xs"><use href="#i-stop"/></svg>';
+        btn.innerHTML = cachedHit
+          ? '<svg class="icon icon-xs"><use href="#i-stop"/></svg>'
+          : '<span class="spin-dot" style="width:12px;height:12px;border-width:2px"></span>';
       } else {
-        btn.innerHTML = '<svg class="icon icon-sm"><use href="#i-stop"/></svg><span>Stop</span>';
+        btn.innerHTML = cachedHit
+          ? '<svg class="icon icon-sm"><use href="#i-stop"/></svg><span>Stop</span>'
+          : '<span class="spin-dot" style="width:14px;height:14px;border-width:2px"></span><span>Voice…</span>';
       }
     }
-    const voice = ivVoiceSel ? ivVoiceSel.value : 'edge-tts/en-US-AndrewMultilingualNeural';
+
+    const playBlob = async (blob, engineHdr) => {
+      if (ttsActiveBtn !== btn || mySeq !== ttsReqSeq) return;
+      if (btn) {
+        if (btn.classList.contains('phrase-speak')) {
+          btn.innerHTML = '<svg class="icon icon-xs"><use href="#i-stop"/></svg>';
+        } else {
+          btn.innerHTML = '<svg class="icon icon-sm"><use href="#i-stop"/></svg><span>Stop</span>';
+        }
+      }
+      ttsUrl = URL.createObjectURL(blob);
+      ttsAudio = new Audio(ttsUrl);
+      if (ivTtsNote) {
+        const isExp = /expressive/i.test(engineHdr || '') || voice.startsWith('gemini-tts/');
+        ivTtsNote.textContent = isExp ? 'Expressive AI Voice' : 'Neural Recruiter Voice';
+      }
+      ttsAudio.onended = ttsAudio.onerror = () => { if (ttsActiveBtn === btn) stopSpeaking(); };
+      await ttsAudio.play();
+    };
+
+    if (cachedHit) {
+      try { await playBlob(cachedHit.blob, cachedHit.engine); return; } catch {}
+    }
+
     const qPre = Auth.getQuota();
     if (qPre && !qPre.isAdmin && qPre.ttsRemaining === 0) {
       speakViaBrowser(cleanTxt, btn, voice);
@@ -3186,9 +3301,10 @@ const Auth = (() => {
       const res = await fetch('/api/interview/tts', {
         method:'POST',
         headers:{ 'Content-Type':'application/json' },
-        body:JSON.stringify({ text: cleanTxt, voice })
+        body:JSON.stringify({ text: cleanTxt, voice, kind, category })
       });
       const ct = (res.headers.get('content-type') || '').toLowerCase();
+      const engineHdr = res.headers.get('x-tts-engine') || '';
       if (res.status === 429) {
         const d = await res.json().catch(() => ({}));
         if (d.quota) { Auth.setQuota(d.quota); paintQuotaUI(); }
@@ -3196,19 +3312,16 @@ const Auth = (() => {
       }
       if (!res.ok || !ct.startsWith('audio/')) throw new Error('fallback');
       const blob = await res.blob();
-      if (!Auth.isAdmin() && qPre) {
+      ttsClientCache.set(cacheKey, { blob, engine: engineHdr });
+      if (ttsClientCache.size > 25) ttsClientCache.delete(ttsClientCache.keys().next().value);
+      if (!Auth.isAdmin() && qPre && !/cached/i.test(engineHdr)) {
         qPre.ttsUsed = (Number(qPre.ttsUsed) || 0) + 1;
         if (qPre.ttsLimit !== null) qPre.ttsRemaining = Math.max(0, qPre.ttsLimit - qPre.ttsUsed);
         paintQuotaUI();
       }
-      if (ttsActiveBtn !== btn) return;
-      ttsUrl = URL.createObjectURL(blob);
-      ttsAudio = new Audio(ttsUrl);
-      if (ivTtsNote) ivTtsNote.textContent = Auth.isAdmin() ? 'Neural TTS · 9Router' : 'Recruiter Neural Voice';
-      ttsAudio.onended = ttsAudio.onerror = () => { if (ttsActiveBtn === btn) stopSpeaking(); };
-      await ttsAudio.play();
+      await playBlob(blob, engineHdr);
     } catch {
-      if (ttsActiveBtn === btn) speakViaBrowser(cleanTxt, btn, voice);
+      if (ttsActiveBtn === btn && mySeq === ttsReqSeq) speakViaBrowser(cleanTxt, btn, voice);
     }
   }
   function releaseMicResources() {
@@ -3656,7 +3769,16 @@ const Auth = (() => {
     if (fuWrap) {
       fuWrap.hidden = !lastFollowUpQ;
       $('#iv-fu-q').textContent = lastFollowUpQ;
-      $('#iv-fu-hint').textContent = ev.followUpHintId || 'Jawab singkat & jelas (2–3 kalimat) untuk memperdalam poin SOP di atas.';
+      const fuHintEl = $('#iv-fu-hint'), fuHintBtn = $('#iv-fu-hint-btn');
+      if (fuHintEl) {
+        fuHintEl.textContent = ev.followUpHintId || 'Jawab singkat & jelas (2–3 kalimat) untuk memperdalam poin SOP di atas.';
+        fuHintEl.hidden = Boolean(ivHideHints);
+      }
+      if (fuHintBtn) {
+        fuHintBtn.hidden = !ivHideHints;
+        fuHintBtn.setAttribute('aria-expanded', 'false');
+        fuHintBtn.innerHTML = '<svg class="icon icon-sm"><use href="#i-eye"/></svg><span>Show hint</span>';
+      }
       $('#iv-fu-input').value = '';
       $('#iv-fu-status').textContent = 'Record a quick spoken reply or type below';
       $('#iv-fu-result').hidden = true;
@@ -3682,7 +3804,6 @@ const Auth = (() => {
       mockNextWrap.hidden = true;
     }
 
-    if (ivBlind) { ivHintsRevealed = true; syncHintsVisibility(); }
     ivEvalCard.scrollIntoView({ behavior:'smooth', block:'nearest' });
   }
   async function evaluateFollowUp(useTyped = false) {
@@ -3768,7 +3889,7 @@ const Auth = (() => {
         (fev.transcript ? `<p class="t-small t-muted" style="margin:0;font-style:italic">“${escHtml(fev.transcript)}”</p>` : '') +
         `<p class="t-small" style="margin:0">${escHtml(fev.coachFeedbackId || '')}</p>` +
         (lastFollowUpSample ? `<p class="eval-sample" style="margin:0;font-size:14px">${escHtml(lastFollowUpSample)}</p>` : '');
-      $('#iv-fu-sample-speak')?.addEventListener('click', e => speakText(lastFollowUpSample, e.currentTarget));
+      $('#iv-fu-sample-speak')?.addEventListener('click', e => speakText(lastFollowUpSample, e.currentTarget, { kind:'sample' }));
     } catch (err) {
       resBox.innerHTML = `<div class="t-small" style="color:var(--error-text)">Network error: ${escHtml(err.message || 'failed')}</div>`;
     } finally {
@@ -3881,9 +4002,19 @@ const Auth = (() => {
     }, 80);
   }
 
-  ivSpeakBtn.addEventListener('click', () => { const p = ivView[ivIdx]; if (p) speakText(p.q, ivSpeakBtn); });
-  ivSpeakSampleBtn.addEventListener('click', () => { if (lastSampleAnswer) speakText(lastSampleAnswer, ivSpeakSampleBtn); });
-  $('#iv-fu-speak-btn')?.addEventListener('click', e => { if (lastFollowUpQ) speakText(lastFollowUpQ, e.currentTarget); });
+  ivSpeakBtn.addEventListener('click', () => { const p = ivView[ivIdx]; if (p) speakText(p.q, ivSpeakBtn, { kind:'question', category:p.cat }); });
+  ivSpeakSampleBtn.addEventListener('click', () => { if (lastSampleAnswer) speakText(lastSampleAnswer, ivSpeakSampleBtn, { kind:'sample' }); });
+  $('#iv-fu-speak-btn')?.addEventListener('click', e => { if (lastFollowUpQ) speakText(lastFollowUpQ, e.currentTarget, { kind:'followup' }); });
+  $('#iv-fu-hint-btn')?.addEventListener('click', e => {
+    const h = $('#iv-fu-hint'), b = e.currentTarget;
+    if (!h) return;
+    const willShow = h.hidden;
+    h.hidden = !willShow;
+    b.setAttribute('aria-expanded', String(willShow));
+    b.innerHTML = willShow
+      ? '<svg class="icon icon-sm"><use href="#i-eye-off"/></svg><span>Hide hint</span>'
+      : '<svg class="icon icon-sm"><use href="#i-eye"/></svg><span>Show hint</span>';
+  });
   $('#iv-fu-rec-btn')?.addEventListener('click', () => {
     if (isRecording && recTarget === 'followup') stopRecording();
     else startRecording('followup');
@@ -3892,26 +4023,31 @@ const Auth = (() => {
   $('#iv-fu-input')?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); evaluateFollowUp(true); } });
   $('#iv-speak-all-phrases')?.addEventListener('click', e => {
     const p = ivView[ivIdx];
-    if (p && p.phrases?.length) speakText(p.phrases.join(' '), e.currentTarget);
+    if (p && p.phrases?.length) speakText(p.phrases.join(' '), e.currentTarget, { kind:'phrase' });
   });
   $('.js-iv-phrases')?.addEventListener('click', e => {
     const btn = e.target.closest('[data-phrase-idx]');
     if (!btn) return;
     const p = ivView[ivIdx];
     const txt = p?.phrases?.[Number(btn.dataset.phraseIdx)];
-    if (txt) speakText(txt, btn);
+    if (txt) speakText(txt, btn, { kind:'phrase' });
   });
   ivRecBtn.addEventListener('click', () => { if (isRecording) stopRecording(); else startRecording('main'); });
   $('#iv-rerecord-btn').addEventListener('click', () => startRecording('main'));
   $('#iv-eval-btn').addEventListener('click', () => evaluateAnswer(false));
   $('#iv-eval-text-btn').addEventListener('click', () => evaluateAnswer(true));
-  $('#iv-ai-status-btn').addEventListener('click', openAiSettings);
   $('#iv-eval-cfg-btn').addEventListener('click', openAiSettings);
-  $('#iv-reveal-hints').addEventListener('click', () => { ivHintsRevealed = true; syncHintsVisibility(); });
-  ivAutoSpeakBtn.addEventListener('click', () => {
-    ivAutoSpeak = !ivAutoSpeak;
-    ivAutoSpeakBtn.setAttribute('aria-pressed', String(ivAutoSpeak));
-    if (ivAutoSpeak && ivView[ivIdx]) speakText(ivView[ivIdx].q, ivSpeakBtn);
+  $('#iv-reveal-hints')?.addEventListener('click', () => { ivHintsOpen = true; syncHintsVisibility(); });
+  $('#iv-hide-hints')?.addEventListener('click', () => { ivHintsOpen = false; syncHintsVisibility(); });
+  $('#iv-filter-toggle')?.addEventListener('click', e => {
+    const panel = $('#iv-filter-panel');
+    if (!panel) return;
+    const open = panel.hidden;
+    panel.hidden = !open;
+    e.currentTarget.setAttribute('aria-expanded', String(open));
+  });
+  $('#iv-voice-preview-btn')?.addEventListener('click', e => {
+    speakText('Good morning, and welcome aboard! Tell me a little about yourself, and what excites you most about joining our cruise ship team?', e.currentTarget, { kind:'preview', category:'Introduction' });
   });
 
   function shufArr(arr) {
@@ -3983,21 +4119,14 @@ const Auth = (() => {
       renderPrompt(true);
     }
   });
-  ivBlindBtn.addEventListener('click', () => {
-    ivBlind = !ivBlind;
-    ivHintsRevealed = false;
-    ivBlindBtn.setAttribute('aria-pressed', String(ivBlind));
-    syncHintsVisibility();
-  });
 
   function startMockInterview() {
     const deck = buildMockDeck(activeRole);
     ivMock = { active:true, role:activeRole, deck, step:0, results:Array(deck.length).fill(null) };
     ivView = deck.slice();
     ivIdx = 0;
-    ivBlind = true;
-    ivBlindBtn.setAttribute('aria-pressed', 'true');
     $('#iv-mock-title').textContent = `5-Q Agency Screening · ${activeRole}`;
+    if ($('#iv-bank-card')) $('#iv-bank-card').hidden = true;
     $('#iv-mock-banner').hidden = false;
     $('#iv-mock-report').hidden = true;
     $('#iv-main-cols').hidden = false;
@@ -4053,6 +4182,7 @@ const Auth = (() => {
   }
   function exitMockInterview(rerender = true) {
     ivMock = { active:false, role:'', deck:[], step:0, results:[] };
+    if ($('#iv-bank-card')) $('#iv-bank-card').hidden = false;
     $('#iv-mock-banner').hidden = true;
     $('#iv-mock-report').hidden = true;
     $('#iv-main-cols').hidden = false;
@@ -4082,7 +4212,7 @@ const Auth = (() => {
     clearRecordingState();
     if ($('#iv-type-input')) $('#iv-type-input').value = '';
     if ($('#iv-mock-next-wrap')) $('#iv-mock-next-wrap').hidden = !(ivMock.active && ivMock.results[ivMock.step]);
-    ivHintsRevealed = false;
+    ivHintsOpen = ivMock.active ? false : !ivHideHints;
     syncHintsVisibility();
     $('.js-iv-pos').textContent = ivMock.active
       ? `Mock Q${ivMock.step + 1} of ${ivMock.deck.length}`
@@ -4095,7 +4225,7 @@ const Auth = (() => {
       `<div class="phrase-row"><span>${s}</span><button class="phrase-speak" type="button" data-phrase-idx="${idx}" aria-label="Listen to phrase" title="Listen to pronunciation"><svg class="icon icon-xs"><use href="#i-volume"/></svg></button></div>`
     ).join('');
     resetTimer();
-    if (autoSpeakNow && ivAutoSpeak && currentScreen === 'interview') speakText(p.q, ivSpeakBtn);
+    if (autoSpeakNow && ivAutoSpeak && currentScreen === 'interview') speakText(p.q, ivSpeakBtn, { kind:'question', category:p.cat });
   }
   function applyIvFilter(val, doShuffle = false) {
     if (ivMock.active) exitMockInterview(false);
@@ -4117,7 +4247,12 @@ const Auth = (() => {
     if (doShuffle) filtered = shufArr(filtered);
     ivView = filtered;
     ivIdx = 0;
-    $('#iv-count').textContent = `Showing ${ivView.length} of ${rolePool.length} role questions (${prompts.length} total)${note}`;
+    const activeFilters = (ivFilter !== 'my-role' ? 1 : 0) + (ivCatFilter !== 'all' ? 1 : 0) + (ivUnmasteredOnly ? 1 : 0);
+    const fLbl = $('#iv-filter-toggle-lbl');
+    if (fLbl) fLbl.textContent = activeFilters ? `Filter (${activeFilters})` : 'Filter';
+    $('#iv-count').textContent = ivView.length === rolePool.length
+      ? `${ivView.length} role questions${note}`
+      : `${ivView.length} of ${rolePool.length} questions${note}`;
     syncIvTile();
     renderPrompt(false);
   }
@@ -4205,15 +4340,30 @@ const Auth = (() => {
     paintQuotaUI();
   }
 
+  function normalizeVoiceForSelect(sel, rawVoice) {
+    if (!sel) return 'gemini-tts/Aoede';
+    const v = rawVoice === 'edge-tts/en-US-AvaNeural' ? 'edge-tts/en-US-AvaMultilingualNeural' : String(rawVoice || '');
+    return [...sel.options].some(o => o.value === v) ? v : 'gemini-tts/Aoede';
+  }
+  function syncTtsVoiceNote() {
+    if (!ivTtsNote || ttsActiveBtn) return;
+    const v = (ivVoiceSel && ivVoiceSel.value) || 'gemini-tts/Aoede';
+    ivTtsNote.textContent = v.startsWith('gemini-tts/') ? 'Expressive AI Voice ready' : 'Neural Recruiter Voice ready';
+  }
+
   async function refreshAiStatus() {
     if (!Auth.currentUser()) return;
     applyRoleAndQuotaUI();
+    const savedUserVoice = Auth.getProfile('ivVoice', '');
     try {
       if (!Auth.isAdmin()) {
         const stRes = await fetch('/api/ai/status');
         const st = await stRes.json().catch(() => ({}));
         if (st.ok) {
-          if (st.ttsVoice && ivVoiceSel && !ivVoiceSel.dataset.touched) ivVoiceSel.value = st.ttsVoice;
+          if (ivVoiceSel && !savedUserVoice && st.ttsVoice && !ivVoiceSel.dataset.touched) {
+            ivVoiceSel.value = normalizeVoiceForSelect(ivVoiceSel, st.ttsVoice);
+            syncTtsVoiceNote();
+          }
           if (st.quota) Auth.setQuota(st.quota);
           paintQuotaUI();
         }
@@ -4227,8 +4377,11 @@ const Auth = (() => {
         if ($('#ai-cfg-url') && !$('#ai-cfg-url').matches(':focus')) $('#ai-cfg-url').value = cfg.baseUrl || '';
         if ($('#ai-cfg-model') && !$('#ai-cfg-model').matches(':focus')) $('#ai-cfg-model').value = cfg.model || '9router';
         if ($('#ai-cfg-stt') && !$('#ai-cfg-stt').matches(':focus')) $('#ai-cfg-stt').value = cfg.sttModel || 'ag/gemini-4-hydrogen-low';
-        if ($('#ai-cfg-voice') && cfg.ttsVoice) $('#ai-cfg-voice').value = cfg.ttsVoice;
-        if (ivVoiceSel && cfg.ttsVoice && !ivVoiceSel.dataset.touched) ivVoiceSel.value = cfg.ttsVoice;
+        if ($('#ai-cfg-voice') && cfg.ttsVoice) $('#ai-cfg-voice').value = normalizeVoiceForSelect($('#ai-cfg-voice'), cfg.ttsVoice);
+        if (ivVoiceSel && !savedUserVoice && cfg.ttsVoice && !ivVoiceSel.dataset.touched) {
+          ivVoiceSel.value = normalizeVoiceForSelect(ivVoiceSel, cfg.ttsVoice);
+          syncTtsVoiceNote();
+        }
         const hint = $('#ai-cfg-key-hint');
         if (hint) hint.textContent = cfg.hasKey ? `(Active: ${cfg.maskedKey} · ${cfg.keySource})` : '(No API key saved yet)';
         const clr = $('#ai-cfg-clear');
@@ -4265,7 +4418,12 @@ const Auth = (() => {
     }
   }
 
-  ivVoiceSel.addEventListener('change', () => { ivVoiceSel.dataset.touched = '1'; });
+  ivVoiceSel?.addEventListener('change', () => {
+    ivVoiceSel.dataset.touched = '1';
+    stopSpeaking();
+    syncTtsVoiceNote();
+    Auth.setProfile('ivVoice', ivVoiceSel.value);
+  });
   $('#ai-cfg-save')?.addEventListener('click', async () => {
     const btn = $('#ai-cfg-save'), msg = $('#ai-cfg-msg');
     btn.disabled = true;
@@ -4421,6 +4579,16 @@ const Auth = (() => {
         showExtra = next;
         Auth.setProfile('extra', next);
         renderAllMateri();
+      } else if (sw === ivHideHintsToggle) {
+        sw.setAttribute('aria-checked', String(next));
+        ivHideHints = next;
+        ivHintsOpen = ivMock.active ? false : !ivHideHints;
+        syncHintsVisibility();
+        Auth.setProfile('ivHideHints', next);
+      } else if (sw === ivAutoSpeakToggle) {
+        sw.setAttribute('aria-checked', String(next));
+        ivAutoSpeak = next;
+        Auth.setProfile('ivAutoSpeak', next);
       } else {
         if (sw.id === 'remind-toggle' && !Auth.isAdmin() && Auth.getQuota()?.lockStudySettings) return;
         sw.setAttribute('aria-checked', String(next));
@@ -4546,6 +4714,17 @@ const Auth = (() => {
     });
     const remind = $('#remind-toggle');
     if (remind) remind.setAttribute('aria-checked', String(Auth.getProfile('remind', true)));
+    ivHideHints = Boolean(Auth.getProfile('ivHideHints', true));
+    ivHintsOpen = ivMock.active ? false : !ivHideHints;
+    if (ivHideHintsToggle) ivHideHintsToggle.setAttribute('aria-checked', String(ivHideHints));
+    syncHintsVisibility();
+    ivAutoSpeak = Boolean(Auth.getProfile('ivAutoSpeak', false));
+    if (ivAutoSpeakToggle) ivAutoSpeakToggle.setAttribute('aria-checked', String(ivAutoSpeak));
+    const savedVoice = Auth.getProfile('ivVoice', '');
+    if (ivVoiceSel) {
+      ivVoiceSel.value = normalizeVoiceForSelect(ivVoiceSel, savedVoice);
+      syncTtsVoiceNote();
+    }
     applyRoleAndQuotaUI();
     paintTimer();
   }

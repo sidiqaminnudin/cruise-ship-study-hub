@@ -60,6 +60,15 @@ const userCols = db.pragma('table_info(users)').map(c => c.name);
 if (!userCols.includes('account_role')) {
   db.exec(`ALTER TABLE users ADD COLUMN account_role TEXT NOT NULL DEFAULT 'user'`);
 }
+if (!userCols.includes('iv_voice')) {
+  db.exec(`ALTER TABLE users ADD COLUMN iv_voice TEXT NOT NULL DEFAULT ''`);
+}
+if (!userCols.includes('iv_autospeak')) {
+  db.exec(`ALTER TABLE users ADD COLUMN iv_autospeak INTEGER NOT NULL DEFAULT 0`);
+}
+if (!userCols.includes('iv_hide_hints')) {
+  db.exec(`ALTER TABLE users ADD COLUMN iv_hide_hints INTEGER NOT NULL DEFAULT 1`);
+}
 db.exec(`
   CREATE TABLE IF NOT EXISTS ai_usage (
     username   TEXT NOT NULL,
@@ -96,12 +105,15 @@ const resetUserUsageStmt = db.prepare('DELETE FROM ai_usage WHERE username = ? A
 const resetAllUsageStmt  = db.prepare('DELETE FROM ai_usage WHERE day = ?');
 const listDayUsageStmt   = db.prepare('SELECT username, eval_count, tts_count FROM ai_usage WHERE day = ?');
 const setProfileCol = {
-  role:   db.prepare('UPDATE users SET role   = ? WHERE username = ?'),
-  theme:  db.prepare('UPDATE users SET theme  = ? WHERE username = ?'),
-  font:   db.prepare('UPDATE users SET font   = ? WHERE username = ?'),
-  extra:  db.prepare('UPDATE users SET extra  = ? WHERE username = ?'),
-  ivDur:  db.prepare('UPDATE users SET iv_dur = ? WHERE username = ?'),
-  remind: db.prepare('UPDATE users SET remind = ? WHERE username = ?')
+  role:        db.prepare('UPDATE users SET role          = ? WHERE username = ?'),
+  theme:       db.prepare('UPDATE users SET theme         = ? WHERE username = ?'),
+  font:        db.prepare('UPDATE users SET font          = ? WHERE username = ?'),
+  extra:       db.prepare('UPDATE users SET extra         = ? WHERE username = ?'),
+  ivDur:       db.prepare('UPDATE users SET iv_dur        = ? WHERE username = ?'),
+  remind:      db.prepare('UPDATE users SET remind        = ? WHERE username = ?'),
+  ivVoice:     db.prepare('UPDATE users SET iv_voice      = ? WHERE username = ?'),
+  ivAutoSpeak: db.prepare('UPDATE users SET iv_autospeak  = ? WHERE username = ?'),
+  ivHideHints: db.prepare('UPDATE users SET iv_hide_hints = ? WHERE username = ?')
 };
 const getProgStmt = db.prepare('SELECT data FROM progress WHERE username = ?');
 const upsertProg  = db.prepare(`INSERT INTO progress (username, data, updated_at) VALUES (?, ?, datetime('now'))
@@ -156,9 +168,15 @@ function userToSessionUser(u) {
   const limits = getQuotaSettings();
   const effIvDur = isAdmin ? u.iv_dur : Math.min(Number(u.iv_dur) || 120, limits.maxAudioSec);
   const effExtra = (!isAdmin && limits.lockStudySettings) ? limits.defaultShowExtra : !!u.extra;
+  const hideHints = u.iv_hide_hints === undefined || u.iv_hide_hints === null ? true : !!u.iv_hide_hints;
   return {
     username:u.username, name:u.name, accountRole:isAdmin ? 'admin' : 'user', isAdmin,
-    profile:{ role:u.role, theme:u.theme, font:u.font, extra:effExtra, ivDur:effIvDur, remind:!!u.remind }
+    profile:{
+      role:u.role, theme:u.theme, font:u.font, extra:effExtra, ivDur:effIvDur, remind:!!u.remind,
+      ivVoice: String(u.iv_voice || ''),
+      ivAutoSpeak: !!u.iv_autospeak,
+      ivHideHints: hideHints
+    }
   };
 }
 
@@ -306,6 +324,16 @@ api.post('/profile', requireAuth, (req, res) => {
     const cappedDur = req.user.isAdmin ? rawDur : Math.min(rawDur, limits.maxAudioSec);
     setProfileCol.ivDur.run(cappedDur, req.user.username);
   }
+  if (p.ivVoice !== undefined && typeof p.ivVoice === 'string') {
+    const v = p.ivVoice.trim();
+    if (!v || ALLOWED_VOICES.includes(v)) setProfileCol.ivVoice.run(v, req.user.username);
+  }
+  if (p.ivAutoSpeak !== undefined) {
+    setProfileCol.ivAutoSpeak.run(p.ivAutoSpeak ? 1 : 0, req.user.username);
+  }
+  if (p.ivHideHints !== undefined) {
+    setProfileCol.ivHideHints.run(p.ivHideHints ? 1 : 0, req.user.username);
+  }
   res.json({ ok:true, user:userToSessionUser(getUserStmt.get(req.user.username)) });
 });
 
@@ -317,12 +345,82 @@ api.post('/logout', (req, res) => { clearSession(res); res.json({ ok:true }); })
 
 /* ---------- 9Router AI Gateway (TTS + Audio Evaluation) ---------- */
 const ALLOWED_VOICES = [
+  'gemini-tts/Aoede',
+  'gemini-tts/Puck',
+  'gemini-tts/Kore',
+  'gemini-tts/Charon',
+  'edge-tts/en-US-EmmaMultilingualNeural',
+  'edge-tts/en-US-BrianMultilingualNeural',
   'edge-tts/en-US-AndrewMultilingualNeural',
+  'edge-tts/en-US-AvaMultilingualNeural',
   'edge-tts/en-US-AvaNeural',
   'edge-tts/en-GB-RyanNeural',
   'edge-tts/en-GB-SoniaNeural',
   'edge-tts/en-AU-WilliamMultilingualNeural'
 ];
+
+const GEMINI_VOICE_FALLBACK = {
+  Aoede:  'edge-tts/en-US-EmmaMultilingualNeural',
+  Kore:   'edge-tts/en-US-AvaMultilingualNeural',
+  Puck:   'edge-tts/en-US-BrianMultilingualNeural',
+  Charon: 'edge-tts/en-US-AndrewMultilingualNeural'
+};
+
+function humanizeSpeechText(raw) {
+  return String(raw || '')
+    .replace(/[“”"]/g, '')
+    .replace(/(-?\d+(?:\.\d+)?)\s*°\s*C\b/gi, '$1 degrees Celsius')
+    .replace(/(-?\d+(?:\.\d+)?)\s*°\s*F\b/gi, '$1 degrees Fahrenheit')
+    .replace(/(\d+)\s*[–—-]\s*(\d+)/g, '$1 to $2')
+    .replace(/\bPPM\b/g, 'P P M')
+    .replace(/\bUSPH\b/g, 'U S P H')
+    .replace(/\bMSDS\b/g, 'M S D S')
+    .replace(/\bSDS\b/g, 'S D S')
+    .replace(/\bSWL\b/g, 'S W L')
+    .replace(/\bPPE\b/g, 'P P E')
+    .replace(/\bLOTO\b/g, 'lockout tagout')
+    .replace(/([A-Za-z]{2,})\/([A-Za-z]{2,})/g, '$1 or $2')
+    .replace(/\s*&\s*/g, ' and ')
+    .replace(/\s*\(([^)]{3,75})\)/g, ', $1,')
+    .replace(/,\s*,+/g, ',')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+function buildGeminiExpressiveInput(cleanText, kind, category) {
+  const cat = String(category || '');
+  if (kind === 'followup') {
+    return `Say naturally, curiously, and conversationally like a friendly cruise ship recruiter asking a spontaneous follow-up question face-to-face, with human warmth and genuine inflection: ${cleanText}`;
+  }
+  if (kind === 'sample' || kind === 'phrase') {
+    return `Say warmly, confidently, and sincerely like a polite, hire-ready cruise ship hospitality candidate speaking naturally with genuine enthusiasm and a smile in their voice: ${cleanText}`;
+  }
+  if (/Emergency|Fire|Alarm|Spill|Overboard|Broken|Breakdown|Leak|Complaint|Scenario|Recovery|Injury|Lost/i.test(cat + ' ' + cleanText)) {
+    return `Say with engaged, realistic attentiveness and natural human cadence like an experienced cruise ship officer presenting a real shipboard scenario in a face-to-face interview: ${cleanText}`;
+  }
+  if (/Intro|Motivation|HR|Crew Living|Attitude|Career|Family|Behavioral|Teamwork/i.test(cat)) {
+    return `Say warmly, welcomingly, and expressively like a friendly cruise line HR interviewer having an authentic face-to-face conversation, with natural breath pauses and lively human intonation: ${cleanText}`;
+  }
+  return `Say naturally, warmly, and expressively like a personable cruise ship department head interviewing a crew candidate face-to-face, with engaging human rhythm and zero monotone stiffness: ${cleanText}`;
+}
+
+const ttsMemCache = new Map();
+const TTS_CACHE_MAX = 45;
+function getTtsCached(key) {
+  const hit = ttsMemCache.get(key);
+  if (!hit) return null;
+  ttsMemCache.delete(key);
+  ttsMemCache.set(key, hit);
+  return hit;
+}
+function setTtsCached(key, val) {
+  if (ttsMemCache.has(key)) ttsMemCache.delete(key);
+  ttsMemCache.set(key, val);
+  while (ttsMemCache.size > TTS_CACHE_MAX) {
+    const oldest = ttsMemCache.keys().next().value;
+    ttsMemCache.delete(oldest);
+  }
+}
 
 function normalizeBaseUrl(raw) {
   const s = String(raw || '').trim() || 'http://127.0.0.1:20128';
@@ -482,11 +580,25 @@ api.get('/ai/status', requireAuth, async (req, res) => {
 });
 
 api.post('/interview/tts', requireAuth, aiLimiter, async (req, res) => {
-  const text = String((req.body && req.body.text) || '').trim();
+  const rawText = String((req.body && req.body.text) || '').trim();
   const reqVoice = String((req.body && req.body.voice) || '').trim();
-  if (!text) return res.status(400).json({ ok:false, error:'Missing text to speak.' });
+  const kind = String((req.body && req.body.kind) || 'question').trim().slice(0, 24);
+  const category = String((req.body && req.body.category) || '').trim().slice(0, 80);
+  if (!rawText) return res.status(400).json({ ok:false, error:'Missing text to speak.' });
   const maxTtsLen = req.user.isAdmin ? 1200 : 650;
-  if (text.length > maxTtsLen) return res.status(400).json({ ok:false, error:'Text too long for TTS.' });
+  if (rawText.length > maxTtsLen) return res.status(400).json({ ok:false, error:'Text too long for TTS.' });
+
+  const cfg = getAiConfig();
+  const voice = ALLOWED_VOICES.includes(reqVoice) ? reqVoice : (ALLOWED_VOICES.includes(cfg.ttsVoice) ? cfg.ttsVoice : ALLOWED_VOICES[0]);
+  const cleanText = humanizeSpeechText(rawText);
+  const cacheKey = `${voice}|${kind}|${cleanText}`;
+  const cached = getTtsCached(cacheKey);
+  if (cached) {
+    res.setHeader('Content-Type', cached.contentType);
+    res.setHeader('X-TTS-Engine', `${cached.engine}-cached`);
+    res.setHeader('Cache-Control', 'private, max-age=3600');
+    return res.send(cached.buf);
+  }
 
   if (!req.user.isAdmin) {
     const quota = getUserQuotaSummary(req.user);
@@ -495,30 +607,74 @@ api.post('/interview/tts', requireAuth, aiLimiter, async (req, res) => {
     }
   }
 
-  const cfg = getAiConfig();
-  const voice = ALLOWED_VOICES.includes(reqVoice) ? reqVoice : (cfg.ttsVoice || ALLOWED_VOICES[0]);
-  try {
+  async function requestSpeech(payload, timeoutMs) {
     const up = await fetch(`${cfg.baseUrl}/v1/audio/speech`, {
       method:'POST',
       headers:aiHeaders(cfg, { 'Content-Type':'application/json' }),
-      body:JSON.stringify({ model:voice, input:text, response_format:'mp3' }),
-      signal:AbortSignal.timeout(20000)
+      body:JSON.stringify(payload),
+      signal:AbortSignal.timeout(timeoutMs)
     });
     const ct = (up.headers.get('content-type') || '').toLowerCase();
     if (!up.ok || (!ct.startsWith('audio/') && !ct.includes('octet-stream'))) {
       const errText = await up.text().catch(() => '');
       let msg = `9Router TTS error (HTTP ${up.status})`;
       try { const j = JSON.parse(errText); if (j?.error?.message) msg = j.error.message; } catch {}
-      return res.status(up.status === 401 ? 401 : 503).json({ ok:false, fallback:'browser', error:req.user.isAdmin ? msg : 'Neural TTS unavailable' });
+      const err = new Error(msg);
+      err.status = up.status;
+      throw err;
     }
     const buf = Buffer.from(await up.arrayBuffer());
-    if (!buf.length) return res.status(503).json({ ok:false, fallback:'browser', error:'Empty audio from TTS.' });
+    if (!buf.length) throw new Error('Empty audio from TTS.');
+    const contentType = ct.includes('wav') ? 'audio/wav' : 'audio/mpeg';
+    return { buf, contentType };
+  }
+
+  try {
+    let result = null;
+    let engine = 'neural';
+    if (voice.startsWith('gemini-tts/')) {
+      const gemVoice = voice.split('/')[1] || 'Aoede';
+      const styledInput = buildGeminiExpressiveInput(cleanText, kind, category);
+      try {
+        result = await requestSpeech({
+          model: 'gemini/gemini-2.5-flash-preview-tts',
+          voice: gemVoice,
+          input: styledInput
+        }, 24000);
+        engine = 'expressive-ai';
+      } catch (gemErr) {
+        if (gemErr.status === 401) throw gemErr;
+        const fallbackEdge = GEMINI_VOICE_FALLBACK[gemVoice] || 'edge-tts/en-US-EmmaMultilingualNeural';
+        result = await requestSpeech({
+          model: fallbackEdge,
+          input: cleanText,
+          response_format: 'mp3',
+          speed: 1.03
+        }, 16000);
+        engine = 'neural-fallback';
+      }
+    } else {
+      const edgeModel = voice === 'edge-tts/en-US-AvaNeural' ? 'edge-tts/en-US-AvaMultilingualNeural' : voice;
+      result = await requestSpeech({
+        model: edgeModel,
+        input: cleanText,
+        response_format: 'mp3',
+        speed: 1.03
+      }, 18000);
+      engine = 'neural';
+    }
+
+    setTtsCached(cacheKey, { buf: result.buf, contentType: result.contentType, engine });
     if (!req.user.isAdmin) incTtsStmt.run(req.user.username, todayKey());
-    res.setHeader('Content-Type', 'audio/mpeg');
+    res.setHeader('Content-Type', result.contentType);
+    res.setHeader('X-TTS-Engine', engine);
     res.setHeader('Cache-Control', 'private, max-age=3600');
-    return res.send(buf);
+    return res.send(result.buf);
   } catch (err) {
-    return res.status(503).json({ ok:false, fallback:'browser', error:req.user.isAdmin ? `9Router TTS unreachable: ${err.message}` : 'Neural TTS unavailable' });
+    return res.status(err.status === 401 ? 401 : 503).json({
+      ok:false, fallback:'browser',
+      error:req.user.isAdmin ? `9Router TTS error: ${err.message}` : 'Neural TTS unavailable'
+    });
   }
 });
 
