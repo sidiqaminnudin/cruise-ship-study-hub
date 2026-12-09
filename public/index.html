@@ -1310,12 +1310,14 @@ button{-webkit-tap-highlight-color:transparent}
             </datalist>
           </div>
           <div class="stack stack-sm">
-            <label class="auth-label" for="ai-cfg-stt">Speech-to-Text Model</label>
-            <input class="auth-input" id="ai-cfg-stt" type="text" list="ai-stt-list" placeholder="cx/transcribe" autocomplete="off">
+            <label class="auth-label" for="ai-cfg-stt">Speech-to-Text / Audio Model</label>
+            <input class="auth-input" id="ai-cfg-stt" type="text" list="ai-stt-list" placeholder="ag/gemini-4-hydrogen-low" autocomplete="off">
             <datalist id="ai-stt-list">
+              <option value="ag/gemini-4-hydrogen-low"></option>
+              <option value="ag/gemini-4-carbon-low"></option>
+              <option value="ag/gemini-4-hydrogen"></option>
+              <option value="ag/gemini-4-neon-low"></option>
               <option value="cx/transcribe"></option>
-              <option value="whisper-1"></option>
-              <option value="groq/whisper-large-v3-turbo"></option>
             </datalist>
           </div>
           <div class="stack stack-sm">
@@ -3890,7 +3892,7 @@ const Auth = (() => {
       if (cfg.ok) {
         if ($('#ai-cfg-url') && !$('#ai-cfg-url').matches(':focus')) $('#ai-cfg-url').value = cfg.baseUrl || '';
         if ($('#ai-cfg-model') && !$('#ai-cfg-model').matches(':focus')) $('#ai-cfg-model').value = cfg.model || '9router';
-        if ($('#ai-cfg-stt') && !$('#ai-cfg-stt').matches(':focus')) $('#ai-cfg-stt').value = cfg.sttModel || 'cx/transcribe';
+        if ($('#ai-cfg-stt') && !$('#ai-cfg-stt').matches(':focus')) $('#ai-cfg-stt').value = cfg.sttModel || 'ag/gemini-4-hydrogen-low';
         if ($('#ai-cfg-voice') && cfg.ttsVoice) $('#ai-cfg-voice').value = cfg.ttsVoice;
         if (ivVoiceSel && cfg.ttsVoice && !ivVoiceSel.dataset.touched) ivVoiceSel.value = cfg.ttsVoice;
         const hint = $('#ai-cfg-key-hint');
@@ -3904,6 +3906,11 @@ const Auth = (() => {
         if (dl) {
           const mods = [...new Set(['9router', ...(st.status.comboModels || []), ...(st.status.audioModels || [])])];
           dl.innerHTML = mods.map(m => `<option value="${escHtml(m)}"></option>`).join('');
+        }
+        const sdl = $('#ai-stt-list');
+        if (sdl) {
+          const sttMods = [...new Set(['ag/gemini-4-hydrogen-low', 'ag/gemini-4-carbon-low', ...(st.status.audioModels || []).filter(m => m !== '9router'), 'cx/transcribe'])];
+          sdl.innerHTML = sttMods.map(m => `<option value="${escHtml(m)}"></option>`).join('');
         }
       }
     } catch {}
@@ -3936,7 +3943,7 @@ const Auth = (() => {
           baseUrl: $('#ai-cfg-url').value.trim(),
           apiKey: $('#ai-cfg-key').value.trim(),
           model: $('#ai-cfg-model').value.trim() || '9router',
-          sttModel: ($('#ai-cfg-stt')?.value || '').trim() || 'cx/transcribe',
+          sttModel: ($('#ai-cfg-stt')?.value || '').trim() || 'ag/gemini-4-hydrogen-low',
           ttsVoice: $('#ai-cfg-voice').value
         })
       });
