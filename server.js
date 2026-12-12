@@ -8,6 +8,7 @@ const express = require('express');
 const cookieParser = require('cookie-parser');
 const bcrypt = require('bcryptjs');
 const Database = require('better-sqlite3');
+const cvSkill = require('./skills/cruise-cv-recruiter');
 
 // Load optional .env file (Node 20.12+ / 22+ built-in)
 const envFile = path.join(__dirname, '.env');
@@ -78,6 +79,15 @@ db.exec(`
     updated_at TEXT NOT NULL DEFAULT (datetime('now')),
     PRIMARY KEY (username, day)
   );
+  CREATE TABLE IF NOT EXISTS user_cvs (
+    username    TEXT PRIMARY KEY,
+    target_role TEXT NOT NULL DEFAULT 'Galley Steward',
+    file_name   TEXT NOT NULL DEFAULT '',
+    cv_text     TEXT NOT NULL DEFAULT '',
+    mode        TEXT NOT NULL DEFAULT 'ai-recruiter',
+    review_json TEXT NOT NULL,
+    updated_at  TEXT NOT NULL DEFAULT (datetime('now'))
+  );
 `);
 
 const ENV_ADMINS = new Set(
@@ -118,6 +128,32 @@ const setProfileCol = {
 const getProgStmt = db.prepare('SELECT data FROM progress WHERE username = ?');
 const upsertProg  = db.prepare(`INSERT INTO progress (username, data, updated_at) VALUES (?, ?, datetime('now'))
                                 ON CONFLICT(username) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at`);
+const getCvStmt   = db.prepare('SELECT target_role, file_name, cv_text, mode, review_json, updated_at FROM user_cvs WHERE username = ?');
+const upsertCvStmt = db.prepare(`INSERT INTO user_cvs (username, target_role, file_name, cv_text, mode, review_json, updated_at)
+                                 VALUES (?, ?, ?, ?, ?, ?, datetime('now'))
+                                 ON CONFLICT(username) DO UPDATE SET
+                                   target_role = excluded.target_role,
+                                   file_name   = excluded.file_name,
+                                   cv_text     = excluded.cv_text,
+                                   mode        = excluded.mode,
+                                   review_json = excluded.review_json,
+                                   updated_at  = excluded.updated_at`);
+const deleteCvStmt = db.prepare('DELETE FROM user_cvs WHERE username = ?');
+
+function readSavedUserCv(username) {
+  const row = getCvStmt.get(username);
+  if (!row) return null;
+  let review = null;
+  try { review = JSON.parse(row.review_json); } catch { return null; }
+  return {
+    targetRole: row.target_role,
+    fileName: row.file_name,
+    cvText: row.cv_text,
+    mode: row.mode || 'ai-recruiter',
+    review,
+    updatedAt: row.updated_at
+  };
+}
 
 const blankProgress = () => ({ done:[], saved:[], fcKnown:[], attempts:[], best:null, streak:0, lastDay:null, ivScores:{}, ivSessions:[] });
 
@@ -181,8 +217,10 @@ function userToSessionUser(u) {
 }
 
 /* ---------- Middleware ---------- */
-// Higher payload limit strictly for recorded interview audio evaluation
+// Higher payload limit strictly for recorded interview audio evaluation & CV file/image review
 app.use('/api/interview/evaluate', express.json({ limit:'12mb' }));
+app.use('/api/cv/review', express.json({ limit:'12mb' }));
+app.use('/api/cv/extract', express.json({ limit:'10mb' }));
 app.use(express.json({ limit:'1mb' }));
 app.use(cookieParser());
 // Security headers (CSP disabled: single-file frontend uses inline <script>)
@@ -394,6 +432,9 @@ function buildGeminiExpressiveInput(cleanText, kind, category) {
   }
   if (kind === 'sample' || kind === 'phrase') {
     return `Say warmly, confidently, and sincerely like a polite, hire-ready cruise ship hospitality candidate speaking naturally with genuine enthusiasm and a smile in their voice: ${cleanText}`;
+  }
+  if (/^CV\b/i.test(cat)) {
+    return `Say naturally, warmly, and curiously like an experienced cruise ship recruiter glancing at the candidate's CV on the desk and asking them face-to-face about their real background: ${cleanText}`;
   }
   if (/Emergency|Fire|Alarm|Spill|Overboard|Broken|Breakdown|Leak|Complaint|Scenario|Recovery|Injury|Lost/i.test(cat + ' ' + cleanText)) {
     return `Say with engaged, realistic attentiveness and natural human cadence like an experienced cruise ship officer presenting a real shipboard scenario in a face-to-face interview: ${cleanText}`;
@@ -837,11 +878,12 @@ async function transcribeVia9Router(cfg, audioBuf, audioMeta) {
   return '';
 }
 
-function buildEvalPrompts({ role, category, question, expectedSteps, usefulPhrases, durationSec, transcriptOnly, isFollowUp, parentQuestion }) {
+function buildEvalPrompts({ role, category, question, expectedSteps, usefulPhrases, durationSec, transcriptOnly, isFollowUp, parentQuestion, cvContext }) {
   const stepsTxt = (expectedSteps || []).map((s, i) => `${i + 1}. ${s}`).join('\n');
   const phrasesTxt = (usefulPhrases || []).join(' | ');
   const sys = `You are a Senior Cruise Line Recruitment Officer & English Coach evaluating a candidate applying for "${role}" (${category || 'General'}) on an international cruise ship (USPH / VSP / STCW standards).
 Evaluate fairly for operational shipboard English (B1+ hospitality/technical level: clear, polite, safety-first, accurate SOP; minor accent is fine if understandable).
+If Candidate CV Background is provided below, verify consistency with their CV and tailor feedback/follow-up probes realistically to their background.
 Return ONLY a single valid JSON object (no markdown fences, no extra prose) matching this exact schema:
 {
   "transcript": "Exact verbatim English transcript of what the candidate said (if silent/empty, put empty string)",
@@ -866,9 +908,10 @@ Scoring guide:
   const contextLine = isFollowUp && parentQuestion
     ? `Context: This is a recruiter FOLLOW-UP probe after the initial question ("${parentQuestion}"). Grade how directly and accurately the candidate answered the follow-up probe.\n`
     : '';
+  const cvBlock = cvContext ? `\nCandidate CV Background on Desk:\n${cvContext}\n` : '';
   const usr = `${contextLine}Interview Question: "${question}"
 Target Role: ${role} (${category || 'Interview'})
-Recording Duration: ${durationSec ? `${durationSec}s` : 'N/A'}
+Recording Duration: ${durationSec ? `${durationSec}s` : 'N/A'}${cvBlock}
 Expected Key Answer Steps:
 ${stepsTxt || '(Standard cruise ship SOP)'}
 Reference Phrases: ${phrasesTxt || 'N/A'}
@@ -965,7 +1008,12 @@ api.post('/interview/evaluate', requireAuth, aiLimiter, async (req, res) => {
   const rawTranscriptIn = String(b.clientTranscript || '').trim();
   const isFollowUp = Boolean(b.isFollowUp);
   const parentQuestion = String(b.parentQuestion || '').trim().slice(0, 600);
+  const whyAskedId = String(b.whyAskedId || '').trim().slice(0, 260);
   const rawAudio = typeof b.audioBase64 === 'string' ? b.audioBase64.replace(/^data:[^;]+;base64,/, '').trim() : '';
+  const savedUserCv = readSavedUserCv(req.user.username);
+  const cvContext = savedUserCv && savedUserCv.review
+    ? cvSkill.buildCvInterviewContext(savedUserCv.review, whyAskedId)
+    : '';
 
   if (!question) return res.status(400).json({ ok:false, error:'Missing interview question.' });
   if (!rawAudio && !rawTranscriptIn) {
@@ -1054,7 +1102,7 @@ api.post('/interview/evaluate', requireAuth, aiLimiter, async (req, res) => {
 
       // Step 2: Multimodal direct audio (/v1/chat/completions with input_audio) — single-pass transcription + evaluation
       if (!isRealSpokenTranscript(bestTranscript)) {
-        const { sys, usr } = buildEvalPrompts({ role, category, question, expectedSteps, usefulPhrases, durationSec, transcriptOnly:'', isFollowUp, parentQuestion });
+        const { sys, usr } = buildEvalPrompts({ role, category, question, expectedSteps, usefulPhrases, durationSec, transcriptOnly:'', isFollowUp, parentQuestion, cvContext });
         const mmMessages = [
           { role:'system', content:sys },
           { role:'user', content:[
@@ -1102,7 +1150,7 @@ api.post('/interview/evaluate', requireAuth, aiLimiter, async (req, res) => {
     }
 
     // Step 3: Transcript-based evaluation (with automatic model failover if primary combo returns 503/404)
-    const { sys, usr } = buildEvalPrompts({ role, category, question, expectedSteps, usefulPhrases, durationSec, transcriptOnly:bestTranscript, isFollowUp, parentQuestion });
+    const { sys, usr } = buildEvalPrompts({ role, category, question, expectedSteps, usefulPhrases, durationSec, transcriptOnly:bestTranscript, isFollowUp, parentQuestion, cvContext });
     const fallbackTextModels = await getAudioModels(cfg).catch(() => []);
     const textCandidates = [...new Set([cfg.model, 'ag/gemini-4-hydrogen-low', 'ag/gemini-4-carbon-low', ...fallbackTextModels.slice(0, 2)].filter(Boolean))].slice(0, 3);
     let out = null, lastChatErr = null;
@@ -1133,6 +1181,128 @@ api.post('/interview/evaluate', requireAuth, aiLimiter, async (req, res) => {
     });
   }
 });
+/* ---------- Cruise Ship AI CV Review & CV-to-Interview API ---------- */
+api.get('/cv', requireAuth, (req, res) => {
+  res.json({ ok:true, cv:readSavedUserCv(req.user.username) });
+});
+
+api.delete('/cv', requireAuth, (req, res) => {
+  deleteCvStmt.run(req.user.username);
+  res.json({ ok:true });
+});
+
+api.post('/cv/extract', requireAuth, (req, res) => {
+  const b = req.body || {};
+  const fileName = String(b.fileName || '').trim().slice(0, 140);
+  const mimeType = String(b.mimeType || '').trim().slice(0, 100);
+  const rawB64 = typeof b.fileBase64 === 'string' ? b.fileBase64.replace(/^data:[^;]+;base64,/, '').trim() : '';
+  if (!rawB64) return res.status(400).json({ ok:false, error:'Missing file data.' });
+  const buf = Buffer.from(rawB64, 'base64');
+  if (buf.length > 8 * 1024 * 1024) return res.status(413).json({ ok:false, error:'File CV terlalu besar (maksimal 8 MB).' });
+  const text = cvSkill.extractTextFromFileBuffer(buf, fileName, mimeType).slice(0, 18000);
+  const wc = wordCount(text);
+  res.json({ ok:true, text, wordCount:wc, needsVision:wc < 25 });
+});
+
+api.post('/cv/review', requireAuth, aiLimiter, async (req, res) => {
+  const b = req.body || {};
+  const isAdmin = Boolean(req.user && req.user.isAdmin);
+  const limits = getQuotaSettings();
+  const allowedRoles = ['Galley Steward', 'Storekeeper', 'Laundry'];
+  const reqRole = String(b.targetRole || req.user.profile?.role || 'Galley Steward').trim();
+  const targetRole = allowedRoles.includes(reqRole) ? reqRole : 'Galley Steward';
+  const fileName = String(b.fileName || '').trim().slice(0, 140);
+  let cvText = String(b.cvText || '').trim().slice(0, 18000);
+
+  if (!cvText && typeof b.fileBase64 === 'string' && b.fileBase64.trim()) {
+    const rawB64 = b.fileBase64.replace(/^data:[^;]+;base64,/, '').trim();
+    const buf = Buffer.from(rawB64, 'base64');
+    if (buf.length <= 8 * 1024 * 1024) {
+      cvText = cvSkill.extractTextFromFileBuffer(buf, fileName, String(b.mimeType || '')).slice(0, 18000);
+    }
+  }
+
+  const imageDataUrls = Array.isArray(b.imageDataUrls)
+    ? b.imageDataUrls.filter(u => typeof u === 'string' && /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(u) && u.length < 4 * 1024 * 1024).slice(0, 2)
+    : [];
+
+  if (wordCount(cvText) < 12 && !imageDataUrls.length) {
+    return res.status(400).json({
+      ok:false,
+      error:'Isi CV terlalu pendek atau teks tidak terbaca dari file. Tempel (paste) teks CV minimal beberapa baris pengalaman/keahlian, atau unggah foto/gambar CV yang jelas.'
+    });
+  }
+
+  const preAudit = cvSkill.analyzeCvSignals(cvText, targetRole);
+  const saveAndRespond = (mode, usedModel, review, quotaExhausted = false) => {
+    const finalText = (cvText || review.extractedCvText || '').slice(0, 18000);
+    upsertCvStmt.run(req.user.username, targetRole, fileName, finalText, mode, JSON.stringify(review));
+    return res.json({
+      ok:true, mode, quotaExhausted,
+      model: mode === 'local-skill' ? 'Cruise Recruiter CV Skill (Offline)' : (isAdmin ? usedModel : 'AI Cruise Recruiter'),
+      quota: getUserQuotaSummary(req.user),
+      cv: readSavedUserCv(req.user.username)
+    });
+  };
+
+  if (!isAdmin) {
+    const quotaNow = getUserQuotaSummary(req.user);
+    if (quotaNow.evalUsed >= limits.dailyEvalLimit) {
+      if (limits.quotaFallback === 'strict_block') {
+        return res.status(429).json({
+          ok:false, quotaExceeded:true, quota:quotaNow,
+          error:`Kuota evaluasi AI harian Anda (${limits.dailyEvalLimit}x/hari) sudah terpakai hari ini. Kuota akan di-reset pukul 00:00.`
+        });
+      }
+      if (wordCount(cvText) >= 12) {
+        const localRev = cvSkill.reviewCvLocally({ cvText, targetRole, candidateName:req.user.name, preAudit });
+        return saveAndRespond('local-skill', 'Offline Cruise CV Skill', localRev, true);
+      }
+      return res.status(429).json({
+        ok:false, quotaExceeded:true, quota:quotaNow,
+        error:'Kuota AI harian sudah penuh untuk membaca gambar CV. Tempel teks CV Anda agar tetap dapat di-review oleh Cruise Recruiter CV Skill (0 token AI).'
+      });
+    }
+  }
+
+  const cfg = getAiConfig();
+  const { sys, usr } = cvSkill.buildCvReviewPrompts({
+    cvText, targetRole, candidateName:req.user.name, preAudit, hasImages:imageDataUrls.length > 0
+  });
+  const userContent = imageDataUrls.length
+    ? [{ type:'text', text:usr }, ...imageDataUrls.map(url => ({ type:'image_url', image_url:{ url } }))]
+    : usr;
+
+  const mmModels = await getAudioModels(cfg).catch(() => []);
+  const modelList = imageDataUrls.length
+    ? [...new Set(['ag/gemini-4-hydrogen-low', 'ag/gemini-4-carbon-low', cfg.sttModel, cfg.model, ...mmModels.slice(0, 2)].filter(m => m && !/^cx\//i.test(m)))].slice(0, 4)
+    : [...new Set([cfg.model, 'ag/gemini-4-hydrogen-low', 'ag/gemini-4-carbon-low', ...mmModels.slice(0, 2)].filter(Boolean))].slice(0, 3);
+
+  let lastErr = null;
+  for (const m of modelList) {
+    try {
+      const out = await call9RouterChat(cfg, m, [{ role:'system', content:sys }, { role:'user', content:userContent }]);
+      const review = cvSkill.normalizeCvReviewJson(out.content, { cvText, targetRole, candidateName:req.user.name, preAudit });
+      if (!isAdmin) incEvalStmt.run(req.user.username, todayKey());
+      return saveAndRespond('ai-recruiter', out.usedModel, review, false);
+    } catch (err) {
+      lastErr = err;
+      if ((err.status === 401 || err.status === 403) && !cvText) break;
+    }
+  }
+
+  if (wordCount(cvText) >= 12) {
+    const localRev = cvSkill.reviewCvLocally({ cvText, targetRole, candidateName:req.user.name, preAudit });
+    return saveAndRespond('local-skill', 'Offline Cruise CV Skill', localRev, false);
+  }
+  return res.status(lastErr && (lastErr.status === 401 || lastErr.status === 403) ? 401 : 502).json({
+    ok:false,
+    error: isAdmin
+      ? `Gagal membaca gambar CV lewat 9Router (${lastErr ? lastErr.message : 'Vision unavailable'}). Pastikan 9Router aktif atau tempel teks CV.`
+      : 'Layanan pembaca gambar AI sedang sibuk. Silakan tempel (paste) teks CV Anda pada kotak teks di bawah untuk langsung di-review.'
+  });
+});
+
 app.use('/api', api);
 
 /* ---------- Static frontend ---------- */

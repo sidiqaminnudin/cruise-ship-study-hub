@@ -389,6 +389,13 @@ button{-webkit-tap-highlight-color:transparent}
 .spin-dot{display:inline-block;width:16px;height:16px;border:2.5px solid var(--track);border-top-color:var(--accent);border-radius:50%;animation:ivspin .8s linear infinite}
 @keyframes ivspin{to{transform:rotate(360deg)}}
 
+/* CV Review & CV-to-Interview */
+.cv-dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:var(--s3) var(--s2);border-radius:var(--radius);border:2px dashed var(--border);background:var(--surface-2);cursor:pointer;transition:border-color .15s,background-color .15s}
+.cv-dropzone:hover,.cv-dropzone.is-drag{border-color:var(--accent);background:var(--accent-tint)}
+.cv-upgrade{padding:12px;border-radius:var(--radius-sm);background:var(--surface-2);border:1px solid var(--border);display:flex;flex-direction:column;gap:6px}
+.cv-q-card{padding:var(--s2);border-radius:var(--radius);background:var(--surface-2);border:1px solid var(--border);border-left:4px solid var(--accent);display:flex;flex-direction:column;gap:10px}
+@media (min-width:900px){.cv-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);align-items:start}}
+
 /* Exam result */
 .result-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s2)}
 .result-hero .ring{--p:80}
@@ -475,6 +482,9 @@ button{-webkit-tap-highlight-color:transparent}
     <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.1A10.5 10.5 0 0 1 12 5c6 0 9.5 7 9.5 7a16.8 16.8 0 0 1-3.2 4.3"/><path d="M6.2 6.2C3.9 7.8 2.5 12 2.5 12a16.9 16.9 0 0 0 9.5 7c1.4 0 2.7-.3 3.9-.8"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
   </defs>
 </svg>
 <div class="app is-onboarding" id="app">
@@ -644,6 +654,14 @@ button{-webkit-tap-highlight-color:transparent}
         <button class="card tile" data-go="kuis"><span class="icon-tile is-success"><svg class="icon"><use href="#i-target"/></svg></span><span><strong>Quiz</strong><br><span class="t-small t-muted js-quiz-tile">22 questions</span></span></button>
         <button class="card tile" data-go="interview"><span class="icon-tile is-warning"><svg class="icon"><use href="#i-mic"/></svg></span><span><strong>Interview</strong><br><span class="t-small t-muted js-iv-tile">2-min · 11 questions</span></span></button>
       </div>
+      <button class="card card-link" type="button" data-go="cv" id="home-cv-card" style="margin-top:var(--s2)">
+        <span class="icon-tile is-primary"><svg class="icon"><use href="#i-file"/></svg></span>
+        <span class="grow">
+          <span class="row row-sm wrap"><strong>AI CV Review → Interview</strong><span class="badge badge-additional js-home-cv-badge">Cruise Skill</span></span>
+          <span class="t-small t-muted js-home-cv-sub" style="display:block;margin-top:2px">Upload or paste your CV for realistic Cruise Agency review &amp; personal interview questions</span>
+        </span>
+        <svg class="icon icon-sm t-muted"><use href="#i-chev-right"/></svg>
+      </button>
     </section>
 
     <section class="section" aria-labelledby="t-progress">
@@ -896,14 +914,19 @@ button{-webkit-tap-highlight-color:transparent}
     <span class="badge badge-primary" id="iv-quota-pill" title="Remaining daily AI interview evaluations" hidden>AI Quota: —</span>
     <button class="icon-btn is-outline" data-go="pengaturan" aria-label="Interview &amp; App Settings" title="Interview &amp; Voice Settings"><svg class="icon"><use href="#i-settings"/></svg></button>
   </header>
+  <div class="segmented" role="tablist" aria-label="Interview and CV mode" style="margin-bottom:var(--s2)">
+    <button class="tab" role="tab" aria-selected="true" type="button">Interview Simulator</button>
+    <button class="tab" role="tab" aria-selected="false" type="button" data-go="cv">AI CV Review <span class="js-cv-tab-pill"></span></button>
+  </div>
 
-  <div class="card stack stack-sm section" id="iv-bank-card" style="padding:12px var(--s2)">
+  <div class="card stack stack-sm section" id="iv-bank-card" style="padding:12px var(--s2);margin-top:0">
     <div class="row between wrap" style="gap:10px">
       <div class="row row-sm wrap">
         <span class="badge badge-success" id="iv-mastery-pill">0/38 Hire-Ready</span>
         <span class="t-small t-muted" id="iv-count">38 role questions</span>
       </div>
       <div class="row wrap" style="gap:8px">
+        <button class="iv-chip" type="button" id="iv-mycv-chip" aria-pressed="false" title="Practice questions generated from your CV"><svg class="icon icon-xs"><use href="#i-file"/></svg><span id="iv-mycv-chip-lbl">+ Review CV</span></button>
         <button class="btn btn-ghost btn-sm" type="button" id="iv-filter-toggle" aria-expanded="false" aria-controls="iv-filter-panel"><svg class="icon icon-sm"><use href="#i-list"/></svg><span id="iv-filter-toggle-lbl">Filter</span></button>
         <button class="btn btn-primary btn-sm" type="button" id="iv-start-mock-btn"><svg class="icon icon-sm"><use href="#i-flag"/></svg><span>Start 5-Q Mock</span></button>
       </div>
@@ -919,6 +942,7 @@ button{-webkit-tap-highlight-color:transparent}
       </select>
       <select class="iv-select" id="iv-cat-filter" aria-label="Filter interview questions by interview stage">
         <option value="all">Stage: All topics</option>
+        <option value="cv" id="iv-opt-cv-cat">Stage: From My CV (0)</option>
         <option value="hr">HR, Attitude &amp; Ship Life</option>
         <option value="sop">Technical &amp; USPH SOP</option>
         <option value="scenario">Scenario, Guest &amp; Emergency</option>
@@ -1139,6 +1163,10 @@ button{-webkit-tap-highlight-color:transparent}
         <p class="t-small t-muted" style="margin:0">Hidden so you can focus and answer in your own words first — tap <strong>Show Hint</strong> only if you get stuck.</p>
       </div>
       <div class="stack" id="iv-hints-content" hidden>
+        <div class="card stack stack-sm" id="iv-cv-why-card" style="background:var(--accent-tint);border-color:var(--accent)" hidden>
+          <div class="row row-sm"><svg class="icon icon-sm" style="color:var(--accent-text)"><use href="#i-file"/></svg><strong class="t-small" style="color:var(--accent-text)">Recruiter CV Focus</strong></div>
+          <p class="t-small" id="iv-cv-why-txt" style="margin:0"></p>
+        </div>
         <div class="card stack">
           <div class="row between wrap" style="gap:8px">
             <h2>Answer steps</h2>
@@ -1166,6 +1194,74 @@ button{-webkit-tap-highlight-color:transparent}
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ================= SCREEN: AI CV REVIEW ================= -->
+<section class="screen" id="screen-cv" data-screen="cv" data-nav-group="interview" aria-labelledby="t-cv">
+  <header class="topbar">
+    <h1 id="t-cv" tabindex="-1">AI CV Review</h1>
+    <span class="badge badge-primary" id="cv-quota-pill" hidden>AI Quota: —</span>
+    <button class="icon-btn is-outline" data-go="pengaturan" aria-label="Settings"><svg class="icon"><use href="#i-settings"/></svg></button>
+  </header>
+  <div class="segmented" role="tablist" aria-label="Interview and CV mode" style="margin-bottom:var(--s2)">
+    <button class="tab" role="tab" aria-selected="false" type="button" data-go="interview">Interview Simulator</button>
+    <button class="tab" role="tab" aria-selected="true" type="button">AI CV Review <span class="js-cv-tab-pill"></span></button>
+  </div>
+
+  <div class="stack">
+    <div class="card card-lg stack" id="cv-input-card">
+      <div class="row between wrap" style="gap:10px">
+        <div class="stack stack-sm" style="gap:2px">
+          <div class="row row-sm wrap">
+            <h2>Cruise Manning Agency &amp; Principal CV Audit</h2>
+            <span class="badge badge-additional"><svg class="icon"><use href="#i-sparkle"/></svg>Cruise Recruiter Skill</span>
+          </div>
+          <p class="t-small t-muted">Evaluates English readiness, USPH/STCW keywords, operational volume, and generates custom questions for your Interview Simulator.</p>
+        </div>
+        <div class="row wrap" style="gap:8px">
+          <select class="iv-select" id="cv-role-select" aria-label="Target cruise ship role">
+            <option value="Galley Steward">Target: Galley Steward</option>
+            <option value="Storekeeper">Target: Storekeeper</option>
+            <option value="Laundry">Target: Laundry</option>
+          </select>
+          <button class="btn btn-ghost btn-sm" type="button" id="cv-sample-btn">Load sample CV</button>
+          <button class="btn btn-danger btn-sm" type="button" id="cv-clear-btn" hidden><svg class="icon icon-sm"><use href="#i-trash"/></svg>Clear CV</button>
+        </div>
+      </div>
+
+      <label class="cv-dropzone" id="cv-dropzone" for="cv-file-input">
+        <span class="icon-tile is-primary" style="width:44px;height:44px"><svg class="icon icon-sm"><use href="#i-upload"/></svg></span>
+        <strong>Upload CV File or Photo (.PDF, .DOCX, .TXT, .JPG, .PNG)</strong>
+        <span class="t-small t-muted" id="cv-file-status">Tap to choose file or drag &amp; drop here — or paste your CV text below</span>
+        <input type="file" id="cv-file-input" accept=".pdf,.docx,.txt,.png,.jpg,.jpeg,.webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/*" hidden>
+      </label>
+
+      <div class="stack stack-sm">
+        <div class="row between wrap" style="gap:8px">
+          <label class="auth-label" for="cv-text-input">CV Content <span class="t-small t-muted" id="cv-word-count">(0 words)</span></label>
+          <span class="t-small t-muted" id="cv-vision-badge" hidden>Visual CV image attached for AI Vision</span>
+        </div>
+        <textarea class="iv-textarea" id="cv-text-input" rows="7" style="min-height:150px" placeholder="Paste your CV text here (work experience, dates, daily volume, skills, certificates like Passport / BST STCW), or upload a file above..."></textarea>
+      </div>
+
+      <div class="auth-error" id="cv-error-box" hidden></div>
+
+      <div class="row between wrap" style="gap:10px">
+        <span class="t-small t-muted">Generated CV questions will automatically unlock in <strong>Interview</strong> &amp; <strong>5-Q Mock</strong>.</span>
+        <button class="btn btn-primary" type="button" id="cv-submit-btn"><svg class="icon icon-sm"><use href="#i-sparkle"/></svg><span>Review CV &amp; Generate Interview Qs</span></button>
+      </div>
+    </div>
+
+    <div class="card card-lg row" id="cv-loading-card" style="gap:12px" hidden>
+      <span class="spin-dot" aria-hidden="true"></span>
+      <div>
+        <strong id="cv-loading-title">AI Cruise Recruiter is auditing your CV…</strong>
+        <p class="t-small t-muted" id="cv-loading-sub">Checking English standard, USPH/STCW keywords, timeline gaps, and crafting personal interview questions.</p>
+      </div>
+    </div>
+
+    <div class="stack" id="cv-result-wrap" hidden></div>
   </div>
 </section>
 
@@ -1678,7 +1774,7 @@ const Auth = (() => {
   });
 
   /* --- 2. Screen navigation --- */
-  const navMap = { home:'home', materi:'materi', flashcard:'latihan', kuis:'latihan', interview:'interview', ujian:'ujian', pengaturan:'pengaturan' };
+  const navMap = { home:'home', materi:'materi', flashcard:'latihan', kuis:'latihan', interview:'interview', cv:'interview', ujian:'ujian', pengaturan:'pengaturan' };
   let currentScreen = 'auth';
   let needsOnboarding = false;
 
@@ -1688,8 +1784,12 @@ const Auth = (() => {
     // Guard: auth required, onboarding for new accounts
     if (name !== 'auth' && !Auth.currentUser()) { go('auth', false); return; }
     if (name !== 'auth' && needsOnboarding && name !== 'onboarding') { go('onboarding', false); return; }
-    if (currentScreen === 'interview' && name !== 'interview') { pauseTimer(); if (typeof stopIvMedia === 'function') stopIvMedia(); }
-    if ((name === 'interview' || name === 'pengaturan') && typeof refreshAiStatus === 'function') refreshAiStatus();
+    if ((currentScreen === 'interview' || currentScreen === 'cv') && name !== currentScreen) {
+      if (currentScreen === 'interview') pauseTimer();
+      if (typeof stopIvMedia === 'function') stopIvMedia();
+    }
+    if ((name === 'interview' || name === 'cv' || name === 'pengaturan') && typeof refreshAiStatus === 'function') refreshAiStatus();
+    if (name === 'cv' && savedCvData && typeof renderCvReviewReport === 'function') renderCvReviewReport(savedCvData);
     currentScreen = name;
     $$('.screen').forEach(s => s.classList.toggle('is-active', s === target));
     app.classList.toggle('is-onboarding', name === 'auth' || name === 'onboarding');
@@ -2373,6 +2473,8 @@ const Auth = (() => {
     if (qzOpt) qzOpt.textContent = `My role Exam (General + ${role})`;
     const ivOpt = $('#iv-opt-myrole');
     if (ivOpt) ivOpt.textContent = `My role (General + ${role})`;
+    const cvRoleSel = $('#cv-role-select');
+    if (cvRoleSel && (!savedCvData || !savedCvData.review)) cvRoleSel.value = role;
     showRolePanel(role);
     updateProgressUI();
     if (changed && typeof clearJustFinishedExam === 'function') clearJustFinishedExam();
@@ -3047,6 +3149,51 @@ const Auth = (() => {
     { role:'Laundry', cat:'F&B Linen · Wine, Lipstick & Banquet Tablecloths', q:'How do you treat and finish fine-dining tablecloths and cloth napkins stained with red wine, coffee, lipstick, and candle wax?', steps:['Separate colored napkins from white banquet tablecloths so dyes never bleed, and pre-treat heavy lipstick/wax/grease on the spotting board before washing.','Run an enzymatic/alkali + appropriate bleach (chlorine for whites, oxygen bleach for colored napkins) wash cycle at high temperature (60–80 °C) to lift wine, tannin, and food grease.','Feed damp flat tablecloths straight and square into the flatwork mangler for a crisp, wrinkle-free finish with zero scorch or belt marks.'], phrases:['“We separate colored F&B napkins from white tablecloths, use oxygen bleach on colors, and feed cloths square into the mangler for a crisp restaurant finish.”'] },
     { role:'Laundry', cat:'Machinery · Washer Vibration or Water Leak', q:'Mid-spin, an industrial washer-extractor starts banging loudly with severe vibration or leaking soapy water onto the deck. What do you do?', steps:['Press the Emergency Stop button immediately — never try to open or touch the door while the drum is still spinning or holding hot water.','Place Wet Floor caution signs around any soapy water leak so coworkers do not slip near electrical panels.','Report immediately to the Laundry Master and Ship Laundry Engineer, apply Lockout/Tagout (LOTO) before inspection, and redistribute tangled linen once cleared.'], phrases:['“If a washer vibrates violently or leaks, I hit Emergency Stop right away, put up wet-floor signs, and call the Laundry Master and Engineer.”','“I never try to open a washer door until the drum stops completely and water is safely drained.”'] }
   ];
+  let savedCvData = null;
+  function getCvPrompts(filterVal = 'all') {
+    const qs = Array.isArray(savedCvData?.review?.interviewQuestions) ? savedCvData.review.interviewQuestions : [];
+    const cvRole = savedCvData?.targetRole || activeRole;
+    return qs
+      .map((q, i) => ({
+        id: q.id || `cvq-${i + 1}`,
+        role: q.role || cvRole,
+        cat: q.cat || 'CV · Work Experience',
+        q: q.q || '',
+        whyAskedId: q.whyAskedId || '',
+        steps: Array.isArray(q.steps) && q.steps.length ? q.steps : ['Connect your real CV experience directly to shipboard safety and USPH standards.'],
+        phrases: Array.isArray(q.phrases) && q.phrases.length ? q.phrases : ['“Based on my work experience on my CV, I always follow strict safety and sanitation SOPs.”'],
+        cvBased: true
+      }))
+      .filter(p => p.q && (filterVal === 'all' || filterVal === 'my-role' || p.role === filterVal));
+  }
+  function syncCvBadges() {
+    const cvQs = getCvPrompts('all');
+    const rev = savedCvData?.review || null;
+    $$('.js-cv-tab-pill').forEach(el => {
+      el.textContent = rev ? `(${rev.overallScore}%)` : '';
+    });
+    const optCv = $('#iv-opt-cv-cat');
+    if (optCv) optCv.textContent = `Stage: From My CV (${cvQs.length})`;
+    const chip = $('#iv-mycv-chip'), chipLbl = $('#iv-mycv-chip-lbl');
+    if (chip && chipLbl) {
+      chipLbl.textContent = cvQs.length ? `My CV (${cvQs.length})` : '+ Review CV';
+      chip.setAttribute('aria-pressed', String(Boolean(cvQs.length && ivCatFilter === 'cv')));
+    }
+    const hBadge = $('.js-home-cv-badge'), hSub = $('.js-home-cv-sub');
+    if (hBadge && hSub) {
+      if (rev) {
+        const cls = rev.overallScore >= 75 ? 'badge-success' : (rev.overallScore >= 52 ? 'badge-check' : 'badge-error');
+        hBadge.className = `badge ${cls} js-home-cv-badge`;
+        hBadge.textContent = `CV ${rev.overallScore}%`;
+        hSub.textContent = `${savedCvData.targetRole} · ${cvQs.length} personal CV questions active in Interview & 5-Q Mock`;
+      } else {
+        hBadge.className = 'badge badge-additional js-home-cv-badge';
+        hBadge.textContent = 'Cruise Skill';
+        hSub.textContent = 'Upload or paste your CV for realistic Cruise Agency review & personal interview questions';
+      }
+    }
+  }
+
   let ivIdx = 0;
   let ivFilter = 'my-role';
   let ivCatFilter = 'all';
@@ -3065,7 +3212,8 @@ const Auth = (() => {
     return Boolean(r && (r.verdict === 'LAYAK' || Number(r.best) >= 75));
   }
   function ivRoleStats(role = activeRole) {
-    const pool = prompts.filter(p => p.role === 'General' || p.role === role);
+    const cvPool = getCvPrompts('all').filter(p => p.role === role || savedCvData?.targetRole === role);
+    const pool = [...cvPool, ...prompts.filter(p => p.role === 'General' || p.role === role)];
     const mastered = pool.filter(isIvMastered).length;
     const practiced = pool.filter(p => Boolean(getIvRecord(p))).length;
     const sessions = (Array.isArray(prog.ivSessions) ? prog.ivSessions : []).filter(s => !s.role || s.role === role);
@@ -3828,6 +3976,7 @@ const Auth = (() => {
         body:JSON.stringify({
           question: lastFollowUpQ, parentQuestion: p.q, isFollowUp: true,
           role: p.role, category: p.cat, expectedSteps: p.steps, usefulPhrases: p.phrases,
+          whyAskedId: p.whyAskedId || '',
           audioBase64: audioPack.base64, mimeType: audioPack.mimeType,
           durationSec: useTyped ? 0 : fuDurationSec,
           clientTranscript: transcriptToSend
@@ -3926,6 +4075,7 @@ const Auth = (() => {
         body:JSON.stringify({
           question: p.q, role: p.role, category: p.cat,
           expectedSteps: p.steps, usefulPhrases: p.phrases,
+          whyAskedId: p.whyAskedId || '',
           audioBase64: audioPack.base64, mimeType: audioPack.mimeType,
           durationSec: useTyped ? 0 : recDurationSec,
           clientTranscript: initialTranscript
@@ -4059,6 +4209,7 @@ const Auth = (() => {
     return a;
   }
   function promptStage(p) {
+    if (p && p.cvBased) return 'cv';
     const c = `${p.cat || ''} ${p.q || ''}`;
     if (/Emergency|Fire|Scenario|Complaint|Recovery|Broken|Spill|Overboard|Discolored|Breakdown|Vibration|Leak|Without Requisition|Lost Passenger|Valuables|Pocket|Pest Sighting/i.test(c)) return 'scenario';
     if (p.role === 'General' || /Intro|Motivation|HR|Crew Living|Attitude|Behavioral|Communication|Career|Family|Teamwork/i.test(p.cat || '')) return 'hr';
@@ -4074,6 +4225,7 @@ const Auth = (() => {
       }
       return null;
     };
+    const cvQs = prioritize(getCvPrompts('all'));
     const intros = prioritize(prompts.filter(p => p.role === 'General' && /Intro|Motivation/i.test(p.cat)));
     const shipLife = prioritize(prompts.filter(p => p.role === 'General' && !/Intro|Motivation/i.test(p.cat)));
     const roleSop = prioritize(prompts.filter(p => p.role === role && promptStage(p) === 'sop'));
@@ -4082,18 +4234,19 @@ const Auth = (() => {
     const closers = prioritize(prompts.filter(p => (p.role === 'General' || p.role === role) && promptStage(p) === 'scenario'));
 
     const deck = [];
-    const q1 = take(intros) || take(shipLife);
+    // When a CV has been reviewed, open the 5-Q Mock with 1-2 questions directly from the candidate's CV (just like real agency/principal screening)
+    const q1 = take(cvQs) || take(intros) || take(shipLife);
     if (q1) deck.push(q1);
-    const q2 = take(shipLife) || take(roleSop);
+    const q2 = (cvQs.length >= 3 ? take(cvQs) : null) || take(shipLife) || take(intros) || take(roleSop);
     if (q2) deck.push(q2);
     const q3 = take(roleSop) || take(roleAll);
     if (q3) deck.push(q3);
-    const q4 = take(roleSop) || take(roleScen) || take(roleAll);
+    const q4 = take(roleSop) || take(roleScen) || take(roleAll) || take(shipLife);
     if (q4) deck.push(q4);
     const q5 = take(roleScen) || take(closers) || take(roleAll) || take(shipLife);
     if (q5 && deck.length < 5) deck.push(q5);
     while (deck.length < 5) {
-      const extra = take(roleAll) || take(shipLife);
+      const extra = take(cvQs) || take(roleAll) || take(shipLife);
       if (!extra) break;
       deck.push(extra);
     }
@@ -4218,7 +4371,16 @@ const Auth = (() => {
       ? `Mock Q${ivMock.step + 1} of ${ivMock.deck.length}`
       : `Question ${ivIdx + 1} of ${ivView.length}`;
     paintQuestionMasteryBadge(p);
-    $('.js-iv-cat').textContent = `${p.role} · ${p.cat}`;
+    const catEl = $('.js-iv-cat');
+    if (catEl) {
+      catEl.className = `badge ${p.cvBased ? 'badge-additional' : 'badge-neutral'} js-iv-cat`;
+      catEl.textContent = p.cvBased ? `From Your CV · ${String(p.cat || '').replace(/^CV\s*·\s*/i, '')}` : `${p.role} · ${p.cat}`;
+    }
+    const whyCard = $('#iv-cv-why-card'), whyTxt = $('#iv-cv-why-txt');
+    if (whyCard && whyTxt) {
+      whyCard.hidden = !(p.cvBased && p.whyAskedId);
+      whyTxt.textContent = p.whyAskedId || '';
+    }
     $('.js-iv-q').textContent = p.q;
     $('.js-iv-steps').innerHTML = p.steps.map(s => `<li>${s}</li>`).join('');
     $('.js-iv-phrases').innerHTML = p.phrases.map((s, idx) =>
@@ -4230,11 +4392,15 @@ const Auth = (() => {
   function applyIvFilter(val, doShuffle = false) {
     if (ivMock.active) exitMockInterview(false);
     ivFilter = val || 'my-role';
+    const cvPool = getCvPrompts(ivFilter);
+    if (ivCatFilter === 'cv' && !getCvPrompts('all').length) ivCatFilter = 'all';
     const sel = $('#iv-filter');
     if (sel && sel.value !== ivFilter) sel.value = ivFilter;
     const catSel = $('#iv-cat-filter');
     if (catSel && catSel.value !== ivCatFilter) catSel.value = ivCatFilter;
-    const rolePool = prompts.filter(p => roleMatchesFilter(p.role, ivFilter));
+    const rolePool = ivCatFilter === 'cv'
+      ? getCvPrompts('all')
+      : [...cvPool, ...prompts.filter(p => roleMatchesFilter(p.role, ivFilter))];
     const stagePool = ivCatFilter === 'all' ? rolePool : rolePool.filter(p => promptStage(p) === ivCatFilter);
     const basePool = stagePool.length ? stagePool : rolePool;
     let filtered = ivUnmasteredOnly ? basePool.filter(p => !isIvMastered(p)) : basePool.slice();
@@ -4250,12 +4416,19 @@ const Auth = (() => {
     const activeFilters = (ivFilter !== 'my-role' ? 1 : 0) + (ivCatFilter !== 'all' ? 1 : 0) + (ivUnmasteredOnly ? 1 : 0);
     const fLbl = $('#iv-filter-toggle-lbl');
     if (fLbl) fLbl.textContent = activeFilters ? `Filter (${activeFilters})` : 'Filter';
-    $('#iv-count').textContent = ivView.length === rolePool.length
-      ? `${ivView.length} role questions${note}`
-      : `${ivView.length} of ${rolePool.length} questions${note}`;
+    $('#iv-count').textContent = ivCatFilter === 'cv'
+      ? `${ivView.length} personal CV questions${note}`
+      : (ivView.length === rolePool.length ? `${ivView.length} role questions${note}` : `${ivView.length} of ${rolePool.length} questions${note}`);
+    syncCvBadges();
     syncIvTile();
     renderPrompt(false);
   }
+  $('#iv-mycv-chip')?.addEventListener('click', () => {
+    const cvQs = getCvPrompts('all');
+    if (!cvQs.length) { go('cv'); return; }
+    ivCatFilter = ivCatFilter === 'cv' ? 'all' : 'cv';
+    applyIvFilter(ivFilter);
+  });
   $('#iv-filter').addEventListener('change', e => applyIvFilter(e.target.value));
   $('#iv-cat-filter')?.addEventListener('change', e => { ivCatFilter = e.target.value || 'all'; applyIvFilter(ivFilter); });
   $('#iv-unmastered')?.addEventListener('click', e => {
@@ -4267,6 +4440,434 @@ const Auth = (() => {
   $('.js-iv-prev').addEventListener('click', () => { ivIdx = (ivIdx - 1 + ivView.length) % ivView.length; renderPrompt(true); });
   $('.js-iv-next').addEventListener('click', () => { ivIdx = (ivIdx + 1) % ivView.length; renderPrompt(true); });
   applyIvFilter(ivFilter);
+
+  /* --- 6d. AI CV Review & CV-to-Interview Controller --- */
+  let cvPendingImages = [];
+  let cvPendingFileName = '';
+  const SAMPLE_CVS = {
+    'Galley Steward': `ANDI PRATAMA
+Jakarta, Indonesia | +62 812-0000-1111 | andi.steward@email.com
+
+SUMMARY
+Hardworking kitchen steward with experience in hotel and restaurant back-of-house cleaning, dishwashing, and daily sanitation. Ready to work long shifts in an international team.
+
+WORK EXPERIENCE
+Kitchen Steward — Hotel Santika Premiere (Jan 2023 – Dec 2024)
+- Operated commercial dishwashing machine and 3-sink potwash area for daily restaurant and banquet service.
+- Cleaned kitchen floors, prep tables, exhaust hoods, and garbage bins during night shift.
+- Used PPE gloves, apron, safety shoes, and chemical sanitizer safely.
+
+Kitchen Helper — Resto Nusantara Bistro (Mar 2021 – Nov 2022)
+- Assisted chefs with basic vegetable prep, dishwashing, and keeping kitchen storage neat.
+
+CERTIFICATES & DOCUMENTS
+- Passport (Valid until 2029)
+- Basic Safety Training (BST / STCW) — In Progress`,
+    'Storekeeper': `RIZKY SAPUTRA
+Surabaya, Indonesia | +62 813-2222-3333 | rizky.store@email.com
+
+SUMMARY
+Detail-oriented warehouse and F&B receiving staff experienced in stock checking, FIFO rotation, and Excel inventory tracking. Physically fit for heavy manual handling.
+
+WORK EXPERIENCE
+F&B Receiving & Storeroom Clerk — Mercure City Hotel (Feb 2022 – Present)
+- Checked incoming food, beverage, and dry goods against Purchase Orders and supplier invoices.
+- Arranged dry store, chiller, and freezer shelves using FIFO and expiry date checks.
+- Conducted monthly physical stocktaking and recorded daily requisitions in Excel.
+
+Warehouse Staff — PT Indofood Distribution Center (Jun 2020 – Dec 2021)
+- Operated hand pallet jack, loaded boxes safely, and kept warehouse aisles clean.
+
+CERTIFICATES & DOCUMENTS
+- Valid Passport & Seaman Book
+- STCW Basic Safety Training (BST)`,
+    'Laundry': `DEWI LESTARI
+Denpasar, Bali | +62 815-4444-5555 | dewi.laundry@email.com
+
+SUMMARY
+Experienced hotel laundry attendant skilled in linen sorting, industrial washing/drying, flatwork mangler, and guest garment pressing.
+
+WORK EXPERIENCE
+Laundry & Valet Attendant — The Trans Resort Bali (Apr 2022 – Present)
+- Sorted hotel sheets, pool towels, F&B tablecloths, and guest valet clothes by fabric, color, and stain level.
+- Operated washer-extractors, tumble dryers (cleaning lint filters every load), and flatwork ironer/mangler.
+- Pressed guest dress shirts and trousers carefully according to care labels.
+
+Laundry Operator — CleanPro Commercial Laundry (Jan 2021 – Mar 2022)
+- Handled stain spotting and folding for daily hotel linen contracts.
+
+CERTIFICATES & DOCUMENTS
+- Passport (Valid)
+- BST / STCW Certificate`
+  };
+
+  function updateCvWordCount() {
+    const txt = ($('#cv-text-input')?.value || '').trim();
+    const wc = txt ? txt.split(/\s+/).filter(Boolean).length : 0;
+    const el = $('#cv-word-count');
+    if (el) el.textContent = `(${wc} words)`;
+    const vb = $('#cv-vision-badge');
+    if (vb) vb.hidden = !cvPendingImages.length;
+  }
+
+  async function compressImageFileToDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const maxDim = 1400;
+        const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.width * scale));
+        c.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        resolve(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Gagal membaca file gambar CV.')); };
+      img.src = url;
+    });
+  }
+
+  async function renderScannedPdfPages(file) {
+    const pdfjs = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.min.mjs');
+    pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.worker.min.mjs';
+    const doc = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+    const pages = Math.min(2, doc.numPages);
+    const urls = [];
+    for (let i = 1; i <= pages; i++) {
+      const page = await doc.getPage(i);
+      const vp = page.getViewport({ scale: 1.5 });
+      const c = document.createElement('canvas');
+      c.width = vp.width; c.height = vp.height;
+      await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+      urls.push(c.toDataURL('image/jpeg', 0.8));
+    }
+    return urls;
+  }
+
+  async function handleCvFile(file) {
+    if (!file) return;
+    const errBox = $('#cv-error-box'), st = $('#cv-file-status'), txtBox = $('#cv-text-input');
+    if (errBox) errBox.hidden = true;
+    if (file.size > 8 * 1024 * 1024) {
+      if (errBox) { errBox.textContent = 'Ukuran file terlalu besar (maksimal 8 MB).'; errBox.hidden = false; }
+      return;
+    }
+    cvPendingFileName = file.name || 'cv-upload';
+    cvPendingImages = [];
+    const lower = `${file.name} ${file.type}`.toLowerCase();
+    try {
+      if (file.type.startsWith('image/') || /\.(png|jpe?g|webp)$/i.test(file.name)) {
+        if (st) st.textContent = `Processing CV photo "${file.name}" for AI Vision…`;
+        cvPendingImages = [await compressImageFileToDataUrl(file)];
+        if (st) st.textContent = `Attached visual CV: ${file.name} (ready for AI Vision review)`;
+        updateCvWordCount();
+        return;
+      }
+      if (file.type === 'text/plain' || /\.txt$/i.test(file.name)) {
+        const t = (await file.text()).trim();
+        if (txtBox) txtBox.value = t;
+        if (st) st.textContent = `Loaded ${file.name}`;
+        updateCvWordCount();
+        return;
+      }
+      if (/\.(docx|pdf)$/i.test(file.name) || lower.includes('pdf') || lower.includes('wordprocessingml')) {
+        if (st) st.textContent = `Extracting text from "${file.name}"…`;
+        const b64 = await blobToBase64(file);
+        const r = await fetch('/api/cv/extract', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ fileName: file.name, mimeType: file.type, fileBase64: b64 })
+        });
+        const d = await r.json().catch(() => ({}));
+        if (d.ok && d.text && d.wordCount >= 20) {
+          if (txtBox) txtBox.value = d.text;
+          if (st) st.textContent = `Extracted ${d.wordCount} words from ${file.name}`;
+          updateCvWordCount();
+          return;
+        }
+        if (/\.pdf$/i.test(file.name) || lower.includes('pdf')) {
+          if (st) st.textContent = `Scanned/Visual PDF detected — rendering pages for AI Vision…`;
+          cvPendingImages = await renderScannedPdfPages(file);
+          if (d.text && txtBox && !txtBox.value.trim()) txtBox.value = d.text;
+          if (st) st.textContent = `Rendered ${cvPendingImages.length} visual page(s) from ${file.name} for AI Vision`;
+          updateCvWordCount();
+          return;
+        }
+        throw new Error(d.error || 'Teks tidak terbaca dari file. Silakan salin & tempel teks CV Anda ke kotak di bawah.');
+      }
+      throw new Error('Format file belum didukung. Gunakan PDF, DOCX, TXT, JPG/PNG, atau tempel teks CV.');
+    } catch (err) {
+      if (errBox) { errBox.textContent = err.message || 'Gagal membaca file CV.'; errBox.hidden = false; }
+      if (st) st.textContent = 'Tap to choose file or drag & drop here — or paste your CV text below';
+      updateCvWordCount();
+    }
+  }
+
+  async function loadUserCv() {
+    if (!Auth.currentUser()) { savedCvData = null; return; }
+    try {
+      const r = await fetch('/api/cv');
+      const d = await r.json().catch(() => ({}));
+      savedCvData = (d.ok && d.cv && d.cv.review) ? d.cv : null;
+    } catch { savedCvData = null; }
+    const roleSel = $('#cv-role-select'), txtBox = $('#cv-text-input'), clrBtn = $('#cv-clear-btn');
+    if (savedCvData) {
+      if (roleSel) roleSel.value = savedCvData.targetRole || activeRole;
+      if (txtBox && savedCvData.cvText) txtBox.value = savedCvData.cvText;
+      if (clrBtn) clrBtn.hidden = false;
+      renderCvReviewReport(savedCvData);
+    } else {
+      if (roleSel) roleSel.value = activeRole;
+      if (clrBtn) clrBtn.hidden = true;
+      const wrap = $('#cv-result-wrap'); if (wrap) { wrap.hidden = true; wrap.innerHTML = ''; }
+    }
+    updateCvWordCount();
+    syncCvBadges();
+  }
+
+  function practiceCvQuestion(qIndex = -1) {
+    const cvQs = getCvPrompts('all');
+    if (!cvQs.length) return;
+    if (ivMock.active) exitMockInterview(false);
+    ivUnmasteredOnly = false;
+    $('#iv-unmastered')?.setAttribute('aria-pressed', 'false');
+    ivCatFilter = 'cv';
+    applyIvFilter('my-role');
+    if (qIndex >= 0 && qIndex < ivView.length) {
+      ivIdx = qIndex;
+    }
+    go('interview');
+    renderPrompt(true);
+  }
+
+  function renderCvReviewReport(cvRecord, meta = {}) {
+    const wrap = $('#cv-result-wrap');
+    if (!wrap || !cvRecord || !cvRecord.review) return;
+    const rev = cvRecord.review;
+    const cs = rev.candidateSummary || {};
+    const sc = rev.scores || {};
+    const ov = Math.max(0, Math.min(100, Math.round(Number(rev.overallScore) || 0)));
+    const ringCol = ov >= 75 ? 'var(--success)' : (ov >= 52 ? 'var(--warning)' : 'var(--error)');
+    const vCls = rev.verdict === 'SIAP_PRINCIPAL' ? 'is-layak' : (rev.verdict === 'BELUM_SIAP' ? 'is-belum' : 'is-latihan');
+    const vIco = rev.verdict === 'SIAP_PRINCIPAL' ? 'check-circle' : (rev.verdict === 'BELUM_SIAP' ? 'x-circle' : 'alert');
+    const engineLbl = meta.model || (cvRecord.mode === 'local-skill' ? 'Cruise Recruiter CV Skill (Offline)' : 'AI Cruise Recruiter');
+    const barHtml = (label, val) => {
+      const v = Math.max(0, Math.min(100, Math.round(Number(val) || 0)));
+      const c = v >= 75 ? 'var(--success)' : (v >= 52 ? 'var(--warning)' : 'var(--error)');
+      return `<div class="bar-row"><span class="t-small"><strong>${escHtml(label)}</strong></span><span class="t-small">${v}/100</span><div class="progress"><span style="width:${v}%;background:${c}"></span></div></div>`;
+    };
+    const qs = getCvPrompts('all');
+    const quotaBanner = meta.quotaExhausted
+      ? '<div class="note note-check"><svg class="icon icon-sm"><use href="#i-info"/></svg><span>Kuota AI harian Anda sudah penuh — CV dievaluasi menggunakan <strong>Cruise Recruiter CV Skill (0 token AI)</strong> dan pertanyaan interview CV tetap aktif.</span></div>'
+      : '';
+
+    const heroHtml = `<div class="card card-lg stack eval-card">
+      ${quotaBanner}
+      <div class="row between wrap" style="gap:8px">
+        <div class="row row-sm wrap">
+          <span class="badge badge-primary"><svg class="icon"><use href="#i-ship"/></svg>${escHtml(cvRecord.targetRole || activeRole)} CV Audit</span>
+          <span class="badge badge-neutral">${escHtml(engineLbl)}</span>
+        </div>
+        ${cvRecord.fileName ? `<span class="t-small t-muted">${escHtml(cvRecord.fileName)}</span>` : ''}
+      </div>
+      <div class="eval-hero">
+        <div class="ring" style="--p:${ov};background:conic-gradient(${ringCol} calc(${ov}*1%), var(--track) 0)" data-label="${ov}"></div>
+        <div class="stack stack-sm grow" style="gap:6px">
+          <div class="row wrap" style="gap:8px">
+            <span class="eval-verdict ${vCls}"><svg class="icon icon-xs"><use href="#i-${vIco}"/></svg>${escHtml(rev.verdictLabel || rev.verdict)}</span>
+            ${cs.englishCvStatus ? `<span class="badge ${/English Ready/i.test(cs.englishCvStatus) ? 'badge-success' : 'badge-error'}">${escHtml(cs.englishCvStatus)}</span>` : ''}
+            ${cs.hospitalityMatch ? `<span class="badge badge-additional">${escHtml(cs.hospitalityMatch)}</span>` : ''}
+          </div>
+          ${cs.currentHeadline ? `<strong class="t-small">${escHtml(cs.currentHeadline)}</strong>` : ''}
+          <p class="t-small">${escHtml(rev.recruiterNotesId || '')}</p>
+        </div>
+      </div>
+      <div class="row wrap" style="gap:10px">
+        <button class="btn btn-primary btn-sm" type="button" id="cv-practice-all-btn"><svg class="icon icon-sm"><use href="#i-mic"/></svg><span>Practice ${qs.length} CV Questions in Interview</span></button>
+        <button class="btn btn-secondary btn-sm" type="button" id="cv-start-mock-btn"><svg class="icon icon-sm"><use href="#i-flag"/></svg><span>Start 5-Q Mock (Opens With Your CV)</span></button>
+      </div>
+      <div class="stack stack-sm">
+        ${barHtml('Role & Operational Volume Relevance', sc.relevance)}
+        ${barHtml('USPH / VSP & Shipboard Technical Keywords', sc.cruiseStandards)}
+        ${barHtml('Seafarer Documents & Timeline Structure', sc.documentsAndFormat)}
+        ${barHtml('English Clarity & Action-Bullet Impact', sc.englishImpact)}
+      </div>
+      ${(cs.redFlags && cs.redFlags.length) ? `<div class="stack stack-sm"><span class="t-caption">Agency Pre-Screening Probe Points (Red Flags)</span><div class="stack stack-sm">${cs.redFlags.map(f => `<div class="row row-sm" style="align-items:flex-start"><svg class="icon icon-sm" style="color:var(--error-text);margin-top:2px"><use href="#i-alert"/></svg><span class="t-small">${escHtml(f)}</span></div>`).join('')}</div></div>` : ''}
+      <div class="cv-grid-2 stack">
+        <div class="stack stack-sm">
+          <span class="t-caption">CV Strengths</span>
+          ${(rev.strengthsId || []).map(s => `<div class="row row-sm" style="align-items:flex-start"><svg class="icon icon-sm" style="color:var(--success-text);margin-top:2px"><use href="#i-check-circle"/></svg><span class="t-small">${escHtml(s)}</span></div>`).join('')}
+        </div>
+        <div class="stack stack-sm">
+          <span class="t-caption">Actionable Fixes for Cruise Agencies</span>
+          ${(rev.gapsAndFixesId || []).map(g => `<div class="row row-sm" style="align-items:flex-start"><svg class="icon icon-sm" style="color:var(--warning-text);margin-top:2px"><use href="#i-plus"/></svg><span class="t-small">${escHtml(g)}</span></div>`).join('')}
+        </div>
+      </div>
+      ${(rev.missingKeywords && rev.missingKeywords.length) ? `<div class="stack stack-sm"><span class="t-caption">Recommended Cruise &amp; USPH Keywords to Add</span><div class="row wrap" style="gap:6px">${rev.missingKeywords.map(k => `<span class="badge badge-check">${escHtml(k)}</span>`).join('')}</div></div>` : ''}
+      ${rev.rewrittenSummaryEn ? `<div class="stack stack-sm"><div class="row between wrap" style="gap:8px"><span class="t-caption">Cruise-Ready English Professional Summary</span><button class="btn btn-ghost btn-sm" type="button" id="cv-copy-summary-btn"><svg class="icon icon-sm"><use href="#i-copy"/></svg><span>Copy summary</span></button></div><p class="eval-sample" id="cv-summary-en-txt">${escHtml(rev.rewrittenSummaryEn)}</p></div>` : ''}
+      ${(rev.bulletUpgrades && rev.bulletUpgrades.length) ? `<div class="stack stack-sm"><span class="t-caption">Before → After Cruise CV Bullet Point Rewrites</span><div class="stack stack-sm">${rev.bulletUpgrades.map(b => `<div class="cv-upgrade">${b.before ? `<span class="eval-said">“${escHtml(b.before)}”</span>` : ''}${b.after ? `<span class="eval-better">→ “${escHtml(b.after)}”</span>` : ''}${b.whyId ? `<span class="t-small t-muted">${escHtml(b.whyId)}</span>` : ''}</div>`).join('')}</div></div>` : ''}
+    </div>`;
+
+    const qsHtml = `<div class="card card-lg stack">
+      <div class="row between wrap" style="gap:8px">
+        <div>
+          <h2>Personal Interview Questions From Your CV (${qs.length})</h2>
+          <p class="t-small t-muted">Unlocked in your <strong>Interview Simulator</strong> and automatically asked first in <strong>5-Q Mock Interview</strong>.</p>
+        </div>
+        <span class="badge badge-success">Active in Interview</span>
+      </div>
+      <div class="stack stack-sm">
+        ${qs.map((q, idx) => {
+          const rec = getIvRecord(q);
+          const mBadge = rec
+            ? `<span class="badge ${rec.best >= 75 ? 'badge-success' : (rec.best >= 55 ? 'badge-check' : 'badge-error')}">Best ${rec.best}%</span>`
+            : '<span class="badge badge-neutral">Not practiced</span>';
+          return `<div class="cv-q-card">
+            <div class="row between wrap" style="gap:6px"><span class="badge badge-additional">${escHtml(q.cat)}</span>${mBadge}</div>
+            <p style="font-weight:600;margin:0">${escHtml(q.q)}</p>
+            <div class="row between wrap" style="gap:8px">
+              <button class="btn btn-ghost btn-sm" type="button" data-cv-speak="${idx}"><svg class="icon icon-sm"><use href="#i-volume"/></svg><span>Listen</span></button>
+              <button class="btn btn-secondary btn-sm" type="button" data-cv-practice="${idx}"><svg class="icon icon-sm"><use href="#i-mic"/></svg><span>Practice Answer →</span></button>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`;
+
+    wrap.hidden = false;
+    wrap.innerHTML = heroHtml + qsHtml;
+  }
+  async function submitCvReview() {
+    const txtBox = $('#cv-text-input'), roleSel = $('#cv-role-select'), errBox = $('#cv-error-box');
+    const loadCard = $('#cv-loading-card'), submitBtn = $('#cv-submit-btn');
+    const cvText = (txtBox?.value || '').trim();
+    const targetRole = roleSel?.value || activeRole;
+    if (errBox) errBox.hidden = true;
+    const wc = cvText ? cvText.split(/\s+/).filter(Boolean).length : 0;
+    if (wc < 12 && !cvPendingImages.length) {
+      if (errBox) {
+        errBox.textContent = 'Tempel (paste) minimal beberapa baris pengalaman/keahlian CV Anda, unggah file CV (.PDF/.DOCX/.TXT/Foto), atau klik "Load sample CV".';
+        errBox.hidden = false;
+      }
+      txtBox?.focus();
+      return;
+    }
+    stopSpeaking();
+    if (loadCard) loadCard.hidden = false;
+    if (submitBtn) submitBtn.disabled = true;
+    loadCard?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    try {
+      const res = await fetch('/api/cv/review', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          targetRole,
+          cvText,
+          fileName: cvPendingFileName || savedCvData?.fileName || '',
+          imageDataUrls: cvPendingImages
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (data.quota) { Auth.setQuota(data.quota); paintQuotaUI(); }
+      if (!res.ok || !data.ok) {
+        if (errBox) { errBox.textContent = data.error || `Gagal me-review CV (HTTP ${res.status}).`; errBox.hidden = false; }
+        return;
+      }
+      savedCvData = data.cv;
+      cvPendingImages = [];
+      if (savedCvData?.cvText && txtBox && !txtBox.value.trim()) txtBox.value = savedCvData.cvText;
+      const clrBtn = $('#cv-clear-btn');
+      if (clrBtn) clrBtn.hidden = false;
+      updateCvWordCount();
+      renderCvReviewReport(savedCvData, { model: data.model, quotaExhausted: data.quotaExhausted });
+      applyIvFilter(ivFilter);
+      if (typeof renderHomeStats === 'function') renderHomeStats();
+      $('#cv-result-wrap')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
+      if (errBox) { errBox.textContent = `Network error: ${err.message || 'Gagal menghubungi server.'}`; errBox.hidden = false; }
+    } finally {
+      if (loadCard) loadCard.hidden = true;
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  }
+
+  $('#cv-text-input')?.addEventListener('input', updateCvWordCount);
+  $('#cv-file-input')?.addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0];
+    if (f) handleCvFile(f);
+    e.target.value = '';
+  });
+  const cvDz = $('#cv-dropzone');
+  if (cvDz) {
+    ['dragenter', 'dragover'].forEach(ev => cvDz.addEventListener(ev, e => { e.preventDefault(); cvDz.classList.add('is-drag'); }));
+    ['dragleave', 'drop'].forEach(ev => cvDz.addEventListener(ev, e => { e.preventDefault(); cvDz.classList.remove('is-drag'); }));
+    cvDz.addEventListener('drop', e => {
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) handleCvFile(f);
+    });
+  }
+  $('#cv-sample-btn')?.addEventListener('click', () => {
+    const role = $('#cv-role-select')?.value || activeRole;
+    const txtBox = $('#cv-text-input');
+    if (txtBox) txtBox.value = SAMPLE_CVS[role] || SAMPLE_CVS['Galley Steward'];
+    cvPendingImages = [];
+    cvPendingFileName = `Sample_CV_${role.replace(/\s+/g, '_')}.txt`;
+    const st = $('#cv-file-status');
+    if (st) st.textContent = `Loaded sample CV for ${role} — click "Review CV & Generate Interview Qs" below`;
+    $('#cv-error-box') && ($('#cv-error-box').hidden = true);
+    updateCvWordCount();
+  });
+  $('#cv-submit-btn')?.addEventListener('click', submitCvReview);
+  $('#cv-clear-btn')?.addEventListener('click', async () => {
+    stopSpeaking();
+    try { await fetch('/api/cv', { method: 'DELETE' }); } catch {}
+    savedCvData = null; cvPendingImages = []; cvPendingFileName = '';
+    if ($('#cv-text-input')) $('#cv-text-input').value = '';
+    if ($('#cv-clear-btn')) $('#cv-clear-btn').hidden = true;
+    if ($('#cv-file-status')) $('#cv-file-status').textContent = 'Tap to choose file or drag & drop here — or paste your CV text below';
+    if ($('#cv-result-wrap')) { $('#cv-result-wrap').hidden = true; $('#cv-result-wrap').innerHTML = ''; }
+    if (ivCatFilter === 'cv') ivCatFilter = 'all';
+    updateCvWordCount();
+    applyIvFilter(ivFilter);
+    if (typeof renderHomeStats === 'function') renderHomeStats();
+  });
+  $('#cv-result-wrap')?.addEventListener('click', async e => {
+    const pAll = e.target.closest('#cv-practice-all-btn');
+    if (pAll) { practiceCvQuestion(0); return; }
+    const sMock = e.target.closest('#cv-start-mock-btn');
+    if (sMock) {
+      go('interview');
+      startMockInterview();
+      return;
+    }
+    const copyBtn = e.target.closest('#cv-copy-summary-btn');
+    if (copyBtn) {
+      const sumTxt = $('#cv-summary-en-txt')?.textContent || '';
+      if (sumTxt && navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(sumTxt);
+          const sp = $('span', copyBtn);
+          if (sp) { sp.textContent = 'Copied!'; setTimeout(() => { sp.textContent = 'Copy summary'; }, 1800); }
+        } catch {}
+      }
+      return;
+    }
+    const spkBtn = e.target.closest('[data-cv-speak]');
+    if (spkBtn) {
+      const q = getCvPrompts('all')[Number(spkBtn.dataset.cvSpeak)];
+      if (q) speakText(q.q, spkBtn, { kind: 'question', category: q.cat });
+      return;
+    }
+    const prBtn = e.target.closest('[data-cv-practice]');
+    if (prBtn) {
+      practiceCvQuestion(Number(prBtn.dataset.cvPractice));
+    }
+  });
   /* --- 6c. Role Gating, User AI Quota UI & Admin 9Router Settings --- */
   function paintQuotaUI() {
     const user = Auth.currentUser();
@@ -4278,16 +4879,17 @@ const Auth = (() => {
       acctBadge.className = `badge ${isAdmin ? 'badge-primary' : 'badge-neutral'}`;
       acctBadge.textContent = isAdmin ? 'Admin' : 'User';
     }
-    const aiBtn = $('#iv-ai-status-btn'), qPill = $('#iv-quota-pill');
+    const aiBtn = $('#iv-ai-status-btn'), qPill = $('#iv-quota-pill'), cvQPill = $('#cv-quota-pill');
     if (aiBtn) aiBtn.hidden = !isAdmin;
-    if (qPill) {
-      qPill.hidden = isAdmin;
+    [qPill, cvQPill].forEach(pill => {
+      if (!pill) return;
+      pill.hidden = isAdmin;
       if (!isAdmin && q.evalLimit !== undefined && q.evalLimit !== null) {
         const rem = Math.max(0, Number(q.evalRemaining) || 0);
-        qPill.className = `badge ${rem === 0 ? 'badge-error' : (rem <= 3 ? 'badge-check' : 'badge-primary')}`;
-        qPill.textContent = rem === 0 ? `AI Quota: 0/${q.evalLimit} (Offline Coach)` : `AI Quota: ${rem}/${q.evalLimit} left`;
+        pill.className = `badge ${rem === 0 ? 'badge-error' : (rem <= 3 ? 'badge-check' : 'badge-primary')}`;
+        pill.textContent = rem === 0 ? `AI Quota: 0/${q.evalLimit} (Offline Skill)` : `AI Quota: ${rem}/${q.evalLimit} left`;
       }
-    }
+    });
     const uqBadge = $('#uq-badge'), uqBars = $('#uq-bars-wrap'), uqNote = $('#uq-note');
     if (isAdmin) {
       if (uqBadge) { uqBadge.className = 'badge badge-success'; uqBadge.textContent = 'Admin · Unlimited'; }
@@ -4743,6 +5345,7 @@ const Auth = (() => {
     viewedRole = activeRole;
     needsOnboarding = isNew;
     applyProfile();
+    await loadUserCv();
     setRole(activeRole);
     renderAllMateri();
     syncStaticTiles();
@@ -4755,6 +5358,7 @@ const Auth = (() => {
   function syncStaticTiles() {
     syncFcHomeTile();
     syncQuizHomeTile();
+    syncCvBadges();
     syncIvTile();
   }
   async function init() {
@@ -4766,6 +5370,7 @@ const Auth = (() => {
       viewedRole = activeRole;
       needsOnboarding = false;
       applyProfile();
+      await loadUserCv();
       setRole(activeRole);
       renderAllMateri();
       syncStaticTiles();
